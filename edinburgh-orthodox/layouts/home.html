@@ -1,7 +1,8 @@
-{{/* Homepage using data/services.yaml, data/announcements.yaml, data/churches.yaml, and the three newest news posts. */}}
+{{/* Homepage using data/services.yaml, content/announcements, data/churches.yaml, and the three newest news posts. */}}
 {{ define "main" }}
     {{ $services := hugo.Data.services }}
-    {{ $announcements := hugo.Data.announcements }}
+    {{ $announcements := where site.RegularPages "Section" "announcements" }}
+    {{ $announcements = $announcements.ByDate.Reverse }}
     {{ $churches := hugo.Data.churches }}
 
     <div class="intro">
@@ -46,7 +47,15 @@
 
         <section>
             <h2>Announcements</h2>
-            <div class="announce" tabindex="0" aria-label="Announcements">{{ range $announcements }}{{ $.RenderString (dict "display" "block") . }}{{ end }}</div>
+            {{ with $announcements }}
+                {{ with index . 0 }}
+                    <div class="announce" tabindex="0" aria-label="Announcements">
+                        <p class="announce-week"><em><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Title }}</time></em></p>
+                        {{ .Content }}
+                    </div>
+                {{ end }}
+                <p class="announce-more"><a href="{{ "announcements/" | relURL }}">All previous announcements</a></p>
+            {{ end }}
         </section>
         </div>
 
