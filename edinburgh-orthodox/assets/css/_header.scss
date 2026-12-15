@@ -20,7 +20,7 @@
   position: sticky;
   top: 0;
   z-index: 45;
-  background: $paper;
+  background: $header-bg;
   border-bottom: 1px solid $line;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -31,7 +31,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba($paper, 0.96);
+  background: rgba($header-bg, 0.96);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -45,7 +45,7 @@
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .site-head::before {
-    background: rgba($paper, 0.78);
+    background: rgba($header-bg, 0.78);
     -webkit-backdrop-filter: blur(14px) saturate(1.3);
     backdrop-filter: blur(14px) saturate(1.3);
   }
