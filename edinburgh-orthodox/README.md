@@ -83,6 +83,25 @@ content/news/parish-feast/
 ![The procession leaving Chapel Street](procession.jpg)
 ```
 
+## Add a weekly announcement
+
+Create one Markdown file under `content/announcements/` for each week, named for its date:
+
+```toml
++++
+title = "Week of 25 October 2026"
+date = 2026-10-25
++++
+
+### Confessions
+
+Write each announcement under its own `###` heading.
+```
+
+The newest file by date appears on the homepage. Earlier weeks stay in the archive at
+`/announcements/`, linked under the homepage announcements. The filename becomes the URL, so
+`2026-10-25.md` is published at `/announcements/2026-10-25/`.
+
 ## Edit site pages
 
 Most pages are plain Markdown files under `content/`:
@@ -95,7 +114,6 @@ Structured information is kept in `data/` when a layout needs it:
 
 - `data/churches.yaml` supplies the homepage and Our Churches page.
 - `data/services.yaml` supplies the weekly services. It currently holds a sample week.
-- `data/announcements.yaml` supplies the weekly announcements.
 - `data/wishlist.yaml` supplies wishlist names and prices.
 - `data/faq.yaml` supplies the FAQ questions and answers.
 

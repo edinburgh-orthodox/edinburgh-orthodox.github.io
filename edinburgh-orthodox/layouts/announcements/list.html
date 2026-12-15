@@ -1,0 +1,17 @@
+{{/* Announcements archive: one card per week, newest first. */}}
+{{ define "main" }}
+    <div class="wrap">
+        <section class="page-section">
+            <h1>{{ .Title }}</h1>
+            {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
+            <div class="announcements announcements-archive">
+                {{ range .Pages.ByDate.Reverse }}
+                    <article class="card announce-card">
+                        <h2 class="announce-week"><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Title }}</time></a></h2>
+                        {{ .Content }}
+                    </article>
+                {{ end }}
+            </div>
+        </section>
+    </div>
+{{ end }}
