@@ -5,15 +5,17 @@
     {{ $churches := hugo.Data.churches }}
 
     <div class="intro">
-        <div class="intro-overline">Ecumenical Patriarchate</div>
-        <div class="intro-overline">Archdiocese of Thyateira and Great Britain</div>
-        <div class="intro-logos">
+        <div class="intro-heading">
             <img class="flank" src="{{ "images/logo-thyateira.png" | relURL }}" alt="Archdiocese of Thyateira and Great Britain">
-            {{ $icon := resources.Get "images/st-andrew-icon.jpg" }}
-            {{ $iconSmall := $icon.Resize "260x" }}
-            <img class="welcome-icon" src="{{ $iconSmall.RelPermalink }}" width="{{ $iconSmall.Width }}" height="{{ $iconSmall.Height }}" alt="Icon of St Andrew">
+            <div class="intro-overlines">
+                <div class="intro-overline">Ecumenical Patriarchate</div>
+                <div class="intro-overline">Archdiocese of Thyateira and Great Britain</div>
+            </div>
             <img class="flank" src="{{ "images/red-logo-church.jpg" | relURL }}" alt="St Andrew's Orthodox Church logo">
         </div>
+        {{ $icon := resources.Get "images/st-andrew-icon.jpg" }}
+        {{ $iconSmall := $icon.Resize "320x" }}
+        <img class="welcome-icon" src="{{ $iconSmall.RelPermalink }}" width="{{ $iconSmall.Width }}" height="{{ $iconSmall.Height }}" alt="Icon of St Andrew">
         <p><span class="dropcap">W</span>elcome to <strong>St Andrew's Orthodox Church</strong>. All&nbsp;are&nbsp;welcome!</p>
     </div>
 
