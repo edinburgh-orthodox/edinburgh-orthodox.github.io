@@ -22,6 +22,16 @@
   .brand img {
     height: 30px;
   }
+  .intro-heading {
+    gap: 12px;
+  }
+  .intro-heading .flank {
+    width: 44px;
+  }
+  .intro-overline {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
   .cal-day {
     flex-direction: column;
     gap: 4px;

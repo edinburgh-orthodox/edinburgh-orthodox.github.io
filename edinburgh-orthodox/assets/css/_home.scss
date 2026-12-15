@@ -5,21 +5,27 @@
   margin: 48px auto 8px;
   padding: 0 24px;
 }
-.intro-logos {
+.intro-heading {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-bottom: 20px;
 }
-.intro-logos .welcome-icon {
-  width: 130px;
-  height: auto;
-  border-radius: 8px;
-}
-.intro-logos .flank {
+.intro-heading .flank {
   width: 64px;
   height: auto;
+  flex-shrink: 0;
+}
+.intro-overlines {
+  min-width: 0;
+}
+.intro .welcome-icon {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 0 auto 20px;
+  border-radius: 8px;
 }
 .intro-overline {
   margin: 0;
@@ -28,9 +34,6 @@
   letter-spacing: 0.08em;
   color: $muted;
   line-height: 1.5;
-}
-.intro-overline + .intro-overline {
-  margin-bottom: 12px;
 }
 
 
