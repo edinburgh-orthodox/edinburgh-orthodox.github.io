@@ -96,6 +96,7 @@ Structured information is kept in `data/` when a layout needs it:
 - `data/churches.yaml` supplies the homepage and Our Churches page.
 - `data/services.yaml` supplies the weekly services. It currently holds a sample week.
 - `data/announcements.yaml` supplies the weekly announcements.
+- `data/magazines.yaml` supplies the magazine issues and their PDF links.
 - `data/wishlist.yaml` supplies wishlist names and prices.
 - `data/faq.yaml` supplies the FAQ questions and answers.
 

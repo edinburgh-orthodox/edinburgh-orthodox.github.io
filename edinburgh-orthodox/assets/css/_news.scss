@@ -157,6 +157,29 @@
   font-family: $font-sans;
   font-size: 15px;
 }
+.news-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 28px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.news-content th,
+.news-content td {
+  padding: 10px 8px;
+  border-bottom: 1px solid $line;
+  text-align: left;
+  vertical-align: top;
+}
+.news-content th {
+  border-bottom: 2px solid $crimson;
+  color: $crimson;
+  font-family: $font-display;
+  font-size: 16px;
+}
+.news-content td:first-child {
+  font-weight: 600;
+}
 .news-image-link {
   display: block;
   margin: 28px 0;

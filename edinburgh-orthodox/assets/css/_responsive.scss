@@ -57,6 +57,16 @@
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 124px;
   }
+  .news-content table {
+    font-size: 14px;
+  }
+  .news-content th,
+  .news-content td {
+    padding: 8px 6px;
+  }
+  .news-content td:first-child {
+    min-width: 88px;
+  }
   .news-gallery--portrait {
     grid-template-columns: repeat(3, 1fr);
     grid-auto-rows: auto;
