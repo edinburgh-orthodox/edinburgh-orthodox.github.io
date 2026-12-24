@@ -1,0 +1,38 @@
+{{/* Long-form Orthodox Faith page with an on-page table of contents. */}}
+{{ define "main" }}
+    {{ $toc := .TableOfContents | replaceRE `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-label="Page sections">` | safeHTML }}
+    <article class="wrap content-page faith-page">
+        <header>
+            <h1>{{ .Title }}</h1>
+            {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
+        </header>
+        {{ with .Params.note }}
+            <aside class="faith-note" aria-label="A note on learning">{{ . | markdownify | string | replaceRE `</a>\n` `</a>` | safeHTML }}</aside>
+        {{ end }}
+        {{ with .Params.book }}
+            <aside class="faith-book-card" aria-label="Book series">
+                <p class="faith-book-label">{{ .label }}</p>
+                <p class="faith-book-title"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}<span class="external-indicator" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                {{ with .note }}<p class="faith-book-note">{{ . }}</p>{{ end }}
+            </aside>
+        {{ end }}
+        <div class="faith-layout">
+            <aside class="page-toc" aria-label="On this page">
+                <details class="page-toc-details" open>
+                    <summary class="page-toc-summary">On this page</summary>
+                    <div class="page-toc-body">
+                        <p class="page-toc-title">On this page</p>
+                        {{ $toc }}
+                    </div>
+                </details>
+            </aside>
+            <div class="page-content">{{ .Content }}</div>
+        </div>
+        <p class="back-to-top"><a href="#">Back to top</a></p>
+    </article>
+{{ end }}
+
+{{ define "scripts" }}
+    {{ $script := resources.Get "js/faith-toc.js" | js.Build (dict "minify" true "targetPath" "js/faith-toc.js") | fingerprint }}
+    <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}

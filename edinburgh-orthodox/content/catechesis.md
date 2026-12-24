@@ -5,6 +5,8 @@ description = "Classes for adults and teenagers, run by members of the clergy th
 
 Catechetical classes are open to everyone and are offered throughout the year by members of the clergy. Find their contact details on the [Clergy page]({{< relref "/clergy" >}}).
 
+For an introduction to Orthodox belief and worship, see [The Orthodox Faith]({{< relref "/orthodox-faith" >}}).
+
 ### By appointment
 
 In person or via Zoom, with Fr. Antonios Kakalis.

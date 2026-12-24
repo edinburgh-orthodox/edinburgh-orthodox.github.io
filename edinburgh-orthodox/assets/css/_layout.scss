@@ -59,6 +59,231 @@
   height: auto;
 }
 
+// Long-form Orthodox Faith page
+.content-page.faith-page {
+  max-width: 1080px;
+}
+.faith-note {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid $line;
+  color: $muted;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.faith-note a {
+  color: $crimson;
+  text-decoration: underline;
+}
+.faith-book-card {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  padding: 20px 24px;
+  border: 1px solid $line;
+  border-left: 4px solid $crimson;
+  border-radius: 8px;
+  background: $cream;
+}
+.faith-book-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+.faith-book-title {
+  margin: 0 0 4px;
+  font-family: $font-display;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.faith-book-title a {
+  color: $crimson;
+  text-decoration: underline;
+}
+.faith-book-note {
+  margin: 0;
+  font-size: 15px;
+  color: $muted;
+}
+.faith-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  gap: 48px;
+  align-items: start;
+  justify-content: center;
+}
+.page-toc {
+  position: sticky;
+  top: 100px;
+  padding: 18px 20px;
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: $cream;
+  text-align: left;
+}
+.page-toc-summary {
+  display: none;
+}
+.page-toc-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+.page-toc nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-toc nav ul ul {
+  margin-top: 4px;
+  padding-left: 14px;
+}
+.page-toc li {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.page-toc a {
+  text-decoration: none !important;
+  color: $ink;
+}
+.page-toc a:hover,
+.page-toc a.is-active {
+  color: $crimson;
+}
+.page-toc a.is-active {
+  font-weight: 700;
+}
+.page-toc a:hover {
+  text-decoration: underline !important;
+}
+.faith-page .page-content h2 {
+  margin-top: 44px;
+  scroll-margin-top: 96px;
+}
+.faith-page .page-content > h2:first-child {
+  margin-top: 0;
+}
+.faith-page .page-content h3 {
+  margin-top: 28px;
+  color: $crimson;
+}
+.faith-page .page-content blockquote {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-left: 3px solid $crimson;
+  border-radius: 0 8px 8px 0;
+  background: $cream;
+}
+.faith-page .page-content blockquote p {
+  margin: 0 0 10px;
+  font-family: $font-display;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.faith-page .page-content blockquote p:last-child {
+  margin-bottom: 0;
+  font-family: $font-sans;
+  font-size: 14px;
+  font-style: normal;
+  color: $muted;
+}
+.faith-page .page-content ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.faith-page .page-content li {
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: $cream;
+}
+.faith-page .page-content li a {
+  display: block;
+  padding: 12px 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.faith-page .page-content li a:hover {
+  background: $hover;
+  border-radius: 7px;
+  color: $crimson;
+  text-decoration: none !important;
+}
+.faith-page .page-content > p:last-child {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid $line;
+  font-size: 14px;
+  color: $muted;
+}
+.faith-page .back-to-top {
+  margin: 28px auto 0;
+  text-align: center;
+  font-size: 14px;
+}
+.faith-page .back-to-top a {
+  color: $crimson;
+}
+@media (max-width: 900px) {
+  .faith-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .page-toc {
+    position: static;
+    padding: 0;
+  }
+  .page-toc-summary {
+    display: block;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $muted;
+    cursor: pointer;
+  }
+  .page-toc-summary::-webkit-details-marker {
+    display: none;
+  }
+  .page-toc-summary::after {
+    content: "";
+    float: right;
+    width: 7px;
+    height: 7px;
+    margin-top: 5px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+  .page-toc-details[open] .page-toc-summary::after {
+    margin-top: 8px;
+    transform: rotate(225deg);
+  }
+  .page-toc-body {
+    padding: 0 20px 18px;
+  }
+  .page-toc-title {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .faith-page .page-content ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
