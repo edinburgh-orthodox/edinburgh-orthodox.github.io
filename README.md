@@ -1,6 +1,6 @@
 <a id="top"></a>
 <p align="center">
-  <img src="edinburgh-orthodox/static/images/red-logo-church.jpg" alt="St Andrew's Orthodox Church logo" width="80" />
+  <img src="edinburgh-orthodox/static/images/church-logo.png" alt="St Andrew's Orthodox Church logo" width="80" />
 </p>
 
 <h1 align="center">Edinburgh Orthodox Website</h1>
