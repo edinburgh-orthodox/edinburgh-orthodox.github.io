@@ -1,4 +1,4 @@
-{{/* Magazines page listing every issue with a PDF preview and download link. */}}
+{{/* Magazines page listing every issue with open and download links. */}}
 {{ define "main" }}
     <div class="wrap">
         <section class="page-section magazines-page">
@@ -6,8 +6,11 @@
             {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
 
             <div class="magazine-list">
-                {{ range $i, $mag := hugo.Data.magazines }}
+                {{ range $mag := hugo.Data.magazines }}
                     <article class="magazine-issue">
+                        <a class="magazine-cover" href="{{ $mag.file | relURL }}" target="_blank" rel="noopener" aria-label="Preview Issue {{ $mag.number }} in a new tab">
+                            <img src="{{ $mag.cover | relURL }}" alt="Cover of The Spiritual Meadow Issue {{ $mag.number }}" loading="lazy" width="634" height="900">
+                        </a>
                         <div class="magazine-head">
                             <div>
                                 <h2>Issue {{ $mag.number }}</h2>
@@ -18,12 +21,6 @@
                                 <a class="btn" href="{{ $mag.file | relURL }}" download aria-label="Download Issue {{ $mag.number }} PDF">Download PDF</a>
                             </div>
                         </div>
-                        <details class="magazine-preview"{{ if eq $i 0 }} open{{ end }}>
-                            <summary>Preview Issue {{ $mag.number }}</summary>
-                            <div class="magazine-viewer-wrap">
-                                <iframe class="magazine-viewer" src="{{ $mag.file | relURL }}" title="Issue {{ $mag.number }} of The Spiritual Meadow" loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"></iframe>
-                            </div>
-                        </details>
                     </article>
                 {{ end }}
             </div>

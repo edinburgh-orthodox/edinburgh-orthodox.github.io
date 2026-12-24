@@ -12,6 +12,12 @@ enableRobotsTXT = true
   news = "/news/:contentbasename/"
 
 [[menus.main]]
+  identifier = "home"
+  name = "Home"
+  pageRef = "/"
+  weight = 5
+
+[[menus.main]]
   identifier = "churches"
   name = "Our Churches"
   pageRef = "/churches"
@@ -45,7 +51,8 @@ enableRobotsTXT = true
   identifier = "magazines"
   name = "Magazines"
   pageRef = "/magazines"
-  weight = 45
+  parent = "news"
+  weight = 41
 
 [[menus.main]]
   identifier = "confessions"
@@ -76,6 +83,14 @@ enableRobotsTXT = true
   url = "https://saintandrewsorthodoxchurchschool.org.uk/"
   parent = "community"
   weight = 63
+  [menus.main.params]
+    external = true
+
+[[menus.main]]
+  name = "Hellenic School"
+  url = "http://www.greekschool-edinburgh.co.uk"
+  parent = "community"
+  weight = 64
   [menus.main.params]
     external = true
 

@@ -4,7 +4,9 @@
         <div class="foot-links">
             <a href="{{ site.Home.RelPermalink }}">Home</a>
             {{ range site.Menus.main }}
+                {{ if ne .Identifier "home" }}
                 <a href="{{ .URL }}"{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+                {{ end }}
             {{ end }}
         </div>
 

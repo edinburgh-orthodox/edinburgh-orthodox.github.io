@@ -93,7 +93,6 @@
 }
 .nav-row a[aria-current="page"] {
   color: $crimson;
-  font-weight: 600;
 }
 .nav-item.has-children {
   position: relative;
@@ -251,6 +250,11 @@
   --pf-background: transparent;
   --pf-hover: #{$hover};
   --pf-border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 36px;
   border-radius: 999px;
   flex-shrink: 0;
 }
