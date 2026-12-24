@@ -1,0 +1,4 @@
+{{- /* Open external links in a new tab, matching the site's menu and button links. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := in (slice "http" "https") $u.Scheme -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $external }}<span class="external-indicator" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>{{ end }}</a>{{- /* trim trailing newline */ -}}

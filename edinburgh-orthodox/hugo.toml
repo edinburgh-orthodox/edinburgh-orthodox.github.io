@@ -61,6 +61,11 @@ enableRobotsTXT = true
   weight = 66
 
 [[menus.main]]
+  name = "Orthodox Faith"
+  pageRef = "/orthodox-faith"
+  weight = 67
+
+[[menus.main]]
   name = "Confessions"
   pageRef = "/confessions"
   weight = 70
