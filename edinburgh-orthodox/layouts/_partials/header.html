@@ -1,45 +1,80 @@
-{{/* Shared site header. Primary and drawer links come from menus.main in hugo.toml. */}}
-{{ $primaryLinks := where site.Menus.main "Params.primary" true }}
+{{/* Shared site header. Top-level menu items sit in one slim bar; items with
+     children open hover/focus flyout panels. Phones use the drawer instead. */}}
 <header class="site-head">
-    <div class="inner">
-        {{/* site.Home.RelPermalink keeps the /edinburgh-orthodox.org.uk/ path that
-             GitHub Pages serves under. relURL "/" would point at the domain root. */}}
-        <a class="brand" href="{{ site.Home.RelPermalink }}">
-            <img src="{{ "images/red-logo-church.jpg" | relURL }}" alt="St Andrew's Orthodox Church logo">
-            St Andrew's Orthodox Church
-        </a>
+    <div class="head-top">
+        <div class="inner">
+            {{/* site.Home.RelPermalink keeps the /edinburgh-orthodox.org.uk/ path that
+                 GitHub Pages serves under. relURL "/" would point at the domain root. */}}
+            <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="St Andrew's Orthodox Church home">
+                <img src="{{ "images/red-logo-church.jpg" | relURL }}" alt="">
+                <span class="brand-name">St Andrew's Orthodox Church</span>
+            </a>
 
-        <div class="nav-area">
             <nav class="site-nav" aria-label="Main navigation">
                 <ul class="nav-row">
-                    {{ range $primaryLinks }}
-                        {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
-                        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                    {{ range site.Menus.main }}
+                        {{ if not .Parent }}
+                            {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+                            <li class="nav-item{{ if .HasChildren }} has-children{{ end }}">
+                                <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>
+                                    {{ .Name }}{{ if .HasChildren }}<span class="nav-caret" aria-hidden="true"></span>{{ end }}
+                                </a>
+                                {{ if .HasChildren }}
+                                    <div class="nav-dropdown">
+                                        <div class="nav-dropdown-inner">
+                                            <ul class="nav-dropdown-list">
+                                                {{ range .Children }}
+                                                    {{ $childActive := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+                                                    <li><a href="{{ .URL }}"{{ if $childActive }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a></li>
+                                                {{ end }}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                {{ end }}
+                            </li>
+                        {{ end }}
                     {{ end }}
                 </ul>
+            </nav>
 
-                {{/* Icon button that opens the Pagefind modal, placed after the
-                     links so it sits beside the menu button. The component supplies
+            <div class="head-tools">
+                {{/* Icon button that opens the Pagefind modal. The component supplies
                      the accessible label, focus handling, and the Cmd/Ctrl+K shortcut. */}}
                 <pagefind-modal-trigger compact hide-shortcut class="search-trigger"></pagefind-modal-trigger>
 
-                <button class="nav-toggle" aria-label="More links" aria-expanded="false" type="button">
+                <button class="nav-toggle" aria-label="More links" aria-expanded="false" aria-controls="mobile-menu" type="button">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-
-                <ul class="more-menu">
-                    <li><button class="drawer-close" aria-label="Close menu" type="button">&times;</button></li>
-                    {{ range site.Menus.main }}
-                        {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
-                        <li{{ if .Params.primary }} data-dupe="1"{{ end }}>
-                            <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
-                        </li>
-                    {{ end }}
-                </ul>
-            </nav>
+            </div>
         </div>
+    </div>
+
+    <div class="nav-overlay" aria-hidden="true"></div>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="drawer-close" aria-label="Close menu" type="button">&times;</button>
+        <ul class="more-menu">
+            {{ range site.Menus.main }}
+                {{ if not .Parent }}
+                    {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+                    {{ if .HasChildren }}
+                        <li class="more-group">
+                            <span class="more-group-label">{{ .Name }}</span>
+                            <ul class="more-sub">
+                                {{ range .Children }}
+                                    {{ $childActive := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+                                    <li><a href="{{ .URL }}"{{ if $childActive }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a></li>
+                                {{ end }}
+                            </ul>
+                        </li>
+                    {{ else }}
+                        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a></li>
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+        </ul>
     </div>
 </header>
 

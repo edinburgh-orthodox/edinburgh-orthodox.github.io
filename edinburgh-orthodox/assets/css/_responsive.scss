@@ -6,21 +6,8 @@
   }
 }
 @media (max-width: 560px) {
-  // Keep the brand on two lines once the search button joins the top bar.
-  .site-head .inner {
-    gap: 16px;
-  }
-  .nav-area {
+  .head-tools {
     gap: 10px;
-  }
-  .brand {
-    font-size: 20px;
-    white-space: normal;
-    line-height: 1.15;
-    flex-shrink: 1;
-  }
-  .brand img {
-    height: 30px;
   }
   .intro-heading {
     gap: 12px;
@@ -75,10 +62,52 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 919px) {
-  .nav-row {
-    display: none;
+@media (max-width: 1180px) {
+  .nav-row a {
+    padding: 9px 5px;
+    font-size: 13px;
   }
+}
+@media (max-width: 900px) {
+  .head-top .inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    min-height: 0;
+    padding: 8px 16px 0;
+  }
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    font-size: 18px;
+  }
+  .brand img {
+    height: 30px;
+  }
+  .brand-name {
+    display: inline;
+  }
+  .head-tools {
+    order: 2;
+  }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    border-top: 1px solid rgba($ink, 0.1);
+    margin-top: 4px;
+  }
+  .nav-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 16px;
+    padding: 3px 0 7px;
+  }
+  .nav-row a {
+    padding: 6px 0;
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 919px) {
   .home-split {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -86,10 +115,36 @@
   .home-split .announce {
     max-height: 520px;
   }
-  .more-menu {
-    min-width: 220px;
+}
+@media (max-width: 760px) {
+  .head-top .inner {
+    flex-wrap: nowrap;
+    padding: 8px 16px;
   }
-  .more-menu li[data-dupe="1"] {
-    display: list-item;
+  .brand {
+    flex: 1 1 0;
+    height: auto;
+    min-width: 0;
+    font-size: 18px;
+  }
+  .brand img {
+    height: 30px;
+  }
+  .brand-name {
+    display: inline;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .head-tools {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .brand {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .brand img {
+    height: 24px;
   }
 }
