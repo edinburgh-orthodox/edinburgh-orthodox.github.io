@@ -1,21 +1,28 @@
 - number: 8
   year: 2026
   file: "documents/magazines/issue-8.pdf"
+  cover: "images/magazines/issue-8.jpg"
 - number: 7
   year: 2024
   file: "documents/magazines/issue-7.pdf"
+  cover: "images/magazines/issue-7.jpg"
 - number: 6
   year: 2024
   file: "documents/magazines/issue-6.pdf"
+  cover: "images/magazines/issue-6.jpg"
 - number: 5
   year: 2023
   file: "documents/magazines/issue-5.pdf"
+  cover: "images/magazines/issue-5.jpg"
 - number: 4
   year: 2022
   file: "documents/magazines/issue-4.pdf"
+  cover: "images/magazines/issue-4.jpg"
 - number: 2
   year: 2021
   file: "documents/magazines/issue-2.pdf"
+  cover: "images/magazines/issue-2.jpg"
 - number: 1
   year: 2021
   file: "documents/magazines/issue-1.pdf"
+  cover: "images/magazines/issue-1.jpg"

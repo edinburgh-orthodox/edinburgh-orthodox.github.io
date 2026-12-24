@@ -7,6 +7,8 @@ Catechetical classes are open to everyone and are offered throughout the year by
 
 For an introduction to Orthodox belief and worship, see [The Orthodox Faith]({{< relref "/orthodox-faith" >}}).
 
+The Spiritual Meadow, our parish magazine, is also a good read: [browse past issues]({{< relref "/magazines" >}}).
+
 ### By appointment
 
 In person or via Zoom, with Fr. Antonios Kakalis.
