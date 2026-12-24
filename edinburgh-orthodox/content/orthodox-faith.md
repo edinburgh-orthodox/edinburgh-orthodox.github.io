@@ -59,7 +59,7 @@ In the Orthodox Church we are in great company: the Angels, Apostles, Martyrs, P
 
 ## Learn more
 
-The Archdiocese of Thyateira and Great Britain also publishes guidance on sacraments and pastoral life:
+The Archdiocese of Thyateira and Great Britain also publishes guidance on sacraments and pastoral life. Please note that these matters are subject to the bishop in charge, who has the final say.
 
 - [Weddings](https://www.thyateira.org.uk/chapel/theorthodoxfaith/weddings/)
 - [Baptisms](https://www.thyateira.org.uk/chapel/theorthodoxfaith/baptisms/)
