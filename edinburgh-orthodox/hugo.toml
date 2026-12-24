@@ -71,6 +71,11 @@ enableRobotsTXT = true
   weight = 80
 
 [[menus.main]]
+  name = "Magazines"
+  pageRef = "/magazines"
+  weight = 85
+
+[[menus.main]]
   name = "History"
   pageRef = "/history"
   weight = 90

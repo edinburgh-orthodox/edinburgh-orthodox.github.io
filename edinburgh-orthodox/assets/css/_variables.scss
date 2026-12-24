@@ -1,12 +1,13 @@
 // Design tokens
-// Live-site colour scheme (edinburgh-orthodox.org.uk): white page, gold
-// header, black text and the same burgundy accent.
-$paper:     #ffffff;   // page background
-$cream:     #ffffff;   // card surface
-$ink:       #000000;   // body text
+// Warm parchment scheme: parchment page background, warm white cards,
+// gold header, charcoal text and the burgundy accent.
+$paper:     #f7f2e8;   // page background
+$cream:     #fffdf8;   // card and panel surface
+$ink:       #292522;   // body text
 $crimson:   #7b1e26;   // deep burgundy, the site's brand accent
-$muted:     #6b635c;   // secondary text
-$line:      #dbdbdb;   // borders
+$muted:     #6a6057;   // secondary text
+$line:      #e2d8c8;   // warm borders
+$hover:     #f0e8db;   // hover and active background
 $header-bg: #ddcd87;   // gold header bar
 
 $font-display: "Iowan Old Style", Palatino, Georgia, serif;

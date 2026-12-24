@@ -9,7 +9,7 @@
   --pf-border: #{$line};
   --pf-border-focus: #{$crimson};
   --pf-outline-focus: #{$crimson};
-  --pf-hover: #f3efe6;
+  --pf-hover: #{$hover};
   --pf-mark: #{$crimson};
   --pf-border-radius: 8px;
   --pf-modal-backdrop: #{rgba($ink, 0.35)};
@@ -88,13 +88,13 @@
   --pf-border: transparent;
   --pf-border-focus: transparent;
   --pf-background: transparent;
-  --pf-hover: #f3efe6;
+  --pf-hover: #{$hover};
   --pf-border-radius: 999px;
   border-radius: 999px;
   flex-shrink: 0;
 }
 .search-trigger:hover {
-  background: #f3efe6;
+  background: $hover;
 }
 // Pagefind returns focus here when the dialog closes; the ring is hidden for
 // that returned focus, but tabbing to the button still shows it.
@@ -155,7 +155,7 @@
   margin: 0;
   padding: 64px 20px 20px;
   list-style: none;
-  background: $paper;
+  background: $cream;
   border-left: 1px solid $line;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
   transform: translateX(100%);
@@ -173,7 +173,7 @@
   font-size: 17px;
 }
 .more-menu a:hover {
-  background: #f3efe6;
+  background: $hover;
 }
 .drawer-close {
   position: absolute;

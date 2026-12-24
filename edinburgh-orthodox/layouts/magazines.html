@@ -1,0 +1,32 @@
+{{/* Magazines page listing every issue with a PDF preview and download link. */}}
+{{ define "main" }}
+    <div class="wrap">
+        <section class="page-section magazines-page">
+            <h1>{{ .Title }}</h1>
+            {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
+
+            <div class="magazine-list">
+                {{ range $i, $mag := hugo.Data.magazines }}
+                    <article class="magazine-issue">
+                        <div class="magazine-head">
+                            <div>
+                                <h2>Issue {{ $mag.number }}</h2>
+                                <p class="magazine-year">{{ $mag.year }}</p>
+                            </div>
+                            <div class="magazine-actions">
+                                <a class="btn ghost" href="{{ $mag.file | relURL }}" target="_blank" rel="noopener" aria-label="Open Issue {{ $mag.number }} in a new tab">Open PDF</a>
+                                <a class="btn" href="{{ $mag.file | relURL }}" download aria-label="Download Issue {{ $mag.number }} PDF">Download PDF</a>
+                            </div>
+                        </div>
+                        <details class="magazine-preview"{{ if eq $i 0 }} open{{ end }}>
+                            <summary>Preview Issue {{ $mag.number }}</summary>
+                            <div class="magazine-viewer-wrap">
+                                <iframe class="magazine-viewer" src="{{ $mag.file | relURL }}" title="Issue {{ $mag.number }} of The Spiritual Meadow" loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"></iframe>
+                            </div>
+                        </details>
+                    </article>
+                {{ end }}
+            </div>
+        </section>
+    </div>
+{{ end }}

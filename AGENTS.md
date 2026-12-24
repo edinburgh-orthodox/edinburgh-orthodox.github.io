@@ -37,7 +37,7 @@ Pages now, and the WordPress subscription should stop once the domain points her
 - `edinburgh-orthodox/content/news/` - news posts, one file or page bundle each.
   `draft = true` keeps a post out of the published build.
 - `edinburgh-orthodox/data/` - the structured content: `services.yaml`, `announcements.yaml`,
-  `churches.yaml`, `wishlist.yaml`, `faq.yaml`.
+  `churches.yaml`, `magazines.yaml`, `wishlist.yaml`, `faq.yaml`.
 - `edinburgh-orthodox/layouts/` - templates, including the header, footer, and news list
   partials.
 - `edinburgh-orthodox/assets/css/` - SCSS partials, imported by `main.scss`. The design
