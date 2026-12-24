@@ -1,24 +1,24 @@
 function initializeNavigation() {
     const toggle = document.querySelector(".nav-toggle");
-    const nav = document.querySelector(".site-nav");
+    const menu = document.querySelector(".mobile-menu");
     const closeButton = document.querySelector(".drawer-close");
 
-    if (!(toggle instanceof HTMLButtonElement) || !(nav instanceof HTMLElement)) {
+    if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) {
         return;
     }
 
     const closeDrawer = () => {
-        nav.classList.remove("open");
+        menu.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
     };
 
     const openDrawer = () => {
-        nav.classList.add("open");
+        menu.classList.add("open");
         toggle.setAttribute("aria-expanded", "true");
     };
 
     toggle.addEventListener("click", () => {
-        if (nav.classList.contains("open")) {
+        if (menu.classList.contains("open")) {
             closeDrawer();
         } else {
             openDrawer();
@@ -27,15 +27,61 @@ function initializeNavigation() {
 
     closeButton?.addEventListener("click", closeDrawer);
 
-    nav.addEventListener("click", (event) => {
-        if (event.target === nav) {
+    menu.addEventListener("click", (event) => {
+        if (event.target === menu) {
             closeDrawer();
         }
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && nav.classList.contains("open")) {
+        if (event.key === "Escape" && menu.classList.contains("open")) {
             closeDrawer();
+        }
+    });
+}
+
+function initializeNavDropdowns() {
+    const items = [...document.querySelectorAll(".nav-item.has-children")];
+
+    if (!items.length) {
+        return;
+    }
+
+    const closeAll = () => {
+        items.forEach((item) => item.classList.remove("open"));
+    };
+
+    items.forEach((item) => {
+        const link = item.querySelector(":scope > a");
+
+        if (!(link instanceof HTMLAnchorElement)) {
+            return;
+        }
+
+        // On touch screens there is no hover, so the first tap opens the
+        // panel; a second tap follows the parent link.
+        link.addEventListener("click", (event) => {
+            if (!window.matchMedia("(hover: none)").matches) {
+                return;
+            }
+
+            if (!item.classList.contains("open")) {
+                event.preventDefault();
+                closeAll();
+                item.classList.add("open");
+            }
+        });
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest(".nav-item.has-children")) {
+            closeAll();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeAll();
         }
     });
 }
@@ -65,6 +111,19 @@ function initializeHeaderScroll() {
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Keep fragment links clear of the sticky header as its height changes.
+    const syncOffset = () => {
+        document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    };
+
+    syncOffset();
+
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(syncOffset).observe(header);
+    } else {
+        window.addEventListener("resize", syncOffset);
+    }
 }
 
 // Pagefind hands focus back to the search button when the dialog closes. If the
@@ -132,5 +191,6 @@ function initializeSearchFocusReturn() {
 }
 
 initializeNavigation();
+initializeNavDropdowns();
 initializeHeaderScroll();
 initializeSearchFocusReturn();

@@ -12,85 +12,92 @@ enableRobotsTXT = true
   news = "/news/:contentbasename/"
 
 [[menus.main]]
+  identifier = "churches"
   name = "Our Churches"
   pageRef = "/churches"
   weight = 10
-  [menus.main.params]
-    primary = true
 
 [[menus.main]]
-  name = "Donate"
-  pageRef = "/donations"
-  weight = 20
-  [menus.main.params]
-    primary = true
-
-[[menus.main]]
+  identifier = "clergy"
   name = "Clergy"
   pageRef = "/clergy"
-  weight = 40
-  [menus.main.params]
-    primary = true
+  weight = 20
 
 [[menus.main]]
-  name = "News"
-  pageRef = "/news"
-  weight = 50
-  [menus.main.params]
-    primary = true
-
-# TODO: Uncomment the FAQ menu entry once the page is ready to ship, and set
-# draft = false in content/faq.md.
-# [[menus.main]]
-#   name = "FAQ"
-#   pageRef = "/faq"
-#   weight = 60
-#   [menus.main.params]
-#     primary = true
-
-[[menus.main]]
-  name = "Contact"
-  pageRef = "/contact"
-  weight = 65
-  [menus.main.params]
-    primary = true
-
-[[menus.main]]
+  identifier = "catechesis"
   name = "Catechesis"
   pageRef = "/catechesis"
-  weight = 66
+  weight = 30
 
 [[menus.main]]
+  identifier = "orthodox-faith"
   name = "Orthodox Faith"
   pageRef = "/orthodox-faith"
-  weight = 67
+  weight = 35
 
 [[menus.main]]
+  identifier = "news"
+  name = "News"
+  pageRef = "/news"
+  weight = 40
+
+[[menus.main]]
+  identifier = "magazines"
+  name = "Magazines"
+  pageRef = "/magazines"
+  weight = 45
+
+[[menus.main]]
+  identifier = "confessions"
   name = "Confessions"
   pageRef = "/confessions"
-  weight = 70
+  weight = 50
+
+[[menus.main]]
+  identifier = "community"
+  name = "Community"
+  pageRef = "/other-communities"
+  weight = 60
+
+[[menus.main]]
+  name = "Our History"
+  pageRef = "/history"
+  parent = "community"
+  weight = 61
 
 [[menus.main]]
   name = "Other Communities"
   pageRef = "/other-communities"
-  weight = 80
-
-[[menus.main]]
-  name = "Magazines"
-  pageRef = "/magazines"
-  weight = 85
-
-[[menus.main]]
-  name = "History"
-  pageRef = "/history"
-  weight = 90
+  parent = "community"
+  weight = 62
 
 [[menus.main]]
   name = "Orthodox School"
   url = "https://saintandrewsorthodoxchurchschool.org.uk/"
-  weight = 100
+  parent = "community"
+  weight = 63
   [menus.main.params]
     external = true
+
+# TODO: Uncomment the FAQ menu entry once the page is ready to ship, and set
+# draft = false in content/faq.md.
+# [[menus.main]]
+#   identifier = "faq"
+#   name = "FAQ"
+#   pageRef = "/faq"
+#   weight = 45
+
+[[menus.main]]
+  identifier = "contact"
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 70
+
+[[menus.main]]
+  identifier = "donate"
+  name = "Donate"
+  pageRef = "/donations"
+  weight = 80
 
 [markup]
   [markup.goldmark]

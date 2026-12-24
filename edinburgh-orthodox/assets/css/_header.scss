@@ -15,60 +15,40 @@
   --pf-modal-backdrop: #{rgba($ink, 0.35)};
 }
 
-// Header: paper background, site title left with a small logo, nav right.
+// Header: one slim translucent bar, Apple-style. Brand, all menu links and
+// search share a single row on desktop; links wrap underneath on small screens.
 .site-head {
   position: sticky;
   top: 0;
   z-index: 45;
-  background: $header-bg;
-  border-bottom: 1px solid $line;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-// The blur sits on a pseudo-element so the fixed drawer is not trapped inside
-// a backdrop-filter containing block.
-.site-head::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgba($header-bg, 0.96);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: box-shadow 0.2s ease;
 }
 .site-head.is-scrolled {
-  background: transparent;
-  box-shadow: 0 1px 0 rgba($ink, 0.06), 0 10px 24px rgba($ink, 0.06);
+  box-shadow: 0 1px 0 rgba($ink, 0.08), 0 8px 22px rgba($ink, 0.08);
 }
-.site-head.is-scrolled::before {
-  opacity: 1;
+.head-top {
+  background: $header-bg;
+  border-bottom: 1px solid rgba($ink, 0.1);
 }
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .site-head::before {
-    background: rgba($header-bg, 0.78);
-    -webkit-backdrop-filter: blur(14px) saturate(1.3);
-    backdrop-filter: blur(14px) saturate(1.3);
-  }
-}
-.site-head .inner {
+.head-top .inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 48px;
-  padding: 16px 24px;
-  max-width: 1200px;
+  gap: 18px;
+  max-width: 1240px;
+  min-height: 66px;
   margin: 0 auto;
+  padding: 0 24px;
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
   font-family: $font-display;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 600;
   color: $ink;
   text-decoration: none;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.3px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -76,13 +56,194 @@
   height: 36px;
   width: auto;
   border-radius: 50%;
+  flex-shrink: 0;
+}
+// Match Apple's compact global nav: mark only on desktop, name returns when
+// the links wrap below the brand row on small screens.
+.brand-name {
+  display: none;
+}
+.site-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nav-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-row a {
+  display: inline-block;
+  padding: 10px 7px;
+  color: rgba($ink, 0.84);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+.nav-row a:hover {
+  color: $crimson;
+}
+.nav-row a[aria-current="page"] {
+  color: $crimson;
+  font-weight: 600;
+}
+.nav-item.has-children {
+  position: relative;
+}
+.nav-item > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-caret {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.18s ease;
+}
+.nav-item.has-children:hover .nav-caret,
+.nav-item.has-children:focus-within .nav-caret,
+.nav-item.has-children.open .nav-caret {
+  transform: rotate(225deg) translateY(-1px);
 }
 
-.nav-area {
+// Frosted backdrop and floating dropdown when a nav group is open.
+.nav-overlay {
+  position: fixed;
+  inset: var(--header-height, 67px) 0 0 0;
+  z-index: 40;
+  background: rgba($ink, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .nav-overlay {
+    -webkit-backdrop-filter: blur(3px) saturate(0.85);
+    backdrop-filter: blur(3px) saturate(0.85);
+  }
+}
+.site-head:has(.nav-item.has-children:hover) .nav-overlay,
+.site-head:has(.nav-item.has-children:focus-within) .nav-overlay,
+.site-head:has(.nav-item.has-children.open) .nav-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 50;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  background: $cream;
+  border: 1px solid rgba($ink, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba($ink, 0.18), 0 2px 8px rgba($ink, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+// Invisible bridge so the pointer can cross the gap into the card.
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .nav-dropdown {
+    background: rgba($cream, 0.84);
+    -webkit-backdrop-filter: saturate(1.6) blur(24px);
+    backdrop-filter: saturate(1.6) blur(24px);
+  }
+}
+.nav-item.has-children:hover > .nav-dropdown,
+.nav-item.has-children:focus-within > .nav-dropdown,
+.nav-item.has-children.open > .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.nav-dropdown-inner {
+  margin: 0;
+}
+.nav-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-dropdown-list a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: $ink;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nav-dropdown-list a:hover {
+  color: $crimson;
+  background: rgba($crimson, 0.08);
+}
+.nav-dropdown-list a[aria-current="page"] {
+  color: $crimson;
+  font-weight: 600;
+}
+
+.head-tools {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+  flex-shrink: 0;
 }
+
+// Phone-only burger and drawer.
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0 auto;
+  background: $ink;
+}
+.mobile-menu {
+  display: none;
+}
+
 // Borderless icon button: the magnifier alone, with a soft tint on hover.
 .search-trigger {
   --pf-border: transparent;
@@ -101,117 +262,112 @@
 .search-trigger.is-focus-returned {
   --pf-outline-focus: transparent;
 }
-.site-nav {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.nav-row {
-  display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 22px;
-  flex-wrap: nowrap;
-}
-.nav-row a,
-.more-menu a {
-  color: $ink;
-  text-decoration: none;
-  font-size: 16px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.nav-row a:hover,
-.more-menu a:hover {
-  color: $crimson;
-  text-decoration: none;
-}
 
-// The current page is marked in the brand red, with no box.
-.nav-row a[aria-current="page"],
-.more-menu a[aria-current="page"] {
-  color: $crimson;
-}
 .nav-row a:focus-visible,
 .more-menu a:focus-visible,
+.nav-toggle:focus-visible,
+.drawer-close:focus-visible,
 .btn:focus-visible {
   outline: 2px solid $crimson;
   outline-offset: 2px;
 }
 
-// Side drawer: slides in over the right edge, opened by the burger.
-.more-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 320px;
-  max-width: 84vw;
-  margin: 0;
-  padding: 64px 20px 20px;
-  list-style: none;
-  background: $cream;
-  border-left: 1px solid $line;
-  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
-  transform: translateX(100%);
-  transition: transform 0.25s ease;
-  z-index: 60;
-  overflow-y: auto;
-}
-.site-nav.open .more-menu {
-  transform: translateX(0);
-}
-.more-menu a {
-  display: block;
-  padding: 12px 14px;
-  border-radius: 6px;
-  font-size: 17px;
-}
-.more-menu a:hover {
-  background: $hover;
-}
-.drawer-close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: none;
-  border: 0;
-  font-size: 28px;
-  line-height: 1;
-  color: $ink;
-  cursor: pointer;
-}
-.more-menu li[data-dupe="1"] {
-  display: none;
-}
-.site-nav.open::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.28);
-  z-index: 55;
-}
-.nav-toggle {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  width: 40px;
-  height: 32px;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-.nav-toggle span {
-  display: block;
-  height: 2px;
-  width: 22px;
-  background: $ink;
-  margin: 0 auto;
+@media (max-width: 760px) {
+  .site-nav {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .mobile-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba($ink, 0.32);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .mobile-menu.open {
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .mobile-menu.open::before {
+    opacity: 1;
+  }
+  .more-menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    max-width: 84vw;
+    margin: 0;
+    padding: 64px 20px 20px;
+    list-style: none;
+    background: $cream;
+    border-left: 1px solid $line;
+    box-shadow: -8px 0 28px rgba($ink, 0.16);
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+  }
+  .mobile-menu.open .more-menu {
+    transform: translateX(0);
+  }
+  .more-menu a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 6px;
+    color: $ink;
+    text-decoration: none;
+    font-size: 17px;
+  }
+  .more-menu a:hover {
+    color: $crimson;
+    background: $hover;
+  }
+  .more-menu a[aria-current="page"] {
+    color: $crimson;
+    font-weight: 600;
+  }
+  .more-group-label {
+    display: block;
+    padding: 14px 14px 4px;
+    color: $muted;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .more-sub {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 4px 12px;
+  }
+  .more-sub a {
+    font-size: 16px;
+    padding: 10px 14px;
+  }
+
+  .drawer-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 1;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: $ink;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+  }
 }

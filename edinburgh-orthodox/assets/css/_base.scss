@@ -39,10 +39,10 @@ body {
 }
 
 // The header is sticky, so fragment links (search sub-results, in-page links)
-// would otherwise land the target underneath it. 96px clears the header (75px
-// desktop, 79px on phones) with a little breathing room.
+// would otherwise land the target underneath it. The script keeps
+// --header-height current as the header wraps or resizes.
 :target {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--header-height, 96px) + 16px);
 }
 
 // All links: ink, no underline. Specific rules below override where needed.
