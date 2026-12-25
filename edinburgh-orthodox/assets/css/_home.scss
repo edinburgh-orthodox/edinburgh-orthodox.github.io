@@ -1,5 +1,5 @@
 // Homepage styles — "cathedral editorial".
-// Hero with a parish letterhead, arched icon and welcome copy; an oxblood
+// Hero with a parish letterhead, full icon and welcome copy; an oxblood
 // Next Sunday band; a week of service cells; notice cards; churches; news;
 // a dark support band and a closing history note.
 
@@ -10,10 +10,7 @@
   position: relative;
   margin: 0 0 8px;
   padding: 40px 0 4px;
-  // Soft gold glow from the top edge, like light through a high window.
-  background:
-    radial-gradient(900px 380px at 50% -160px, rgba($gold-bright, 0.38), transparent 72%),
-    $paper;
+  background: $paper;
 }
 .hero-masthead {
   display: flex;
@@ -51,8 +48,8 @@
   justify-content: center;
   text-align: left;
 }
-// The icon sits in a church-window arch: fully rounded top, squared base,
-// cream frame and a soft shadow so it reads as a hanging panel.
+// The full icon is shown uncropped in a simple cream frame with a soft
+// shadow, like a mounted print.
 .hero-portrait {
   margin: 0;
   justify-self: end;
@@ -62,9 +59,7 @@
   width: 100%;
   max-width: 330px;
   height: auto;
-  aspect-ratio: 1135 / 1303;
-  object-fit: cover;
-  border-radius: 999px 999px 20px 20px;
+  border-radius: 14px;
   border: 8px solid $cream;
   outline: 1px solid rgba($gold, 0.55);
   box-shadow: $shadow-lg;
@@ -115,7 +110,7 @@
   position: relative;
   margin: 44px 0 12px;
   padding: 26px 34px;
-  background: linear-gradient(120deg, $crimson 0%, $crimson-deep 100%);
+  background: $crimson;
   color: $dark-text;
   border-radius: 18px;
   box-shadow: $shadow-md;
@@ -125,18 +120,6 @@
   align-items: center;
   text-align: left;
   overflow: hidden;
-}
-// Faint gold halo in the corner so the band does not read as a flat block.
-.next-service::before {
-  content: "";
-  position: absolute;
-  right: -80px;
-  top: -120px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba($gold-bright, 0.22), transparent 70%);
-  pointer-events: none;
 }
 .next-service-kicker {
   grid-column: 1;
@@ -280,7 +263,7 @@
 // Today is tinted rather than filled so service text keeps its contrast; the
 // badge and crimson date carry the signal too (not colour alone).
 .cal-day.is-today {
-  background: linear-gradient(180deg, rgba($gold-bright, 0.28), rgba($gold-bright, 0.1) 46%, $cream 100%);
+  background: rgba($gold-bright, 0.22);
   box-shadow: inset 0 0 0 1px rgba($crimson, 0.45);
 }
 .cal-day.is-today .cal-date {
@@ -598,24 +581,12 @@
   gap: 32px;
   margin: 72px 0;
   padding: 40px 44px;
-  background: linear-gradient(135deg, $dark-soft 0%, $dark 70%);
+  background: $dark;
   border: 1px solid rgba($gold, 0.32);
   border-radius: 20px;
   color: $dark-text;
   overflow: hidden;
   box-shadow: $shadow-md;
-}
-// Warm glow from the right, echoing the gold accents elsewhere.
-.support-band::after {
-  content: "";
-  position: absolute;
-  right: -120px;
-  bottom: -160px;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba($gold-bright, 0.2), transparent 70%);
-  pointer-events: none;
 }
 .support-band > div {
   position: relative;

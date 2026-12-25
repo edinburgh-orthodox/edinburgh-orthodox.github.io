@@ -1,46 +1,34 @@
-// Footer: dark ink band with a gold hairline, anchoring the page and giving
-// every link a quiet, high-contrast resting place.
+// Footer: quiet light band separated by a hairline, so the closing links
+// stay part of the page rather than competing with the content.
 .site-foot {
-  margin-top: 80px;
-  background: $dark;
-  border-top: 3px solid $gold;
-  padding: 44px 0 48px;
-  color: $dark-muted;
+  border-top: 1px solid $line;
+  padding: 32px 0 40px;
+  color: $muted;
   font-size: 14px;
 }
 .site-foot .foot-inner {
-  max-width: 1160px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 24px;
 }
 .site-foot .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-bottom: 22px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid $dark-line;
+  gap: 8px 16px;
+  margin-bottom: 18px;
 }
 .site-foot a {
-  color: $dark-text;
+  color: $crimson;
   text-decoration: none;
-  transition: color 0.15s ease;
 }
 .site-foot a:hover {
-  color: $gold-bright;
-  text-decoration: none;
+  text-decoration: underline;
 }
 .site-foot .foot-contact {
-  margin: 0 0 8px;
-  color: $dark-muted;
+  margin-bottom: 6px;
 }
 .site-foot .foot-contact a {
-  color: $gold-bright;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-foot .foot-contact a:hover {
-  color: #fff;
+  color: $ink;
 }
 .site-foot p {
   margin: 0 0 8px;

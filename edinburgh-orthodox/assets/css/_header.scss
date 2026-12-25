@@ -31,7 +31,7 @@
   box-shadow: 0 1px 0 rgba($ink, 0.08), 0 12px 28px -12px rgba($ink, 0.22);
 }
 .head-top {
-  background: linear-gradient(180deg, #e6d795 0%, #d7c377 100%);
+  background: $header-bg;
   border-bottom: 1px solid rgba(63, 42, 8, 0.22);
   transition: background-color 0.2s ease;
 }
