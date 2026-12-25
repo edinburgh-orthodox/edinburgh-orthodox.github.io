@@ -1,0 +1,76 @@
+{{/* Renders a week's announcement content as separate cards, split on the H2
+     headings editors write in content/announcements/<week>.md. Contract:
+       - style "sections" (homepage): the first H2 (Upcoming events) fills the
+         wide left column; the second and third (Announcements, Confessions)
+         are wrapped in .notice-side and stack in the right column.
+       - style "cards" (default, permanent week page): one stacked .notice-block
+         per H2.
+     headingTag chooses the notice-title level. When it is not "h2" the inner
+     Markdown H3 event headings are downgraded to H4 so the page keeps one H1
+     and the heading order stays continuous. */}}
+{{- $content := .content | default "" -}}
+{{- $headingTag := .headingTag | default "h3" -}}
+{{- $style := .style | default "cards" -}}
+{{- $parts := split $content "<h2" -}}
+{{- $listClass := cond (eq $style "sections") "notice-sections" "notice-list" -}}
+<div class="{{ $listClass }}">
+{{- if eq $style "sections" -}}
+    {{- if gt (len $parts) 1 -}}
+        {{- $preamble := index $parts 0 -}}
+        {{- if trim $preamble " \n\r\t" -}}
+            <section class="notice-section">
+                <div class="notice-section-body">{{ $preamble | safeHTML }}</div>
+            </section>
+        {{- end -}}
+        {{- range $i, $part := $parts -}}
+            {{- if gt $i 0 -}}
+                {{- if eq $i 2 -}}<div class="notice-side">{{- end -}}
+                {{- $chunk := printf "<h2%s" $part -}}
+                {{- $title := replaceRE `(?s)^<h2[^>]*>(.*?)</h2>.*` "$1" $chunk -}}
+                {{- $body := replaceRE `(?s)^<h2[^>]*>.*?</h2>\s*` "" $chunk -}}
+                <section class="notice-section">
+                    <h2 class="notice-section-title">{{ $title | safeHTML }}</h2>
+                    <div class="notice-section-body">{{ $body | safeHTML }}</div>
+                </section>
+            {{- end -}}
+        {{- end -}}
+        {{- if gt (len $parts) 2 -}}</div>{{- end -}}
+    {{- else -}}
+        <section class="notice-section">
+            <div class="notice-section-body">{{ $content | safeHTML }}</div>
+        </section>
+    {{- end -}}
+{{- else -}}
+    {{- if gt (len $parts) 1 -}}
+        {{- $preamble := index $parts 0 -}}
+        {{- if trim $preamble " \n\r\t" -}}
+            <section class="notice-block">
+                <div class="notice-block-body">{{ $preamble | safeHTML }}</div>
+            </section>
+        {{- end -}}
+        {{- range $i, $part := $parts -}}
+            {{- if gt $i 0 -}}
+                {{- $chunk := printf "<h2%s" $part -}}
+                {{- $title := replaceRE `(?s)^<h2[^>]*>(.*?)</h2>.*` "$1" $chunk -}}
+                {{- $body := replaceRE `(?s)^<h2[^>]*>.*?</h2>\s*` "" $chunk -}}
+                {{- if ne $headingTag "h2" -}}
+                    {{- $body = replaceRE `<h3` `<h4` $body -}}
+                    {{- $body = replaceRE `</h3>` `</h4>` $body -}}
+                {{- end -}}
+                <section class="notice-block">
+                    {{- if eq $headingTag "h2" -}}
+                        <h2 class="notice-block-title">{{ $title | safeHTML }}</h2>
+                    {{- else -}}
+                        <h3 class="notice-block-title">{{ $title | safeHTML }}</h3>
+                    {{- end -}}
+                    <div class="notice-block-body">{{ $body | safeHTML }}</div>
+                </section>
+            {{- end -}}
+        {{- end -}}
+    {{- else -}}
+        <section class="notice-block">
+            <div class="notice-block-body">{{ $content | safeHTML }}</div>
+        </section>
+    {{- end -}}
+{{- end -}}
+</div>

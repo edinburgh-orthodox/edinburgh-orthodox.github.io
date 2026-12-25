@@ -11,6 +11,11 @@
                         <article class="church-block">
                             <h2>{{ .name }}</h2>
                             <p class="muted">{{ .address }}</p>
+                            <p class="church-actions">
+                                <a href="{{ .mapURL }}" target="_blank" rel="noopener">Open in Google Maps</a>
+                                <span class="dot" aria-hidden="true">·</span>
+                                <button class="copy-address link-button" type="button" data-address="{{ .address }}">Copy address</button>
+                            </p>
                             <p>{{ .description }}</p>
                             {{ with .websiteURL }}<p><a href="{{ . }}" target="_blank" rel="noopener">Visit the school website</a></p>{{ end }}
                         </article>

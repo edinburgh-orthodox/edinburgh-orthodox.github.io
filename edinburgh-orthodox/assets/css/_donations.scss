@@ -57,6 +57,10 @@
 }
 
 
+// The bookstore and wishlist styles below belong to the commented-out markup
+// in layouts/donations.html and the guarded functions in assets/js/donations.js.
+// They are kept so the feature can be switched on without rewriting CSS, but
+// nothing currently renders these classes.
 // Bookstore (honesty box)
 .bookshop-fields {
   display: flex;

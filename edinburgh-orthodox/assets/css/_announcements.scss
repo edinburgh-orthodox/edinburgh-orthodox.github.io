@@ -80,6 +80,143 @@
   color: $crimson;
   font-weight: 600;
 }
+
+// Two layouts share this partial:
+//   .notice-sections - homepage: first section wide on the left, the rest
+//                      stacked in .notice-side (see announcement-sections.html).
+//   .notice-list     - permanent week page: simple stacked cards.
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.notice-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.notice-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.notice-section {
+  margin: 0;
+  padding: 20px 24px;
+  background: $cream;
+  border: 1px solid $line;
+  border-left: 3px solid $crimson;
+  border-radius: 8px;
+}
+.notice-section-title {
+  margin: 0 0 12px;
+  font-family: $font-display;
+  font-size: 22px;
+  line-height: 1.2;
+  color: $crimson;
+}
+.notice-section-body {
+  max-width: none;
+}
+.notice-section-body p {
+  margin: 0 0 12px;
+}
+.notice-section-body > :last-child {
+  margin-bottom: 0;
+}
+// Second-level headings inside a weekly notice are the individual notices
+// (for example "Christmas Day Community Meal").
+.notice-section-body h3 {
+  margin: 18px 0 6px;
+  font-family: $font-display;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: $crimson;
+}
+.notice-section-body h3:first-child {
+  margin-top: 0;
+}
+// Editors mark inline labels with Markdown emphasis (*TRAVEL*, *TIMETABLE*);
+// in notices those become small uppercase labels rather than italics.
+.notice-section-body em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+.notice-section-body a {
+  color: $crimson;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.notice-block {
+  margin: 0;
+  background: $cream;
+  border: 1px solid $line;
+  border-left: 3px solid $crimson;
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.notice-block-title {
+  margin: 0 0 8px;
+  color: $crimson;
+  font-family: $font-sans;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.notice-block-body p {
+  margin: 0 0 12px;
+}
+.notice-block-body > :last-child {
+  margin-bottom: 0;
+}
+// Single-week pages use H2 for notice titles, so the notice titles inside
+// keep their Markdown H3 level. The partial downgrades them to H4 only when
+// it is asked for a non-H2 heading, hence both selectors.
+.notice-block-body h3,
+.notice-block-body h4 {
+  margin: 18px 0 6px;
+  font-family: $font-display;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  color: $crimson;
+}
+.notice-block-body h4 {
+  font-size: 19px;
+}
+.notice-block-body h3:first-child,
+.notice-block-body h4:first-child {
+  margin-top: 0;
+}
+.notice-block-body em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+.notice-block-body a {
+  color: $crimson;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.announcement-page .notice-list {
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .notice-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 560px) {
   .announcement-card {
     flex-direction: column;

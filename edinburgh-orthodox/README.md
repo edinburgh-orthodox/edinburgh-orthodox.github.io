@@ -9,11 +9,16 @@ WordPress admin.
 From the repository root:
 
 ```sh
-hugo server --source edinburgh-orthodox
+make
 ```
 
-Open `http://localhost:1313/`. The workflows pin Hugo (extended) version `0.165.0`, so match
-that if a build behaves differently on your machine.
+Open `http://localhost:1414/`. This builds the site, creates the Pagefind search index, and
+serves the indexed result, so search works locally. Run it again after content or template
+changes; there is no live reload. `make build` builds and indexes without serving, and
+`make clean` removes `edinburgh-orthodox/public/`.
+
+The workflows pin Hugo (extended) version `0.165.0`, so match that if a build behaves
+differently on your machine.
 
 ## Build and deploy
 
@@ -38,18 +43,9 @@ npx -y pagefind@1.6.0 --site edinburgh-orthodox/public
 ```
 
 Nothing runs on a server. Visitors download the index and the search happens in the browser,
-which is why it works on the free GitHub Pages and Cloudflare Pages plans.
-
-The index is not part of `hugo server`, so search cannot work in the normal preview. To try it
-locally, build to disk and let Pagefind serve the result:
-
-```sh
-hugo --source edinburgh-orthodox --minify -d edinburgh-orthodox/public
-npx -y pagefind@1.6.0 --site edinburgh-orthodox/public --serve
-```
-
-Open `http://localhost:1414/`. Bump the Pagefind version in both workflows together when you
-upgrade it, and keep the pin in the two places in step.
+which is why it works on the free GitHub Pages and Cloudflare Pages plans. `make` keeps the
+Hugo and Pagefind steps together. Bump the Pagefind version in the Makefile and both workflows
+together when you upgrade it.
 
 ## Add a news post
 
@@ -83,18 +79,78 @@ content/news/parish-feast/
 ![The procession leaving Chapel Street](procession.jpg)
 ```
 
+## Weekly announcements
+
+Announcements are one Markdown file per week in `content/announcements/`. From this directory:
+
+```sh
+hugo new content announcements/2026-12-27.md
+```
+
+That uses `archetypes/announcements.md`. Set the title and date for the Sunday of the week, then
+write notices under these `##` sections, in this order:
+
+```markdown
+## Upcoming events
+
+### Christmas Day Community Meal
+
+Date, start time, street address and description.
+
+## Announcements
+
+### Memorial services
+
+Details of the notice.
+
+## Confessions
+
+How to arrange an appointment, or the current confession times.
+```
+
+Use a `###` heading for each event or notice. The homepage displays **Upcoming events** wide,
+with **Announcements** and **Confessions** stacked beside it. Every week also gets its own page
+under `/announcements/`, newest first. The old weeks stay in the archive; do not delete them.
+
+## Weekly services
+
+The homepage **Weekly Services** grid and the **Next Sunday Divine Liturgy** card both read
+`data/services.yaml`. Each day has an ISO date, an optional note, and a `services` list. Keep
+name, time and location as separate fields:
+
+```yaml
+- date: 2026-12-27
+  note: Sunday after Christmas.
+  services:
+    - name: Matins
+      time: 8:30am
+      location: Chapel Street
+    - name: Hierarchical Divine Liturgy
+      time: 10:00am
+      location: Chapel Street
+```
+
+- Include all seven days of the week, oldest to newest.
+- `location` must match a church `name` in `data/churches.yaml`.
+- `note` is optional and appears under that day.
+- Clicking a service on the homepage opens its detail card; the card uses the same name, time,
+  location and note.
+- The Next Sunday card picks the first Sunday on or after today containing a service with
+  `Divine Liturgy` in its name. Update the file before Sunday so the card stays populated.
+
 ## Edit site pages
 
 Most pages are plain Markdown files under `content/`:
 
 - `content/clergy.md`
 - `content/contact.md`
-- Future pages such as `content/history.md`
+- `content/history.md`
 
 Structured information is kept in `data/` when a layout needs it:
 
 - `data/churches.yaml` supplies the homepage and Our Churches page.
-- `data/services.yaml` supplies the weekly services. It currently holds a sample week.
+- `data/services.yaml` supplies the weekly services and Next Sunday card. Edit it for the coming
+  week before Sunday.
 - `content/announcements/` holds the weekly announcements, one Markdown file per week. The
   newest is shown on the homepage and past weeks are listed at `/announcements/`.
 - `data/magazines.yaml` supplies the magazine issues and their PDF links.
@@ -102,5 +158,4 @@ Structured information is kept in `data/` when a layout needs it:
 - `data/faq.yaml` supplies the FAQ questions and answers.
 
 Navigation links are defined once in `hugo.toml` under `menus.main`. A link whose page does
-not exist yet carries a `TODO` comment in `hugo.toml` and points at `#`; create the page, then
-swap the placeholder URL for a `pageRef`.
+not exist yet points at `#`; create the page, then swap the placeholder URL for a `pageRef`.

@@ -1,3 +1,11 @@
+// Responsive overrides live here (rather than inside each component file) so
+// the breakpoints can be reviewed together. Breakpoints in use:
+//   1180px - tighten the single-row desktop nav so 11 items still fit
+//    900px - nav wraps under the brand; weekly grid becomes day rows; TOC collapses
+//    760px - phone: burger + drawer replaces the nav; hero and cards tighten
+//    560px - small phones: logos, galleries, bank table, support band
+//    360px - very narrow phones: shrink brand text and logo
+
 // Church rows stack below tablet width: the card first, then its map.
 @media (max-width: 760px) {
   .church-row {
@@ -20,14 +28,12 @@
     font-size: 12px;
     letter-spacing: 0.06em;
   }
-  .cal-day {
-    flex-direction: column;
-    gap: 4px;
-  }
   .intro p .dropcap {
     font-size: 48px;
     line-height: 0.8;
   }
+  // Styles for the parked bookstore block in layouts/donations.html; kept
+  // beside the desktop rules so re-enabling that markup needs no CSS work.
   .bookshop-fields {
     flex-wrap: wrap;
   }
@@ -107,17 +113,98 @@
     padding: 6px 0;
     font-size: 13.5px;
   }
-}
-@media (max-width: 919px) {
-  .home-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+  .cal-header {
+    flex-direction: column;
+    gap: 4px;
   }
-  .home-split .announce {
-    max-height: 520px;
+  // Below 900px the seven-column week grid is too cramped for readable
+  // service names, so each day becomes a horizontal row (date left, details
+  // right). Empty days are hidden because the row layout has no grid context.
+  .cal-grid {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .cal-day:not(.has-services) {
+    display: none;
+  }
+  .cal-day {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid $line;
+    background: transparent;
+  }
+  .cal-day.is-today {
+    padding: 12px 10px;
+    border-radius: 8px;
+    border-bottom-color: transparent;
+    box-shadow: inset 3px 0 0 $crimson;
+  }
+  .cal-date {
+    display: block;
+    margin-bottom: 0;
+  }
+  .cal-date-weekday,
+  .cal-date-number {
+    display: block;
+  }
+  .cal-svc {
+    font-size: 13px;
+  }
+  .cal-svc .loc,
+  .cal-note {
+    font-size: 12px;
   }
 }
 @media (max-width: 760px) {
+  // Compact hero spacing so the whole Next Sunday card fits on the first
+  // screen of a 390x844 phone without scrolling.
+  .intro {
+    margin: 12px auto 4px;
+  }
+  .intro-heading {
+    margin-bottom: 12px;
+  }
+  .intro .welcome-icon {
+    width: 124px;
+    margin-bottom: 10px;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+  .home-intro {
+    margin-bottom: 12px;
+  }
+  .home-intro p {
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .home-intro-links {
+    margin-top: 8px !important;
+    font-size: 14px;
+  }
+  .next-service {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+  }
+  .next-service h2 {
+    font-size: 20px;
+  }
+  .next-service-place {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .next-service-actions {
+    gap: 6px 12px;
+    font-size: 14px;
+  }
+  // Override the 900px wrap: the phone row keeps brand and tools on one line
+  // because the nav links move into the drawer.
   .head-top .inner {
     flex-wrap: nowrap;
     padding: 8px 16px;
@@ -127,9 +214,6 @@
     height: auto;
     min-width: 0;
     font-size: 18px;
-  }
-  .brand img {
-    height: 30px;
   }
   .brand-name {
     display: inline;

@@ -5,7 +5,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="{{ .Description | default site.Params.description }}">
+        {{/* The ?v= query is a manual cache-buster: bump it when the logo art changes. */}}
         <link rel="icon" type="image/png" href="{{ "images/church-logo.png?v=3" | relURL }}">
+        {{/* Kept alongside rel="icon" for older browsers that only use shortcut icon. */}}
         <link rel="shortcut icon" type="image/png" href="{{ "images/church-logo.png?v=3" | relURL }}">
         <link rel="apple-touch-icon" href="{{ "images/church-logo.png?v=3" | relURL }}">
         {{/* Pagefind assets are generated after the Hugo build, so they cannot be
@@ -29,6 +31,8 @@
 
         {{ $script := resources.Get "js/navigation.js" | js.Build (dict "minify" true "targetPath" "js/navigation.js") | fingerprint }}
         <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+        {{ $copyScript := resources.Get "js/address-copy.js" | js.Build (dict "minify" true "targetPath" "js/address-copy.js") | fingerprint }}
+        <script type="module" src="{{ $copyScript.RelPermalink }}" integrity="{{ $copyScript.Data.Integrity }}"></script>
         <script type="module" src="{{ "pagefind/pagefind-component-ui.js" | relURL }}"></script>
         {{ block "scripts" . }}{{ end }}
     </body>

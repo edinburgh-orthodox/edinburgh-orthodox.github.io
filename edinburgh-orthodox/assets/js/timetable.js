@@ -1,0 +1,97 @@
+function formatDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+function addBadge(element, className, text) {
+    const badge = document.createElement("span");
+    badge.className = className;
+    badge.textContent = text;
+    element.append(badge);
+}
+
+function markToday(day) {
+    if (day.classList.contains("is-today")) {
+        return;
+    }
+
+    day.classList.add("is-today");
+    day.setAttribute("aria-current", "date");
+    const dateElement = day.querySelector(".cal-date");
+
+    if (dateElement && !dateElement.querySelector(".cal-badge")) {
+        addBadge(dateElement, "cal-badge", "Today");
+    }
+}
+
+function initializeTimetable() {
+    const days = [...document.querySelectorAll(".cal-day[data-date]")];
+
+    if (!days.length) {
+        return;
+    }
+
+    const today = formatDateKey(new Date());
+
+    days.forEach((day) => {
+        if (day.dataset.date === today) {
+            markToday(day);
+        }
+    });
+}
+
+function initializeServiceDialog() {
+    const dialog = document.querySelector(".service-dialog");
+
+    if (!dialog) {
+        return;
+    }
+
+    const fields = {
+        date: dialog.querySelector("[data-dialog-date]"),
+        name: dialog.querySelector("[data-dialog-name]"),
+        time: dialog.querySelector("[data-dialog-time]"),
+        location: dialog.querySelector("[data-dialog-location]"),
+        map: dialog.querySelector("[data-dialog-map]"),
+        note: dialog.querySelector("[data-dialog-note]"),
+    };
+
+    const openDialog = (button) => {
+        const data = button.dataset;
+        fields.date.textContent = data.serviceDate || "";
+        fields.name.textContent = data.serviceName || "";
+        fields.time.textContent = data.serviceTime || "";
+        fields.location.textContent = data.serviceLocation || "";
+        fields.location.hidden = !data.serviceLocation;
+        if (data.serviceMap) {
+            fields.map.href = data.serviceMap;
+            fields.map.hidden = false;
+        } else {
+            fields.map.removeAttribute("href");
+            fields.map.hidden = true;
+        }
+        fields.note.textContent = data.serviceNote || "";
+        fields.note.hidden = !data.serviceNote;
+
+        if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute("open", "");
+        }
+    };
+
+    document.querySelectorAll(".cal-svc-button").forEach((button) => {
+        button.addEventListener("click", () => openDialog(button));
+    });
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+}
+
+initializeTimetable();
+initializeServiceDialog();

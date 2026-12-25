@@ -26,18 +26,19 @@
   background: $paper;
   box-shadow: 0 4px 14px rgba($ink, 0.12);
 }
+// Covers are rendered from page one of each PDF at 634x900; the ratio reserves
+// layout space before the image loads, and object-fit keeps any future cover
+// with a slightly different shape from stretching.
 .magazine-cover img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 634 / 900;
   object-fit: cover;
+  transition: transform 0.2s ease;
 }
 .magazine-cover:hover img {
   transform: scale(1.02);
-}
-.magazine-cover img {
-  transition: transform 0.2s ease;
 }
 .magazines-page .magazine-head {
   display: flex;

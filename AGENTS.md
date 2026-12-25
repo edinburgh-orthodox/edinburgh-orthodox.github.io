@@ -58,9 +58,9 @@ Pages now, and the WordPress subscription should stop once the domain points her
   every commit.
 - The site is public. Never commit personal data, and treat contact details and the charity
   number as high risk.
-- Two places are knowingly unfinished: `data/services.yaml` holds a sample week and the
-  homepage still says the calendar is edited in Google Calendar, and `data/faq.yaml` waits on
-  the bishop's approval. Issues #1 and #32 cover finishing them.
+- Two places are knowingly unfinished: `data/services.yaml` holds the weekly services and is
+  updated each week, and `data/faq.yaml` waits on the bishop's approval. Issues #1 and #32 cover
+  finishing them.
 
 ## Priorities
 

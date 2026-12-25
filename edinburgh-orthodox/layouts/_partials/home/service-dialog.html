@@ -1,0 +1,14 @@
+{{/* Empty shell for the service detail popup. timetable.js fills the
+     [data-dialog-*] elements from the clicked .cal-svc-button dataset; fields
+     with no value are hidden. method="dialog" closes the form natively. */}}
+<dialog class="service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
+    <form method="dialog">
+        <button class="service-dialog-close" type="submit" aria-label="Close service details">×</button>
+    </form>
+    <p class="service-dialog-kicker" data-dialog-date></p>
+    <h2 id="service-dialog-title" data-dialog-name></h2>
+    <p class="service-dialog-time" data-dialog-time></p>
+    <p class="service-dialog-location" data-dialog-location></p>
+    <p class="service-dialog-actions"><a data-dialog-map target="_blank" rel="noopener">Open directions in Google Maps</a></p>
+    <p class="service-dialog-note" data-dialog-note></p>
+</dialog>

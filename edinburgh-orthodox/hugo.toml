@@ -21,30 +21,37 @@ enableRobotsTXT = true
   identifier = "churches"
   name = "Our Churches"
   pageRef = "/churches"
-  weight = 10
+  weight = 20
 
 [[menus.main]]
   identifier = "clergy"
   name = "Clergy"
   pageRef = "/clergy"
-  weight = 20
+  weight = 30
 
 [[menus.main]]
   identifier = "catechesis"
   name = "Catechesis"
   pageRef = "/catechesis"
-  weight = 30
+  weight = 60
 
 [[menus.main]]
   identifier = "orthodox-faith"
   name = "Orthodox Faith"
   pageRef = "/orthodox-faith"
-  weight = 35
+  weight = 70
 
 [[menus.main]]
   identifier = "news"
   name = "News"
   pageRef = "/news"
+  weight = 80
+
+[[menus.main]]
+  identifier = "community-news"
+  name = "Community News"
+  pageRef = "/news"
+  parent = "news"
   weight = 40
 
 [[menus.main]]
@@ -64,7 +71,7 @@ enableRobotsTXT = true
   identifier = "community"
   name = "Community"
   pageRef = "/other-communities"
-  weight = 60
+  weight = 90
 
 [[menus.main]]
   name = "Our History"
@@ -94,25 +101,23 @@ enableRobotsTXT = true
   [menus.main.params]
     external = true
 
-# TODO: Uncomment the FAQ menu entry once the page is ready to ship, and set
-# draft = false in content/faq.md.
-# [[menus.main]]
-#   identifier = "faq"
-#   name = "FAQ"
-#   pageRef = "/faq"
-#   weight = 45
-
 [[menus.main]]
   identifier = "contact"
   name = "Contact"
   pageRef = "/contact"
-  weight = 70
+  weight = 40
+
+[[menus.main]]
+  identifier = "faq"
+  name = "First Visit"
+  pageRef = "/faq"
+  weight = 10
 
 [[menus.main]]
   identifier = "donate"
   name = "Donate"
   pageRef = "/donations"
-  weight = 80
+  weight = 100
 
 [markup]
   [markup.goldmark]

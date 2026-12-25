@@ -1,4 +1,6 @@
-{{/* FAQ page rendered as a collapsible list from data/faq.yaml. */}}
+{{/* FAQ page rendered as a collapsible list from data/faq.yaml. Each item keeps
+     its anchor id so links such as /faq/#may-i-receive-holy-communion work;
+     faq.js only opens the item named in the URL hash. */}}
 {{ define "main" }}
     <div class="wrap">
         <section class="page-section">

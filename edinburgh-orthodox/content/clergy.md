@@ -5,6 +5,8 @@ description = "The clergy who serve the Orthodox Community of St Andrew in Edinb
 
 The clergy listed below serve the Orthodox Community of St Andrew in Edinburgh. You are welcome to contact any of them.
 
+For general enquiries, please contact the parish [secretary](mailto:secretary@edinburgh-orthodox.org.uk) or use the [Contact page](/contact/). For catechesis, confessions or pastoral questions, contact the parish clergy listed below; they will be glad to help or point you to the right person. For a first visit, see our [questions and answers](/faq/).
+
 ### Raphael of Ilion, Bishop in Charge
 
 2 Meadow Lane, Edinburgh, EH8 9NR  
