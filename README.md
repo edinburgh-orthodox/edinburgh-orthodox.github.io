@@ -60,7 +60,8 @@ in `lefthook.yml` runs the Hugo build.
 |---------------|------------|
 | `edinburgh-orthodox/content/` | The pages, one Markdown file each |
 | `edinburgh-orthodox/content/news/` | News posts, newest first on the News page |
-| `edinburgh-orthodox/data/` | The weekly services, announcements, churches, wishlist, and FAQ |
+| `edinburgh-orthodox/content/announcements/` | Weekly announcements, archived at `/announcements/` |
+| `edinburgh-orthodox/data/` | The weekly services, churches, magazines, wishlist, and FAQ |
 | `edinburgh-orthodox/layouts/` | The templates and partials |
 | `edinburgh-orthodox/assets/css/` | The SCSS partials, built from the mockups |
 | `edinburgh-orthodox/hugo.toml` | Site settings and the navigation menu |

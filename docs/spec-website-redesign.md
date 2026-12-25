@@ -70,7 +70,7 @@ still open.
 ## Remaining Work
 
 - **The weekly services and announcements.** The pages still use one sample week in
-  `data/services.yaml` and the announcement strings in `data/announcements.yaml`. Issue #1
+  `data/services.yaml` and the weekly notice files in `content/announcements/`. Issue #1
   covers the original calendar plan. Issue #41 proposes Sveltia CMS instead, so that editors
   can change the week through a form at `/admin/` and open a pull request. If #41 is accepted,
   it replaces the Google Calendar plan in the original brief.

@@ -1,0 +1,22 @@
+{{/* Announcements archive: one card per week, newest first, linking to its permanent page. */}}
+{{ define "main" }}
+    <div class="wrap">
+        <section class="page-section">
+            <h1>{{ .Title }}</h1>
+            {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
+
+            {{ if .Pages }}
+                <div class="announcements-archive">
+                    {{ range .Pages.ByDate.Reverse }}
+                        <article class="announcement-card">
+                            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                            <span class="announcement-card-cta" aria-hidden="true">View announcements</span>
+                        </article>
+                    {{ end }}
+                </div>
+            {{ else }}
+                <p class="muted">No announcements yet.</p>
+            {{ end }}
+        </section>
+    </div>
+{{ end }}

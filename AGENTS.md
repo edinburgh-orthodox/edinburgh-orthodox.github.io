@@ -36,7 +36,10 @@ Pages now, and the WordPress subscription should stop once the domain points her
   A page with `layout = "..."` uses the matching template in `layouts/`.
 - `edinburgh-orthodox/content/news/` - news posts, one file or page bundle each.
   `draft = true` keeps a post out of the published build.
-- `edinburgh-orthodox/data/` - the structured content: `services.yaml`, `announcements.yaml`,
+- `edinburgh-orthodox/content/announcements/` - weekly announcements, one Markdown file each
+  (for example `2026-10-25.md`). The homepage shows the latest week; `/announcements/` lists
+  all past weeks.
+- `edinburgh-orthodox/data/` - the structured content: `services.yaml`,
   `churches.yaml`, `magazines.yaml`, `wishlist.yaml`, `faq.yaml`.
 - `edinburgh-orthodox/layouts/` - templates, including the header, footer, and news list
   partials.

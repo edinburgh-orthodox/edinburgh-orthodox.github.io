@@ -29,6 +29,24 @@
 .head-top {
   background: $header-bg;
   border-bottom: 1px solid rgba($ink, 0.1);
+  transition: background-color 0.2s ease;
+}
+.site-head.is-scrolled .head-top {
+  background: rgba($header-bg, 0.8);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-head.is-scrolled .head-top {
+    background: $header-bg;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-head.is-scrolled .head-top {
+    background: $header-bg;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .head-top .inner {
   display: flex;
@@ -342,14 +360,8 @@
     color: $crimson;
     font-weight: 600;
   }
-  .more-group-label {
-    display: block;
-    padding: 14px 14px 4px;
-    color: $muted;
-    font-size: 12px;
+  .more-group-link {
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
   .more-sub {
     list-style: none;

@@ -61,7 +61,7 @@
                     {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
                     {{ if .HasChildren }}
                         <li class="more-group">
-                            <span class="more-group-label">{{ .Name }}</span>
+                            <a class="more-group-link" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
                             <ul class="more-sub">
                                 {{ range .Children }}
                                     {{ $childActive := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
