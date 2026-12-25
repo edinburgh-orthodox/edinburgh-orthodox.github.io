@@ -1,0 +1,9 @@
+{{/* Display title for an announcement week. An explicit `title` in front
+     matter overrides the default; otherwise the heading is derived from the
+     page date so the visible week and the date used for sorting cannot drift
+     apart when the date is edited. */}}
+{{- $title := printf "Week of %s" (.Date.Format "2 January 2006") -}}
+{{- with .Params.title -}}
+    {{- $title = . -}}
+{{- end -}}
+{{- return $title -}}

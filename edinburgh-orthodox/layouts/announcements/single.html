@@ -7,10 +7,10 @@
                 <span aria-hidden="true">·</span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
             </p>
-            <h1>{{ .Title }}</h1>
+            <h1>{{ partial "announcement-title.html" . }}</h1>
         </header>
         <div class="page-content">
-            {{ partial "announcement-sections.html" (dict "content" .Content "headingTag" "h2") }}
+            {{ partial "announcement-sections.html" (dict "content" .Content) }}
         </div>
         <p class="announcement-back"><a href="{{ "announcements/" | relURL }}">All announcements</a></p>
     </article>

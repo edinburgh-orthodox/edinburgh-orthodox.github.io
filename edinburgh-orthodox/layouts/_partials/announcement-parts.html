@@ -1,0 +1,24 @@
+{{/* Splits a rendered announcement week into its H2 sections.
+     Editors write `## Upcoming events`, `## Announcements` and `## Confessions`
+     in content/announcements/<week>.md; Hugo renders those headings to <h2>
+     before this partial runs, so we split the HTML once and return a slice of
+     {title, body} dicts. Any content before the first H2 is kept as a section
+     with an empty title. Both the homepage and the permanent week page call
+     announcement-sections.html, which uses this parser, so the split rules
+     live in one place instead of being duplicated per layout. */}}
+{{- $content := . | default "" -}}
+{{- $sections := slice -}}
+{{- $parts := split $content "<h2" -}}
+{{- $preamble := index $parts 0 -}}
+{{- if trim $preamble " \n\r\t" -}}
+    {{- $sections = $sections | append (dict "title" "" "body" $preamble) -}}
+{{- end -}}
+{{- range $i, $part := $parts -}}
+    {{- if gt $i 0 -}}
+        {{- $chunk := printf "<h2%s" $part -}}
+        {{- $title := replaceRE `(?s)^<h2[^>]*>(.*?)</h2>.*` "$1" $chunk -}}
+        {{- $body := replaceRE `(?s)^<h2[^>]*>.*?</h2>\s*` "" $chunk -}}
+        {{- $sections = $sections | append (dict "title" $title "body" $body) -}}
+    {{- end -}}
+{{- end -}}
+{{- return $sections -}}

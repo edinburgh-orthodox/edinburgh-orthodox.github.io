@@ -40,8 +40,8 @@
 
         {{ with $latestAnnouncement }}
             <div class="weekly-notices">
-                <p class="announce-week"><em><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Title }}</time></em></p>
-                {{ partial "announcement-sections.html" (dict "content" .Content "style" "sections" "headingTag" "h2") }}
+                <p class="announce-week"><em><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "announcement-title.html" . }}</time></em></p>
+                {{ partial "announcement-sections.html" (dict "content" .Content "style" "sections") }}
                 <p class="announce-more"><a href="{{ "announcements/" | relURL }}">All previous announcements</a></p>
             </div>
         {{ else }}
