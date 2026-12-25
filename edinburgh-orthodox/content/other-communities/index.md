@@ -26,6 +26,16 @@ Worshipping at St Ninian's Church (696 King Street, AB24 1SJ), opposite the entr
 
 {{< photo-grid "st-matthew-aberdeen-1.jpg" "st-matthew-aberdeen-2.jpg" "st-matthew-aberdeen-3.jpg" >}}
 
+## The Orthodox Community of St Kessog, Falkirk
+
+- **Presiding Priest:** Fr Janis Stumbris
+- **Bishop in charge:** His Grace Bishop Raphael of Ilion
+- **Email:** [janis.stumbris@gmail.com](mailto:janis.stumbris@gmail.com)
+- **Telephone:** [07754 456887](tel:+447754456887)
+- **Location:** St James Church, Thornhill Road, Falkirk, FK2 7AZ
+- **Website:** [stkessogorthodox.com](https://www.stkessogorthodox.com)
+- **Parish email:** [contact@stkessogorthodox.com](mailto:contact@stkessogorthodox.com)
+
 ## The Highland Orthodox Community of St Columba
 
 - **Priest:** Served by the clergy of St Andrew Orthodox Community in Edinburgh.
