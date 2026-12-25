@@ -1,16 +1,18 @@
 // Page scaffolding
 .page-section {
   text-align: center;
+  margin-top: 56px;
 }
 .page-section h3 {
   text-align: left;
 }
 .page-intro {
-  max-width: 620px;
-  margin: 0 auto 24px;
+  max-width: 640px;
+  margin: 0 auto 28px;
   text-align: center;
   color: $muted;
-  font-size: 18px;
+  font-size: 18.5px;
+  line-height: 1.55;
 }
 .page-col {
   max-width: 720px;
@@ -19,19 +21,23 @@
 }
 // Generic content page
 .content-page {
-  max-width: 720px;
-  margin: 48px auto;
+  max-width: 740px;
+  margin: 56px auto;
 }
 .content-page > header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 .content-page .page-intro {
   margin-bottom: 0;
 }
+.page-content {
+  font-size: 17px;
+  line-height: 1.7;
+}
 .page-content h2 {
-  margin-top: 36px;
-  font-size: 24px;
+  margin-top: 40px;
+  font-size: 26px;
   // Small default offset; .faith-page below uses the live header height.
   scroll-margin-top: 24px;
 }
@@ -41,6 +47,7 @@
 .page-content a {
   color: $crimson;
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .page-content .photo-grid-link {
   color: inherit;
@@ -58,11 +65,11 @@
 .faith-note {
   max-width: 760px;
   margin: 0 auto 24px;
-  padding: 2px 0 2px 16px;
-  border-left: 3px solid $line;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid $gold;
   color: $muted;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 .faith-note a {
   color: $crimson;
@@ -71,29 +78,30 @@
 .faith-book-card {
   max-width: 760px;
   margin: 0 auto 28px;
-  padding: 20px 24px;
+  padding: 22px 26px;
   border: 1px solid $line;
-  border-left: 4px solid $crimson;
-  border-radius: 8px;
+  border-radius: $radius;
   background: $cream;
+  box-shadow: $shadow-sm;
 }
 .faith-book-label {
-  margin: 0 0 4px;
-  font-size: 12px;
+  margin: 0 0 6px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: $muted;
+  color: $gold-ink;
 }
 .faith-book-title {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-family: $font-display;
-  font-size: 22px;
+  font-size: 23px;
   line-height: 1.25;
 }
 .faith-book-title a {
   color: $crimson;
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .faith-book-note {
   margin: 0;
@@ -112,18 +120,19 @@
   top: 100px;
   padding: 18px 20px;
   border: 1px solid $line;
-  border-radius: 8px;
+  border-radius: $radius;
   background: $cream;
   text-align: left;
+  box-shadow: $shadow-sm;
 }
 .page-toc-summary {
   display: none;
 }
 .page-toc-title {
-  margin: 0 0 8px;
-  font-size: 12px;
+  margin: 0 0 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: $muted;
 }
@@ -137,13 +146,13 @@
   padding-left: 14px;
 }
 .page-toc li {
-  margin: 6px 0;
+  margin: 7px 0;
   font-size: 14px;
   line-height: 1.35;
 }
 .page-toc a {
   text-decoration: none !important;
-  color: $ink;
+  color: $ink-soft;
 }
 .page-toc a:hover,
 .page-toc a.is-active {
@@ -156,27 +165,27 @@
   text-decoration: underline !important;
 }
 .faith-page .page-content h2 {
-  margin-top: 44px;
+  margin-top: 48px;
   scroll-margin-top: calc(var(--header-height, 96px) + 16px);
 }
 .faith-page .page-content > h2:first-child {
   margin-top: 0;
 }
 .faith-page .page-content h3 {
-  margin-top: 28px;
+  margin-top: 30px;
   color: $crimson;
 }
 .faith-page .page-content blockquote {
-  margin: 24px 0;
-  padding: 18px 22px;
+  margin: 26px 0;
+  padding: 20px 24px;
   border-left: 3px solid $crimson;
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 $radius $radius 0;
   background: $cream;
 }
 .faith-page .page-content blockquote p {
   margin: 0 0 10px;
   font-family: $font-display;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.5;
 }
 .faith-page .page-content blockquote p:last-child {
@@ -196,18 +205,18 @@
 }
 .faith-page .page-content li {
   border: 1px solid $line;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   background: $cream;
 }
 .faith-page .page-content li a {
   display: block;
-  padding: 12px 14px;
+  padding: 12px 16px;
   font-weight: 600;
   text-decoration: none !important;
 }
 .faith-page .page-content li a:hover {
   background: $hover;
-  border-radius: 7px;
+  border-radius: $radius-sm;
   color: $crimson;
   text-decoration: none !important;
 }
@@ -238,9 +247,9 @@
   .page-toc-summary {
     display: block;
     padding: 14px 20px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: $muted;
     cursor: pointer;
@@ -288,7 +297,7 @@
 .photo-grid-link {
   display: block;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: $radius-sm;
   text-decoration: none;
   aspect-ratio: 4 / 3;
 }
@@ -297,7 +306,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: $radius-sm;
   transition: transform 0.15s ease;
 }
 .photo-grid-link:hover img {

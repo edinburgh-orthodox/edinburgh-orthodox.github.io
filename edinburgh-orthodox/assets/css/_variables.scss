@@ -1,14 +1,39 @@
-// Design tokens
-// Warm parchment scheme: parchment page background, warm white cards,
-// gold header, charcoal text and the burgundy accent.
-$paper:     #f7f2e8;   // page background
-$cream:     #fffdf8;   // card and panel surface
-$ink:       #292522;   // body text
-$crimson:   #7b1e26;   // deep burgundy, the site's brand accent
-$muted:     #6a6057;   // secondary text
-$line:      #e2d8c8;   // warm borders
-$hover:     #f0e8db;   // hover and active background
-$header-bg: #ddcd87;   // gold header bar
+// Design tokens — "cathedral editorial" palette.
+// Parchment page, ivory cards, deep oxblood accents, antique gold details and
+// an ink-plum dark tone used for the closing support band and footer.
+$paper:        #f4eee2;  // page background
+$paper-deep:   #ece3d1;  // tinted bands and quiet panels
+$cream:        #fffdf7;  // card and panel surface
 
-$font-display: "Iowan Old Style", Palatino, Georgia, serif;
-$font-sans:    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$ink:          #211d1a;  // body text
+$ink-soft:     #463f38;  // secondary headings and strong labels
+$muted:        #71665b;  // supporting text
+
+$crimson:      #6e1621;  // deep oxblood, the site's brand accent
+$crimson-deep: #4f0f18;  // gradient ends and pressed states
+$crimson-soft: #8b2130;  // hover lift for the brand accent
+
+$gold:         #b8944a;  // hairline accents and rules
+$gold-bright:  #e4c978;  // light gold on dark surfaces and badges
+$gold-ink:     #7d6328;  // gold text that passes contrast on parchment
+
+$line:         #e3d8c4;  // warm borders
+$line-strong:  #cfc0a5;  // emphasized borders
+$hover:        #f2ead8;  // hover and active background
+
+$header-bg:    #ddcd87;  // gold header bar
+
+$dark:         #1d191b;  // footer / support band base
+$dark-soft:    #292326;  // raised dark surface
+$dark-text:    #efe7d8;
+$dark-muted:   #b6a999;
+$dark-line:    rgba(239, 231, 216, 0.14);
+
+$radius:       14px;
+$radius-sm:    10px;
+$shadow-sm:    0 1px 2px rgba($ink, 0.05), 0 4px 14px -8px rgba($ink, 0.14);
+$shadow-md:    0 14px 36px -16px rgba($ink, 0.32);
+$shadow-lg:    0 30px 70px -32px rgba($ink, 0.5);
+
+$font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+$font-sans:    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;

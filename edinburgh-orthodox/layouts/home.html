@@ -6,44 +6,56 @@
     {{ with $announcements }}{{ $latestAnnouncement = index . 0 }}{{ end }}
     {{ $churches := hugo.Data.churches }}
 
-    {{/* Homepage hero: the two jurisdiction logos flank the overline text and the
-         St Andrew icon sits below. The icon is resized at build time so the
-         page does not ship a larger source image. */}}
-    <div class="intro">
-        <div class="intro-heading">
-            <img class="flank" src="{{ "images/logo-thyateira.png?v=3" | relURL }}" alt="Archdiocese of Thyateira and Great Britain">
-            <div class="intro-overlines">
-                <div class="intro-overline">Ecumenical Patriarchate</div>
-                <div class="intro-overline">Archdiocese of Thyateira and Great Britain</div>
+    {{/* Hero: the two jurisdiction marks flank the overline text like a parish
+         letterhead. Below, the St Andrew icon sits in an arch frame beside the
+         welcome copy, and the Next Sunday Liturgy band spans the width. */}}
+    <section class="hero">
+        <div class="wrap">
+            <div class="hero-masthead">
+                <img class="flank" src="{{ "images/logo-thyateira.png?v=3" | relURL }}" alt="Archdiocese of Thyateira and Great Britain">
+                <div class="hero-overlines">
+                    <div class="hero-overline">Ecumenical Patriarchate</div>
+                    <div class="hero-overline">Archdiocese of Thyateira and Great Britain</div>
+                </div>
+                <img class="flank" src="{{ "images/church-logo.png?v=3" | relURL }}" alt="St Andrew's Orthodox Church logo">
             </div>
-            <img class="flank" src="{{ "images/church-logo.png?v=3" | relURL }}" alt="St Andrew's Orthodox Church logo">
+
+            <div class="hero-grid">
+                {{ $icon := resources.Get "images/st-andrew-icon.jpg" }}
+                {{ $iconSmall := $icon.Resize "640x" }}
+                <figure class="hero-portrait">
+                    <img class="welcome-icon" src="{{ $iconSmall.RelPermalink }}" width="{{ $iconSmall.Width }}" height="{{ $iconSmall.Height }}" alt="Icon of St Andrew">
+                </figure>
+                <div class="hero-copy">
+                    <p class="eyebrow">Orthodox Community of St Andrew · Edinburgh</p>
+                    <h1>Welcome to <em>St Andrew's</em> Orthodox Church</h1>
+                    <p class="hero-lead">A warm, living parish in the heart of Edinburgh, where all are welcome.</p>
+                    <p class="hero-note">The Orthodox Community of St Andrew is part of the Ecumenical Patriarchate, under the Archdiocese of Thyateira and Great Britain. Services are in English unless otherwise stated. Daily and smaller services are held at our chapel on <strong>Meadow Lane</strong>; Sundays and large feasts at the larger church on <strong>Chapel Street</strong>.</p>
+                    <div class="hero-actions">
+                        <a class="btn" href="{{ "faq/" | relURL }}">Plan your first visit</a>
+                        <a class="btn ghost" href="{{ "contact/" | relURL }}">Contact us</a>
+                    </div>
+                </div>
+            </div>
+
+            {{ partial "home/next-service.html" (dict "services" $services "churches" $churches) }}
         </div>
-        {{ $icon := resources.Get "images/st-andrew-icon.jpg" }}
-        {{ $iconSmall := $icon.Resize "400x" }}
-        <img class="welcome-icon" src="{{ $iconSmall.RelPermalink }}" width="{{ $iconSmall.Width }}" height="{{ $iconSmall.Height }}" alt="Icon of St Andrew">
-        <p><span class="dropcap">W</span>elcome to <strong>St Andrew's Orthodox Church</strong>. All&nbsp;are&nbsp;welcome!</p>
-    </div>
+    </section>
 
     <div class="wrap">
-        <section class="home-intro">
-            <p>The Orthodox Community of St Andrew is part of the Ecumenical Patriarchate, under the Archdiocese of Thyateira and Great Britain. Services are in English unless otherwise stated.</p>
-            <p>Daily and smaller services are held at our chapel on <strong>Meadow Lane</strong>. Sundays and large feasts are held at the larger church on <strong>Chapel Street</strong>.</p>
-            <p class="home-intro-links">
-                <a href="{{ "faq/" | relURL }}">First time visiting? Read our questions and answers</a>
-                <span aria-hidden="true">·</span>
-                <a href="{{ "contact/" | relURL }}">Contact us</a>
-            </p>
-        </section>
-
-        {{ partial "home/next-service.html" (dict "services" $services "churches" $churches) }}
         {{ partial "home/weekly-services.html" (dict "services" $services "churches" $churches) }}
 
         {{ with $latestAnnouncement }}
-            <div class="weekly-notices">
-                <p class="announce-week"><em><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "announcement-title.html" . }}</time></em></p>
+            <section class="weekly-notices">
+                <header class="notices-head">
+                    <div>
+                        <p class="eyebrow">Parish notices</p>
+                        <h2 class="notices-title"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "announcement-title.html" . }}</time></h2>
+                    </div>
+                    <a class="notices-archive" href="{{ "announcements/" | relURL }}">All previous announcements <span aria-hidden="true">→</span></a>
+                </header>
                 {{ partial "announcement-sections.html" (dict "content" .Content "style" "sections") }}
-                <p class="announce-more"><a href="{{ "announcements/" | relURL }}">All previous announcements</a></p>
-            </div>
+            </section>
         {{ else }}
             <section class="notice-section">
                 <h2>Announcements</h2>
@@ -51,8 +63,14 @@
             </section>
         {{ end }}
 
-        <section>
-            <h2><a href="{{ "churches/" | relURL }}">Our Churches</a></h2>
+        <section class="home-churches">
+            <header class="section-head">
+                <div>
+                    <p class="eyebrow">Find us</p>
+                    <h2><a href="{{ "churches/" | relURL }}">Our Churches</a></h2>
+                </div>
+                <a class="section-link" href="{{ "churches/" | relURL }}">All churches and directions <span aria-hidden="true">→</span></a>
+            </header>
             <div class="churches">
                 {{ range $churches }}
                     <article class="church">
@@ -66,19 +84,24 @@
                     </article>
                 {{ end }}
             </div>
-            <p><a href="{{ "churches/" | relURL }}">See all our churches</a></p>
         </section>
 
-        <section>
-            <h2><a href="{{ "news/" | relURL }}">Community News</a></h2>
+        <section class="home-news">
+            <header class="section-head">
+                <div>
+                    <p class="eyebrow">Latest</p>
+                    <h2><a href="{{ "news/" | relURL }}">Community News</a></h2>
+                </div>
+                <a class="section-link" href="{{ "news/" | relURL }}">All news <span aria-hidden="true">→</span></a>
+            </header>
             {{/* Three newest published posts; news-list.html supplies the images and lazy loading. */}}
             {{ $news := where site.RegularPages "Section" "news" }}
             {{ partial "news-list.html" (first 3 $news.ByDate.Reverse) }}
-            <p><a href="{{ "news/" | relURL }}">All news</a></p>
         </section>
 
         <section class="support-band">
             <div>
+                <p class="eyebrow">Stewardship</p>
                 <h2>Support the Community</h2>
                 <p>The community is maintained entirely by the generosity of its members and friends. Your support helps keep the church open, care for our clergy, and continue our work in Edinburgh.</p>
             </div>
@@ -86,7 +109,10 @@
         </section>
 
         <section class="home-history">
-            <h2>Our History</h2>
+            <div class="home-history-copy">
+                <p class="eyebrow">Since 1948</p>
+                <h2>Our History</h2>
+            </div>
             <div>
                 <p>The community has worshipped in Edinburgh since 1948, when Archpriest John Sotnikov, a Russian Chaplain of the Polish Army, began holding services here.</p>
                 <p><a href="{{ "history/" | relURL }}">Find out more about our history</a>.</p>

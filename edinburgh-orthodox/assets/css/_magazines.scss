@@ -14,17 +14,23 @@
   align-items: start;
   background: $cream;
   border: 1px solid $line;
-  border-left: 3px solid $crimson;
-  border-radius: 10px;
-  padding: 18px 20px;
+  border-radius: $radius;
+  padding: 20px 22px;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.magazine-issue:hover {
+  border-color: rgba($gold, 0.8);
+  box-shadow: $shadow-md;
+  transform: translateY(-2px);
 }
 .magazine-cover {
   display: block;
   overflow: hidden;
   border: 1px solid $line;
-  border-radius: 6px;
+  border-radius: $radius-sm;
   background: $paper;
-  box-shadow: 0 4px 14px rgba($ink, 0.12);
+  box-shadow: 0 8px 20px -10px rgba($ink, 0.3);
 }
 // Covers are rendered from page one of each PDF at 634x900; the ratio reserves
 // layout space before the image loads, and object-fit keeps any future cover
