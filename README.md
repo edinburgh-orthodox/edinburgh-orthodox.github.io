@@ -88,10 +88,12 @@ Add one Markdown file per week under `edinburgh-orthodox/content/announcements/`
 hugo new content announcements/2026-12-27.md
 ```
 
-That uses the announcement template and creates the standard headings. Edit the title and date
-for the Sunday of the week, then write each notice under:
+That uses the announcement template and creates the standard headings. Set `date` to the Sunday
+of the week; the heading is derived from it, so a separate title is not needed. Then write the
+notices under:
 
-- `## Upcoming events` — pilgrimages, fundraisers, talks and gatherings (use `###` for each event)
+- `## Upcoming events` — pilgrimages, fundraisers, talks and gatherings (one `event` shortcode
+  per event, with title, date, time, address, map and contact fields)
 - `## Announcements` — parish notices and changes to plans
 - `## Confessions` — times or how to arrange an appointment
 

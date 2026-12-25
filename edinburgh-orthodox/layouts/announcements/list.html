@@ -9,7 +9,7 @@
                 <div class="announcements-archive">
                     {{ range .Pages.ByDate.Reverse }}
                         <article class="announcement-card">
-                            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                            <h2><a href="{{ .RelPermalink }}">{{ partial "announcement-title.html" . }}</a></h2>
                             <span class="announcement-card-cta" aria-hidden="true">View announcements</span>
                         </article>
                     {{ end }}

@@ -87,15 +87,17 @@ Announcements are one Markdown file per week in `content/announcements/`. From t
 hugo new content announcements/2026-12-27.md
 ```
 
-That uses `archetypes/announcements.md`. Set the title and date for the Sunday of the week, then
-write notices under these `##` sections, in this order:
+That uses `archetypes/announcements.md`. Set `date` to the Sunday of the week (the filename
+should match it). The heading "Week of 27 December 2026" is derived from `date`; add a `title`
+field in front matter only if you want a different heading. Write notices under these `##`
+sections, in this order:
 
 ```markdown
 ## Upcoming events
 
-### Christmas Day Community Meal
-
-Date, start time, street address and description.
+{{< event title="Christmas Day Community Meal" date="2026-12-25" time="After the Divine Liturgy" address="Craigmillar Park Church Hall" map="https://maps.google.com/?q=..." contact="Name, email" >}}
+A short description, including any links people need.
+{{< /event >}}
 
 ## Announcements
 
@@ -108,9 +110,12 @@ Details of the notice.
 How to arrange an appointment, or the current confession times.
 ```
 
-Use a `###` heading for each event or notice. The homepage displays **Upcoming events** wide,
-with **Announcements** and **Confessions** stacked beside it. Every week also gets its own page
-under `/announcements/`, newest first. The old weeks stay in the archive; do not delete them.
+Use the `event` shortcode for each upcoming event so its name, date, time, address and contact
+stay together in a consistent layout. Every field except `title` is optional; use `endDate`
+(an ISO date) for a multi-day event. Use a `###` heading for ordinary notices under
+**Announcements**. The homepage displays **Upcoming events** wide, with **Announcements** and
+**Confessions** stacked beside it. Every week also gets its own page under `/announcements/`,
+newest first. The old weeks stay in the archive; do not delete them.
 
 ## Weekly services
 
