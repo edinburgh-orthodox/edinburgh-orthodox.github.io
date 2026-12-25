@@ -253,6 +253,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+// Featured first tile in larger galleries (and the 3-photo/lead layouts) spans
+// two grid rows and columns.
 .news-gallery-item--lead {
   grid-column: span 2;
   grid-row: span 2;

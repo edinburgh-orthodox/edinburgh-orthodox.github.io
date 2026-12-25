@@ -6,26 +6,9 @@
     {{ with $announcements }}{{ $latestAnnouncement = index . 0 }}{{ end }}
     {{ $churches := hugo.Data.churches }}
 
-    {{ $firstDate := time.AsTime (index $services 0).date }}
-    {{ $lastDate := time.AsTime (index $services (sub (len $services) 1)).date }}
-
-    {{/* Find the first upcoming Sunday Divine Liturgy for the next-service card. */}}
-    {{ $todayKey := now.Format "2006-01-02" }}
-    {{ $nextSunday := false }}
-    {{ range $services }}
-        {{ $day := time.AsTime .date }}
-        {{ if eq $day.Weekday.String "Sunday" }}
-            {{ if ge ($day.Format "2006-01-02") $todayKey }}
-                {{ range .services }}
-                    {{ if and (strings.Contains .time "Divine Liturgy") (not $nextSunday) }}
-                        {{ $timeMatch := findRE "[0-9]{1,2}:[0-9]{2}(am|pm)" .time }}
-                        {{ $nextSunday = dict "date" $day "time" (index $timeMatch 0) "location" .location }}
-                    {{ end }}
-                {{ end }}
-            {{ end }}
-        {{ end }}
-    {{ end }}
-
+    {{/* Homepage hero: the two jurisdiction logos flank the overline text and the
+         St Andrew icon sits below. The icon is resized at build time so the
+         page does not ship a larger source image. */}}
     <div class="intro">
         <div class="intro-heading">
             <img class="flank" src="{{ "images/logo-thyateira.png?v=3" | relURL }}" alt="Archdiocese of Thyateira and Great Britain">
@@ -52,67 +35,8 @@
             </p>
         </section>
 
-        {{ with $nextSunday }}
-            {{ $loc := .location }}
-            {{ $fullName := $loc }}
-            {{ $address := "" }}
-            {{ $mapURL := "" }}
-            {{ $churchMatches := where $churches "name" $loc }}
-            {{ if $churchMatches }}
-                {{ $church := index $churchMatches 0 }}
-                {{ $fullName = $church.fullName | default $loc }}
-                {{ $address = $church.address }}
-                {{ $mapURL = $church.mapURL }}
-            {{ end }}
-            <section class="next-service" aria-labelledby="next-service-title">
-                <p class="next-service-kicker">Next Sunday Divine Liturgy</p>
-                <h2 id="next-service-title">{{ .date.Format "Sunday 2 January 2006" }} at {{ .time }}</h2>
-                <p class="next-service-place"><strong>{{ $fullName }}</strong>{{ with $address }}, {{ . }}{{ end }}</p>
-                <p class="next-service-actions">
-                    {{ with $mapURL }}<a href="{{ . }}" target="_blank" rel="noopener">Directions to {{ $loc }}</a>{{ end }}
-                    {{ with $address }}<button class="copy-address link-button" type="button" data-address="{{ . }}">Copy address</button>{{ end }}
-                    <a href="{{ "churches/" | relURL }}">All churches and addresses</a>
-                </p>
-            </section>
-        {{ end }}
-
-        {{/* TODO: Replace sample service data with Google Calendar and implement the copy-this-week action. */}}
-        <section class="cal-section">
-            <div class="cal-header">
-                <h2>Weekly Services</h2>
-                <p class="cal-week">Week of {{ $firstDate.Format "2 January" }} to {{ $lastDate.Format "2 January 2006" }}</p>
-            </div>
-            <div class="cal-wrap">
-                <div class="cal">
-                    {{ range $services }}
-                        {{ $day := time.AsTime .date }}
-                        <div class="cal-day" data-date="{{ $day.Format "2006-01-02" }}">
-                            <div class="cal-date">{{ $day.Format "Mon 2 Jan" }}</div>
-                            <div class="cal-body">
-                                {{ range .services }}
-                                    {{ $loc := .location }}
-                                    <span class="svc">
-                                        <span class="svc-name">{{ .time }}</span>
-                                        {{ with $loc }}
-                                            {{ $locMatches := where $churches "name" . }}
-                                            {{ if $locMatches }}
-                                                {{ $church := index $locMatches 0 }}
-                                                <span class="loc"><a href="{{ $church.mapURL }}" target="_blank" rel="noopener">{{ . }}</a></span>
-                                            {{ else }}
-                                                <span class="loc">{{ . }}</span>
-                                            {{ end }}
-                                        {{ end }}
-                                    </span>
-                                {{ end }}
-                                {{ with .note }}
-                                    <small class="cal-note">{{ . }}</small>
-                                {{ end }}
-                            </div>
-                        </div>
-                    {{ end }}
-                </div>
-            </div>
-        </section>
+        {{ partial "home/next-service.html" (dict "services" $services "churches" $churches) }}
+        {{ partial "home/weekly-services.html" (dict "services" $services "churches" $churches) }}
 
         {{ with $latestAnnouncement }}
             <div class="weekly-notices">
@@ -147,6 +71,7 @@
 
         <section>
             <h2><a href="{{ "news/" | relURL }}">Community News</a></h2>
+            {{/* Three newest published posts; news-list.html supplies the images and lazy loading. */}}
             {{ $news := where site.RegularPages "Section" "news" }}
             {{ partial "news-list.html" (first 3 $news.ByDate.Reverse) }}
             <p><a href="{{ "news/" | relURL }}">All news</a></p>
@@ -160,7 +85,6 @@
             <a class="btn" href="{{ "donations/" | relURL }}">Donate</a>
         </section>
 
-        {{/* TODO: Create content/history.md before treating the history link as complete. */}}
         <section class="home-history">
             <h2>Our History</h2>
             <div>
@@ -169,6 +93,8 @@
             </div>
         </section>
     </div>
+
+    {{ partial "home/service-dialog.html" . }}
 {{ end }}
 
 {{ define "scripts" }}

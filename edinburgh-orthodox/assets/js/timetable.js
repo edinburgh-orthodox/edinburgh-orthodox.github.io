@@ -42,4 +42,56 @@ function initializeTimetable() {
     });
 }
 
+function initializeServiceDialog() {
+    const dialog = document.querySelector(".service-dialog");
+
+    if (!dialog) {
+        return;
+    }
+
+    const fields = {
+        date: dialog.querySelector("[data-dialog-date]"),
+        name: dialog.querySelector("[data-dialog-name]"),
+        time: dialog.querySelector("[data-dialog-time]"),
+        location: dialog.querySelector("[data-dialog-location]"),
+        map: dialog.querySelector("[data-dialog-map]"),
+        note: dialog.querySelector("[data-dialog-note]"),
+    };
+
+    const openDialog = (button) => {
+        const data = button.dataset;
+        fields.date.textContent = data.serviceDate || "";
+        fields.name.textContent = data.serviceName || "";
+        fields.time.textContent = data.serviceTime || "";
+        fields.location.textContent = data.serviceLocation || "";
+        fields.location.hidden = !data.serviceLocation;
+        if (data.serviceMap) {
+            fields.map.href = data.serviceMap;
+            fields.map.hidden = false;
+        } else {
+            fields.map.removeAttribute("href");
+            fields.map.hidden = true;
+        }
+        fields.note.textContent = data.serviceNote || "";
+        fields.note.hidden = !data.serviceNote;
+
+        if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute("open", "");
+        }
+    };
+
+    document.querySelectorAll(".cal-svc-button").forEach((button) => {
+        button.addEventListener("click", () => openDialog(button));
+    });
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+}
+
 initializeTimetable();
+initializeServiceDialog();

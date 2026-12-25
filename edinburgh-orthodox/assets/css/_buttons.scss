@@ -1,4 +1,6 @@
-// Buttons
+// Primary and ghost buttons. min-height 44px keeps the tap target at the
+// recommended size on phones; .btn targets an <a> as well as a <button>, so
+// the visited/hover colour is restored below.
 .btn {
   display: inline-flex;
   align-items: center;
@@ -21,6 +23,9 @@
   color: $crimson;
   border-color: $crimson;
 }
+// A <button> that should read as a text link (Copy address). Resets browser
+// button chrome and inherits the surrounding font so actions sit on one line
+// with ordinary links.
 .link-button {
   background: none;
   border: 0;

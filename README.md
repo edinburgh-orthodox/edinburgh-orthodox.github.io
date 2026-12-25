@@ -79,6 +79,47 @@ Add a Markdown file under `edinburgh-orthodox/content/news/`. The filename becom
 `parish-feast.md` is published at `/news/parish-feast/`. Set `draft = true` to keep a post out
 of the published build. Photographs go alongside the post in a folder of the same name.
 
+## Adding announcements
+
+Add one Markdown file per week under `edinburgh-orthodox/content/announcements/`. From the
+`edinburgh-orthodox/` folder, run:
+
+```sh
+hugo new content announcements/2026-12-27.md
+```
+
+That uses the announcement template and creates the standard headings. Edit the title and date
+for the Sunday of the week, then write each notice under:
+
+- `## Upcoming events` — pilgrimages, fundraisers, talks and gatherings (use `###` for each event)
+- `## Announcements` — parish notices and changes to plans
+- `## Confessions` — times or how to arrange an appointment
+
+The newest week appears on the homepage, and every week is kept at `/announcements/`. See
+`edinburgh-orthodox/README.md` for the full layout rules.
+
+## Editing weekly services
+
+Weekly services live in `edinburgh-orthodox/data/services.yaml`. Each day has a date and a list
+of services. Keep the service name and time separate:
+
+```yaml
+- date: 2026-12-27
+  note: Optional note shown under the day.
+  services:
+    - name: Matins
+      time: 8:30am
+      location: Chapel Street
+    - name: Hierarchical Divine Liturgy
+      time: 10:00am
+      location: Chapel Street
+```
+
+- Use ISO dates (`YYYY-MM-DD`) and include all seven days of the week.
+- `location` must match a church `name` in `edinburgh-orthodox/data/churches.yaml`.
+- The homepage highlights today automatically and uses the first upcoming Sunday service
+  containing `Divine Liturgy` for the Next Sunday card.
+
 ## Start here
 
 1. 🌐 **[View the site](https://edinburgh-orthodox.github.io/)**.

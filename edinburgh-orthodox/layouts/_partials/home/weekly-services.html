@@ -1,0 +1,69 @@
+{{- /* Weekly service grid. Edit dates, names, times and locations in data/services.yaml.
+       Expects the entries to be one contiguous week (the heading is derived from
+       the first and last date). Each service renders as a button carrying
+       data-service-* attributes; assets/js/timetable.js copies those into the
+       dialog markup in service-dialog.html. Locations are matched by name to
+       data/churches.yaml so they link to the right Google Maps pin. */ -}}
+{{- $services := .services -}}
+{{- $churches := .churches -}}
+{{- $firstDate := time.AsTime (index $services 0).date -}}
+{{- $lastDate := time.AsTime (index $services (sub (len $services) 1)).date -}}
+<section class="cal-section">
+    <div class="cal-header">
+        <h2>Weekly Services</h2>
+        <p class="cal-week">Week of {{ $firstDate.Format "2 January" }} to {{ $lastDate.Format "2 January 2006" }}</p>
+    </div>
+    <p class="cal-hint">Select any service to see its full details, directions and notes.</p>
+    <div class="cal-grid cal-week-grid" role="grid" aria-label="Weekly services">
+        {{ range $services }}
+            {{ $day := time.AsTime .date }}
+            {{ $key := $day.Format "2006-01-02" }}
+            {{ $dateLabel := $day.Format "Monday 2 January 2006" }}
+            {{ $dayNote := "" }}
+            {{ with .note }}{{ $dayNote = . }}{{ end }}
+            <div class="cal-day has-services" data-date="{{ $key }}" role="gridcell">
+                <div class="cal-date">
+                    <span class="cal-date-weekday">{{ $day.Format "Mon" }}</span>
+                    <span class="cal-date-number">{{ $day.Format "2 Jan" }}</span>
+                </div>
+                <div class="cal-cell-body">
+                    {{ range .services }}
+                        {{ $loc := "" }}
+                        {{ with .location }}{{ $loc = . }}{{ end }}
+                        {{ $mapURL := "" }}
+                        {{ if $loc }}
+                            {{ $locMatches := where $churches "name" $loc }}
+                            {{ if $locMatches }}
+                                {{ $church := index $locMatches 0 }}
+                                {{ $mapURL = $church.mapURL }}
+                            {{ end }}
+                        {{ end }}
+                        <span class="cal-svc">
+                            <button class="cal-svc-button" type="button"
+                                data-service-time="{{ .time }}"
+                                data-service-name="{{ .name }}"
+                                data-service-date="{{ $dateLabel }}"
+                                data-service-location="{{ $loc }}"
+                                data-service-map="{{ $mapURL }}"
+                                data-service-note="{{ $dayNote }}"
+                                aria-haspopup="dialog">
+                                <span class="cal-svc-time">{{ .time }}</span>
+                                <span class="cal-svc-name">{{ .name }}</span>
+                            </button>
+                            {{ with $loc }}
+                                <span class="loc">
+                                    {{ if $mapURL }}
+                                        <a href="{{ $mapURL }}" target="_blank" rel="noopener">{{ . }}</a>
+                                    {{ else }}
+                                        {{ . }}
+                                    {{ end }}
+                                </span>
+                            {{ end }}
+                        </span>
+                    {{ end }}
+                    {{ with $dayNote }}<small class="cal-note">{{ . }}</small>{{ end }}
+                </div>
+            </div>
+        {{ end }}
+    </div>
+</section>
