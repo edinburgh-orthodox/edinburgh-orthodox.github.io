@@ -47,11 +47,24 @@ function initializeNavDropdowns() {
         return;
     }
 
-    // Open state is driven by the .open class only. CSS :hover would re-open
-    // the panel on page load when the pointer happens to rest over News or
-    // Community, and :focus-within survives mouse clicks and back navigation.
+    // Open state is driven by the .open class only. CSS :hover and
+    // :focus-within reopened panels after navigation when the pointer happened
+    // to rest over News or Community or when focus was restored. Hover opening
+    // also requires real pointer movement, so synthetic pointer events after a
+    // page load cannot open a panel.
     const openTimers = new Map();
     const closeTimers = new Map();
+    const parentLinks = new Map();
+    let lastPointerX = null;
+    let lastPointerY = null;
+
+    const setExpanded = (item, expanded) => {
+        const link = parentLinks.get(item);
+
+        if (link instanceof HTMLAnchorElement) {
+            link.setAttribute("aria-expanded", expanded ? "true" : "false");
+        }
+    };
 
     const clearTimer = (timers, item) => {
         const timer = timers.get(item);
@@ -66,6 +79,7 @@ function initializeNavDropdowns() {
         clearTimer(openTimers, item);
         clearTimer(closeTimers, item);
         item.classList.remove("open");
+        setExpanded(item, false);
     };
 
     const closeAll = () => {
@@ -73,20 +87,44 @@ function initializeNavDropdowns() {
     };
 
     const openItem = (item) => {
+        clearTimer(openTimers, item);
+        clearTimer(closeTimers, item);
         items.forEach((other) => {
             if (other !== item) {
                 closeItem(other);
             }
         });
         item.classList.add("open");
+        setExpanded(item, true);
+    };
+
+    const scheduleOpen = (item) => {
+        clearTimer(closeTimers, item);
+
+        if (item.classList.contains("open") || openTimers.has(item)) {
+            return;
+        }
+
+        openTimers.set(item, window.setTimeout(() => {
+            openTimers.delete(item);
+            openItem(item);
+        }, 90));
+    };
+
+    const resetPointerTracking = () => {
+        lastPointerX = null;
+        lastPointerY = null;
     };
 
     items.forEach((item) => {
         const link = item.querySelector(":scope > a");
 
-        // On touch screens there is no hover, so the first tap opens the
-        // panel; a second tap follows the parent link.
         if (link instanceof HTMLAnchorElement) {
+            parentLinks.set(item, link);
+            link.setAttribute("aria-expanded", "false");
+
+            // On touch screens there is no hover, so the first tap opens the
+            // panel; a second tap follows the parent link.
             link.addEventListener("click", (event) => {
                 if (!window.matchMedia("(hover: none)").matches) {
                     return;
@@ -99,30 +137,14 @@ function initializeNavDropdowns() {
             });
         }
 
-        // Desktop hover needs a real pointer movement inside the item, not
-        // just CSS :hover matching a pointer left there by navigation. The
-        // 90ms delay also stops panels flashing open as the pointer crosses
-        // the bar, and pointermove covers a pointer already resting on the
-        // item that then moves within it.
-        const scheduleOpen = (event) => {
-            if (event.pointerType !== "mouse") {
-                return;
+        // Entering an item only cancels a pending close (for example when
+        // moving from the link down into the panel). Opening requires the
+        // document-level pointermove handler to see real movement.
+        item.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "mouse") {
+                clearTimer(closeTimers, item);
             }
-
-            clearTimer(closeTimers, item);
-
-            if (item.classList.contains("open") || openTimers.has(item)) {
-                return;
-            }
-
-            openTimers.set(item, window.setTimeout(() => {
-                openTimers.delete(item);
-                openItem(item);
-            }, 90));
-        };
-
-        item.addEventListener("pointerenter", scheduleOpen);
-        item.addEventListener("pointermove", scheduleOpen);
+        });
 
         item.addEventListener("pointerleave", (event) => {
             if (event.pointerType !== "mouse") {
@@ -133,7 +155,7 @@ function initializeNavDropdowns() {
             clearTimer(closeTimers, item);
             closeTimers.set(item, window.setTimeout(() => {
                 closeTimers.delete(item);
-                item.classList.remove("open");
+                closeItem(item);
             }, 140));
         });
 
@@ -148,7 +170,91 @@ function initializeNavDropdowns() {
                 closeAll();
             }
         });
+
+        // Keyboard: focus alone does not open the panel. Arrow Down/Up on the
+        // parent link opens it and enters the list; arrow keys then move
+        // between children. Escape closes and returns focus to the parent.
+        item.addEventListener("keydown", (event) => {
+            const parentLink = parentLinks.get(item);
+            const links = [...item.querySelectorAll(".nav-dropdown-list a")];
+
+            if (event.key === "Escape") {
+                if (item.classList.contains("open")) {
+                    event.preventDefault();
+                    closeItem(item);
+                    parentLink?.focus();
+                }
+                return;
+            }
+
+            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+                return;
+            }
+
+            if (document.activeElement === parentLink) {
+                if (!links.length) {
+                    return;
+                }
+
+                event.preventDefault();
+                openItem(item);
+                const target = event.key === "ArrowDown" ? links[0] : links[links.length - 1];
+                // The panel becomes visible on the next frame because of its
+                // visibility transition; focusing sooner is a no-op.
+                window.requestAnimationFrame(() => target?.focus());
+                return;
+            }
+
+            const index = links.indexOf(document.activeElement);
+
+            if (index === -1) {
+                return;
+            }
+
+            event.preventDefault();
+            const nextIndex = event.key === "ArrowDown"
+                ? (index + 1) % links.length
+                : (index - 1 + links.length) % links.length;
+            links[nextIndex]?.focus();
+        });
+
+        // Tabbing or clicking out of the item closes its panel.
+        item.addEventListener("focusout", (event) => {
+            const next = event.relatedTarget;
+
+            if (next instanceof Node && item.contains(next)) {
+                return;
+            }
+
+            closeItem(item);
+        });
     });
+
+    // Track pointer position across the whole document. The first pointermove
+    // after load (which can be synthetic when the page appears under a resting
+    // cursor) only records a baseline; opening requires a later move of at
+    // least 3px, and the 90ms delay stops panels flashing open while crossing
+    // the bar.
+    document.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") {
+            return;
+        }
+
+        const dx = lastPointerX === null ? 0 : event.clientX - lastPointerX;
+        const dy = lastPointerY === null ? 0 : event.clientY - lastPointerY;
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+
+        if (Math.hypot(dx, dy) < 3) {
+            return;
+        }
+
+        const item = event.target instanceof Element ? event.target.closest(".nav-item.has-children") : null;
+
+        if (item && items.includes(item)) {
+            scheduleOpen(item);
+        }
+    }, { passive: true });
 
     document.addEventListener("click", (event) => {
         if (!(event.target instanceof Element) || !event.target.closest(".nav-item.has-children")) {
@@ -162,7 +268,13 @@ function initializeNavDropdowns() {
         }
     });
 
-    window.addEventListener("pageshow", closeAll);
+    const reset = () => {
+        closeAll();
+        resetPointerTracking();
+    };
+
+    window.addEventListener("pageshow", reset);
+    window.addEventListener("pagehide", closeAll);
 }
 
 function initializeHeaderScroll() {

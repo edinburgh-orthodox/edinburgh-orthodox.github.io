@@ -135,8 +135,7 @@
   transform: rotate(45deg) translateY(-1px);
   transition: transform 0.18s ease;
 }
-.nav-item.has-children.open .nav-caret,
-.nav-item.has-children:has(:focus-visible) .nav-caret {
+.nav-item.has-children.open .nav-caret {
   transform: rotate(225deg) translateY(-1px);
 }
 
@@ -157,8 +156,7 @@
     backdrop-filter: blur(3px) saturate(0.85);
   }
 }
-.site-head:has(.nav-item.has-children.open) .nav-overlay,
-.site-head:has(.nav-item.has-children :focus-visible) .nav-overlay {
+.site-head:has(.nav-item.has-children.open) .nav-overlay {
   opacity: 1;
   visibility: visible;
 }
@@ -179,7 +177,10 @@
   visibility: hidden;
   pointer-events: none;
   transform: translate(-50%, -6px);
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  // Visibility flips immediately when opening (transition-delay overridden
+  // below) but waits for the fade before hiding on close. This also keeps the
+  // panel focusable straight away when opened from the keyboard.
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
 }
 // Invisible bridge so the pointer can cross the gap into the card.
 .nav-dropdown::before {
@@ -197,12 +198,12 @@
     backdrop-filter: saturate(1.6) blur(24px);
   }
 }
-.nav-item.has-children.open > .nav-dropdown,
-.nav-item.has-children:has(:focus-visible) > .nav-dropdown {
+.nav-item.has-children.open > .nav-dropdown {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate(-50%, 0);
+  transition-delay: 0s;
 }
 @media (max-width: 900px) {
   .nav-dropdown {
@@ -210,8 +211,7 @@
     right: 0;
     transform: translate(0, -6px);
   }
-  .nav-item.has-children.open > .nav-dropdown,
-  .nav-item.has-children:has(:focus-visible) > .nav-dropdown {
+  .nav-item.has-children.open > .nav-dropdown {
     transform: translate(0, 0);
   }
 }
