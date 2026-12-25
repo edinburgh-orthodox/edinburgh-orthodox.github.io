@@ -130,14 +130,14 @@
   transition: transform 0.18s ease;
 }
 .nav-row a:hover {
-  color: $crimson-old;
+  color: $crimson;
 }
 .nav-row > li > a:hover::after,
 .nav-row > li > a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 .nav-row a[aria-current="page"] {
-  color: $crimson-old;
+  color: $crimson;
 }
 .nav-item.has-children {
   position: relative;

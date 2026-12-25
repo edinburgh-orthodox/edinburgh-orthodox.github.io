@@ -20,7 +20,7 @@
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 .magazine-issue:hover {
-  border-color: rgba($gold, 0.8);
+  border-color: rgba($crimson, 0.45);
   box-shadow: $shadow-md;
   transform: translateY(-2px);
 }

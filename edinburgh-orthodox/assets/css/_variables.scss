@@ -1,34 +1,21 @@
-// Design tokens — "cathedral editorial" palette.
-// Parchment page, ivory cards, deep oxblood accents, antique gold details and
-// an ink-plum dark tone used for the closing support band and footer.
-$paper:        #f4eee2;  // page background
-$paper-deep:   #ece3d1;  // tinted bands and quiet panels
-$cream:        #fffdf7;  // card and panel surface
+// Design tokens — "cathedral editorial" palette built on the original site
+// colours: parchment page, warm white cards, burgundy accent and gold header.
+// Core palette matches main so the redesign keeps one consistent site colour.
+$paper:        #f7f2e8;  // page background
+$paper-deep:   #eee6d7;  // tinted bands and quiet panels
+$cream:        #fffdf8;  // card and panel surface
 
-$ink:          #211d1a;  // body text
+$ink:          #292522;  // body text
 $ink-soft:     #463f38;  // secondary headings and strong labels
-$muted:        #71665b;  // supporting text
+$muted:        #6a6057;  // supporting text
 
-$crimson:      #6e1621;  // deep oxblood, the site's brand accent
-$crimson-deep: #4f0f18;  // pressed states
-$crimson-soft: #8b2130;  // hover lift for the brand accent
-$crimson-old:  #7b1e26;  // pre-redesign burgundy kept for the navbar and cream cards
+$crimson:      #7b1e26;  // deep burgundy, the site's brand accent
 
-$gold:         #b8944a;  // hairline accents and rules
-$gold-bright:  #e4c978;  // light gold on dark surfaces and badges
-$gold-ink:     #7d6328;  // gold text that passes contrast on parchment
-
-$line:         #e3d8c4;  // warm borders
+$line:         #e2d8c8;  // warm borders
 $line-strong:  #cfc0a5;  // emphasized borders
-$hover:        #f2ead8;  // hover and active background
+$hover:        #f0e8db;  // hover and active background
 
 $header-bg:    #ddcd87;  // gold header bar
-
-$dark:         #1d191b;  // footer / support band base
-$dark-soft:    #292326;  // raised dark surface
-$dark-text:    #efe7d8;
-$dark-muted:   #b6a999;
-$dark-line:    rgba(239, 231, 216, 0.14);
 
 $radius:       14px;
 $radius-sm:    10px;

@@ -30,6 +30,8 @@
   display: grid;
   gap: 3px;
   min-width: 0;
+  /* Centred so the two lines read as one crest between the symmetric logos. */
+  text-align: center;
 }
 .hero-overline {
   margin: 0;
@@ -61,23 +63,20 @@
   height: auto;
   border-radius: 14px;
   border: 8px solid $cream;
-  outline: 1px solid rgba($gold, 0.55);
+  outline: 1px solid $line;
   box-shadow: $shadow-lg;
   background: $paper-deep;
 }
 .hero-copy .eyebrow {
-  color: $gold-ink;
+  color: $crimson;
 }
 .hero-copy h1 {
   margin: 10px 0 18px;
   color: $crimson;
-  font-size: clamp(2.2rem, 3.8vw, 3.15rem);
+  font-size: clamp(2.2rem, 3.8vw, 2.95rem);
   line-height: 1.04;
   letter-spacing: -0.022em;
-}
-.hero-copy h1 em {
-  font-style: italic;
-  font-weight: 500;
+  text-wrap: balance;
 }
 .hero-lead {
   margin: 0 0 14px;
@@ -96,11 +95,26 @@
   color: $ink-soft;
   font-weight: 600;
 }
+// Quiet inline links under the welcome copy, matching the pre-redesign
+// homepage: underlined text with a middot separator instead of buttons.
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
+  margin: 22px 0 0;
+  color: $muted;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.hero-actions a {
+  color: $crimson;
+  text-decoration: underline;
+  text-decoration-color: rgba($crimson, 0.45);
+  text-underline-offset: 3px;
+}
+.hero-actions a:hover {
+  text-decoration-color: $crimson;
+}
+.hero-actions span {
+  margin: 0 6px;
+  color: $muted;
 }
 
 // ---------------------------------------------------------------------------
@@ -113,7 +127,7 @@
   background: $cream;
   color: $ink;
   border: 1px solid $line;
-  border-left: 3px solid $crimson-old;
+  border-left: 3px solid $crimson;
   border-radius: $radius;
   box-shadow: $shadow-sm;
   display: grid;
@@ -126,7 +140,7 @@
 .next-service-kicker {
   grid-column: 1;
   margin: 0 0 4px;
-  color: $crimson-old;
+  color: $crimson;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -136,7 +150,7 @@
 .next-service h2 {
   grid-column: 1;
   margin: 0 0 6px;
-  color: $crimson-old;
+  color: $crimson;
   font-size: clamp(1.45rem, 2.3vw, 1.8rem);
   line-height: 1.15;
 }
@@ -165,7 +179,7 @@
 }
 .next-service-actions a,
 .next-service-actions .link-button {
-  color: $crimson-old;
+  color: $crimson;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -199,9 +213,9 @@
 .cal-week {
   margin: 0 0 2px;
   padding: 6px 14px;
-  border: 1px solid rgba($gold, 0.4);
+  border: 1px solid $line;
   border-radius: 999px;
-  background: rgba($gold-bright, 0.2);
+  background: $paper-deep;
   color: $ink-soft;
   font-size: 13px;
   font-weight: 500;
@@ -265,7 +279,7 @@
 // Today is tinted rather than filled so service text keeps its contrast; the
 // badge and crimson date carry the signal too (not colour alone).
 .cal-day.is-today {
-  background: rgba($gold-bright, 0.22);
+  background: mix($cream, $crimson, 96%);
   box-shadow: inset 0 0 0 1px rgba($crimson, 0.45);
 }
 .cal-day.is-today .cal-date {
@@ -360,7 +374,6 @@
 .loc a {
   color: $muted;
   text-decoration: underline;
-  text-decoration-color: rgba($gold, 0.7);
   text-underline-offset: 2px;
 }
 .loc a:hover {
@@ -381,7 +394,7 @@
   box-shadow: $shadow-lg;
 }
 .service-dialog::backdrop {
-  background: rgba($dark, 0.5);
+  background: rgba($ink, 0.5);
   backdrop-filter: blur(4px);
 }
 .service-dialog form {
@@ -407,7 +420,7 @@
 }
 .service-dialog-kicker {
   margin: 0 0 6px;
-  color: $gold-ink;
+  color: $crimson;
   font-family: $font-sans;
   font-size: 11px;
   font-weight: 700;
@@ -513,7 +526,7 @@
 }
 .church:hover,
 .church:focus-within {
-  border-color: rgba($gold, 0.75);
+  border-color: rgba($crimson, 0.45);
   box-shadow: $shadow-md;
   transform: translateY(-2px);
 }
@@ -585,7 +598,7 @@
   padding: 40px 44px;
   background: $cream;
   border: 1px solid $line;
-  border-left: 3px solid $crimson-old;
+  border-left: 3px solid $crimson;
   border-radius: $radius;
   color: $ink;
   overflow: hidden;
@@ -596,11 +609,11 @@
   z-index: 1;
 }
 .support-band .eyebrow {
-  color: $crimson-old;
+  color: $crimson;
 }
 .support-band h2 {
   margin: 0 0 10px;
-  color: $crimson-old;
+  color: $crimson;
   font-size: clamp(1.6rem, 2.5vw, 2.1rem);
   line-height: 1.15;
 }
@@ -625,7 +638,8 @@
   grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   gap: 24px 48px;
   align-items: start;
-  margin: 72px 0 0;
+  // Bottom margin keeps the closing section clear of the footer.
+  margin: 72px 0 72px;
   padding-top: 44px;
   border-top: 1px solid $line;
 }

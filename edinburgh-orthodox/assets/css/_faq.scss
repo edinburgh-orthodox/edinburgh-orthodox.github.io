@@ -16,7 +16,7 @@
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .faq details:hover {
-  border-color: rgba($gold, 0.8);
+  border-color: $crimson;
   box-shadow: $shadow-md;
 }
 .faq summary {
@@ -61,7 +61,7 @@
 }
 .faq-answer {
   padding: 16px 20px 20px;
-  border-left: 2px solid $gold;
+  border-left: 3px solid $crimson;
 }
 .faq-answer p {
   margin: 0 0 12px;

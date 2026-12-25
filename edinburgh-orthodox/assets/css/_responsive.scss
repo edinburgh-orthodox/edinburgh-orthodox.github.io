@@ -245,12 +245,13 @@
 
 @media (max-width: 760px) {
   // Phone hero: compact so the welcome and next service stay near the top.
+  // Sized so the whole Next Sunday card fits a 390x844 screen on first load.
   .hero {
-    padding-top: 16px;
+    padding-top: 12px;
   }
   .hero-masthead {
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
   }
   .hero-masthead .flank {
     height: 42px;
@@ -260,36 +261,42 @@
     letter-spacing: 0.12em;
   }
   .hero-grid {
-    gap: 18px;
+    gap: 12px;
   }
   .hero-portrait .welcome-icon {
-    max-width: 176px;
-    border-width: 6px;
+    max-width: 104px;
+    border-width: 4px;
+  }
+  .hero-copy .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.07em;
   }
   .hero-copy h1 {
-    font-size: 2.05rem;
-    margin-bottom: 12px;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
   }
   .hero-lead {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
   }
   .hero-note {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.5;
   }
   .hero-actions {
-    margin-top: 18px;
+    margin-top: 10px;
+    font-size: 14px;
   }
   .next-service {
-    margin-top: 22px;
-    padding: 18px 18px 20px;
+    margin-top: 12px;
+    padding: 14px 16px 16px;
     border-radius: 16px;
   }
   .next-service h2 {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
   }
   .next-service-place,
   .next-service-actions {
-    font-size: 14px;
+    font-size: 13px;
   }
   // Override the 900px wrap: the phone row keeps brand and tools on one line
   // because the nav links move into the drawer.
