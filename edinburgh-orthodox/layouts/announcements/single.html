@@ -9,7 +9,9 @@
             </p>
             <h1>{{ .Title }}</h1>
         </header>
-        <div class="page-content">{{ .Content }}</div>
+        <div class="page-content announcement-sections">
+            {{ partial "announcement-sections.html" (dict "content" .Content "headingTag" "h2") }}
+        </div>
         <p class="announcement-back"><a href="{{ "announcements/" | relURL }}">All announcements</a></p>
     </article>
 {{ end }}

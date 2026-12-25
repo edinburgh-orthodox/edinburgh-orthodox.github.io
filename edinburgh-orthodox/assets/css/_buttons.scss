@@ -21,6 +21,20 @@
   color: $crimson;
   border-color: $crimson;
 }
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $crimson;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.link-button:hover {
+  color: $crimson;
+  text-decoration: underline;
+}
 // The global link colours override the button text on visited and hovered
 // links, so restore them here.
 .btn:visited,

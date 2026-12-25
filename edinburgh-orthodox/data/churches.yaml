@@ -1,4 +1,5 @@
 - name: Meadow Lane
+  fullName: St Andrew's Orthodox Church, Meadow Lane
   address: 2 Meadow Lane, Edinburgh, EH8 9NR
   summary: Daily and smaller services.
   description: >-
@@ -7,6 +8,7 @@
   mapURL: https://maps.app.goo.gl/hMKTXZ4TrXtDKy7i7
 
 - name: Chapel Street
+  fullName: St Andrew's Orthodox Church, Chapel Street
   address: 33 Chapel Street, Edinburgh, EH8 9AY
   summary: Sundays and large feasts.
   description: >-
@@ -15,6 +17,7 @@
   mapURL: https://maps.app.goo.gl/eDMtYfHLSKY1WELHA
 
 - name: Craigmillar Park
+  fullName: St Andrew's Orthodox Church, Craigmillar Park
   address: 2c Craigmillar Park, Edinburgh
   summary: Our future main church.
   description: >-

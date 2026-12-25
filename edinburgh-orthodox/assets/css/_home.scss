@@ -58,88 +58,91 @@
   color: $ink;
 }
 
-// Homepage split: services beside announcements on wide screens.
-.home-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-  margin: 40px 0;
+// Short parish introduction and first-visit links.
+.home-intro {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
 }
-.home-split > section {
-  margin: 0;
+.home-intro p {
+  margin: 0 0 10px;
+  color: $ink;
+  font-size: 16px;
 }
-.home-split .cal-section {
-  text-align: left;
+.home-intro-links {
+  margin-top: 14px !important;
+  color: $muted;
+  font-size: 15px;
 }
-.home-split .cal-section h2 {
-  text-align: left;
+.home-intro-links a {
+  color: $crimson;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-.home-split .cal-wrap {
-  max-width: none;
+.home-intro-links span {
+  margin: 0 6px;
+  color: $muted;
 }
-.home-split .announce {
+
+// Next Sunday Divine Liturgy card.
+.next-service {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  padding: 20px 24px;
   background: $cream;
   border: 1px solid $line;
   border-left: 3px solid $crimson;
   border-radius: 8px;
-  padding: 16px 18px;
-  max-height: 700px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba($crimson, 0.45) transparent;
+  text-align: center;
 }
-.home-split .announce::-webkit-scrollbar {
-  width: 8px;
+.next-service-kicker {
+  margin: 0 0 6px;
+  color: $crimson;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.home-split .announce::-webkit-scrollbar-track {
-  background: transparent;
+.next-service h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.2;
 }
-.home-split .announce::-webkit-scrollbar-thumb {
-  background: rgba($crimson, 0.35);
-  border-radius: 999px;
+.next-service-place {
+  margin: 0 0 10px;
+  color: $ink;
+  font-size: 15px;
 }
-.home-split .announce::-webkit-scrollbar-thumb:hover {
-  background: rgba($crimson, 0.55);
+.next-service-actions {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  font-size: 15px;
 }
-.home-split .announce:focus-visible {
-  outline: 2px solid $crimson;
-  outline-offset: 2px;
+.next-service-actions a {
+  color: $crimson;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-.home-split .announce p {
+
+.weekly-notices {
+  margin: 40px 0;
+}
+.announce-week {
   margin: 0 0 12px;
 }
-.home-split .announce h3 {
-  margin: 18px 0 6px;
-  font-family: $font-display;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.2px;
-  color: $crimson;
-}
-.home-split .announce h3:first-of-type {
-  margin-top: 12px;
-}
-.home-split .announce em {
+.announce-week em {
   font-style: normal;
   font-weight: 600;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: $muted;
-}
-.home-split .announce > p:first-child em {
   color: $crimson;
 }
-.home-split .announce a {
-  color: $crimson;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.home-split .announce p:last-child {
-  margin-bottom: 0;
+.weekly-notices .announce-more {
+  margin-top: 16px;
 }
 
 // Support band
@@ -195,36 +198,88 @@
 
 // Calendar
 .cal-section {
-  text-align: center;
+  text-align: left;
 }
 .cal-section h2 {
-  text-align: center;
+  text-align: left;
+}
+.cal-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.cal-header h2 {
+  margin: 0;
+}
+.cal-week {
+  margin: 0;
+  color: $muted;
+  font-size: 14px;
+  text-align: left;
+}
+.loc a {
+  color: $muted;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.loc a:hover {
+  color: $crimson;
 }
 .cal-wrap {
-  max-width: 680px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   text-align: left;
 }
 .cal {
   border-top: 1px solid $line;
 }
 .cal-day {
-  display: flex;
-  gap: 14px;
-  padding: 14px 0;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
+  padding: 14px 12px;
   border-bottom: 1px solid $line;
 }
+.cal-day.is-today {
+  background: rgba($crimson, 0.05);
+  border-radius: 8px;
+  border-bottom-color: transparent;
+  box-shadow: inset 3px 0 0 $crimson;
+}
+.cal-day.is-today .cal-date {
+  color: $crimson;
+}
+.cal-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: $font-sans;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  vertical-align: middle;
+  background: $crimson;
+  color: #fff;
+}
 .cal-date {
-  min-width: 110px;
+  min-width: 0;
   font-weight: 700;
 }
 .cal-body {
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 28px;
   min-width: 0;
 }
 .cal-note {
-  display: block;
-  margin-top: 6px;
+  grid-column: 1 / -1;
+  margin-top: 2px;
   color: $muted;
   font-size: 13px;
   font-weight: 400;
@@ -233,19 +288,18 @@
 .svc {
   display: block;
 }
+.svc-name {
+  display: block;
+}
 .loc {
-  font-size: 14px;
+  display: block;
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
   color: $muted;
-  margin-left: 6px;
-  vertical-align: middle;
 }
 
 // Announcements
-.announce {
-  border-left: 3px solid $crimson;
-  padding: 12px 16px;
-}
-
 // Cards
 .cards {
   display: flex;
@@ -309,16 +363,40 @@
   padding: 16px;
   border-radius: 8px;
 }
-.church:hover {
+.church:hover,
+.church:focus-within {
   border-color: $crimson;
 }
 .church h3 {
   margin: 0 0 6px;
 }
-.church-hint {
+.church-actions {
   margin-top: auto;
-  margin-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
   font-size: 13px;
+  line-height: 1.4;
+}
+.church-actions .dot {
+  color: $muted;
+  font-size: 13px;
+  line-height: 1;
+}
+.church-actions .copy-address {
+  font-size: inherit;
+}
+.church-actions a,
+.church-actions a:visited,
+.church-actions .link-button {
   color: $crimson;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.church-hint {
+  margin: 0;
+  font-size: 13px;
 }
 

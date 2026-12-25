@@ -6,6 +6,26 @@
     {{ with $announcements }}{{ $latestAnnouncement = index . 0 }}{{ end }}
     {{ $churches := hugo.Data.churches }}
 
+    {{ $firstDate := time.AsTime (index $services 0).date }}
+    {{ $lastDate := time.AsTime (index $services (sub (len $services) 1)).date }}
+
+    {{/* Find the first upcoming Sunday Divine Liturgy for the next-service card. */}}
+    {{ $todayKey := now.Format "2006-01-02" }}
+    {{ $nextSunday := false }}
+    {{ range $services }}
+        {{ $day := time.AsTime .date }}
+        {{ if eq $day.Weekday.String "Sunday" }}
+            {{ if ge ($day.Format "2006-01-02") $todayKey }}
+                {{ range .services }}
+                    {{ if and (strings.Contains .time "Divine Liturgy") (not $nextSunday) }}
+                        {{ $timeMatch := findRE "[0-9]{1,2}:[0-9]{2}(am|pm)" .time }}
+                        {{ $nextSunday = dict "date" $day "time" (index $timeMatch 0) "location" .location }}
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+
     <div class="intro">
         <div class="intro-heading">
             <img class="flank" src="{{ "images/logo-thyateira.png?v=3" | relURL }}" alt="Archdiocese of Thyateira and Great Britain">
@@ -22,18 +42,67 @@
     </div>
 
     <div class="wrap">
+        <section class="home-intro">
+            <p>The Orthodox Community of St Andrew is part of the Ecumenical Patriarchate, under the Archdiocese of Thyateira and Great Britain. Services are in English unless otherwise stated.</p>
+            <p>Daily and smaller services are held at our chapel on <strong>Meadow Lane</strong>. Sundays and large feasts are held at the larger church on <strong>Chapel Street</strong>.</p>
+            <p class="home-intro-links">
+                <a href="{{ "faq/" | relURL }}">First time visiting? Read our questions and answers</a>
+                <span aria-hidden="true">·</span>
+                <a href="{{ "contact/" | relURL }}">Contact us</a>
+            </p>
+        </section>
+
+        {{ with $nextSunday }}
+            {{ $loc := .location }}
+            {{ $fullName := $loc }}
+            {{ $address := "" }}
+            {{ $mapURL := "" }}
+            {{ $churchMatches := where $churches "name" $loc }}
+            {{ if $churchMatches }}
+                {{ $church := index $churchMatches 0 }}
+                {{ $fullName = $church.fullName | default $loc }}
+                {{ $address = $church.address }}
+                {{ $mapURL = $church.mapURL }}
+            {{ end }}
+            <section class="next-service" aria-labelledby="next-service-title">
+                <p class="next-service-kicker">Next Sunday Divine Liturgy</p>
+                <h2 id="next-service-title">{{ .date.Format "Sunday 2 January 2006" }} at {{ .time }}</h2>
+                <p class="next-service-place"><strong>{{ $fullName }}</strong>{{ with $address }}, {{ . }}{{ end }}</p>
+                <p class="next-service-actions">
+                    {{ with $mapURL }}<a href="{{ . }}" target="_blank" rel="noopener">Directions to {{ $loc }}</a>{{ end }}
+                    {{ with $address }}<button class="copy-address link-button" type="button" data-address="{{ . }}">Copy address</button>{{ end }}
+                    <a href="{{ "churches/" | relURL }}">All churches and addresses</a>
+                </p>
+            </section>
+        {{ end }}
+
         {{/* TODO: Replace sample service data with Google Calendar and implement the copy-this-week action. */}}
-        <div class="home-split">
         <section class="cal-section">
-            <h2>Weekly Services</h2>
+            <div class="cal-header">
+                <h2>Weekly Services</h2>
+                <p class="cal-week">Week of {{ $firstDate.Format "2 January" }} to {{ $lastDate.Format "2 January 2006" }}</p>
+            </div>
             <div class="cal-wrap">
                 <div class="cal">
                     {{ range $services }}
-                        <div class="cal-day">
-                            <div class="cal-date">{{ .date }}</div>
+                        {{ $day := time.AsTime .date }}
+                        <div class="cal-day" data-date="{{ $day.Format "2006-01-02" }}">
+                            <div class="cal-date">{{ $day.Format "Mon 2 Jan" }}</div>
                             <div class="cal-body">
                                 {{ range .services }}
-                                    <span class="svc">{{ .time }}<span class="loc">({{ .location }})</span></span>
+                                    {{ $loc := .location }}
+                                    <span class="svc">
+                                        <span class="svc-name">{{ .time }}</span>
+                                        {{ with $loc }}
+                                            {{ $locMatches := where $churches "name" . }}
+                                            {{ if $locMatches }}
+                                                {{ $church := index $locMatches 0 }}
+                                                <span class="loc"><a href="{{ $church.mapURL }}" target="_blank" rel="noopener">{{ . }}</a></span>
+                                            {{ else }}
+                                                <span class="loc">{{ . }}</span>
+                                            {{ end }}
+                                        {{ end }}
+                                    </span>
                                 {{ end }}
                                 {{ with .note }}
                                     <small class="cal-note">{{ . }}</small>
@@ -45,33 +114,42 @@
             </div>
         </section>
 
-        <section>
-            <h2>Announcements</h2>
-            {{ with $latestAnnouncement }}
-                <div class="announce" tabindex="0" aria-label="Announcements">
-                    <p><em><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Title }}</time></em></p>
-                    {{ .Content }}
-                </div>
-            {{ else }}
+        {{ with $latestAnnouncement }}
+            <div class="weekly-notices">
+                <p class="announce-week"><em><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Title }}</time></em></p>
+                {{ partial "announcement-sections.html" (dict "content" .Content "style" "sections" "headingTag" "h2") }}
+                <p class="announce-more"><a href="{{ "announcements/" | relURL }}">All previous announcements</a></p>
+            </div>
+        {{ else }}
+            <section class="notice-section">
+                <h2>Announcements</h2>
                 <p class="muted">No current announcements.</p>
-            {{ end }}
-            <p class="announce-more"><a href="{{ "announcements/" | relURL }}">All previous announcements</a></p>
-        </section>
-        </div>
-
+            </section>
+        {{ end }}
 
         <section>
             <h2><a href="{{ "churches/" | relURL }}">Our Churches</a></h2>
             <div class="churches">
                 {{ range $churches }}
-                    <a class="church" href="{{ .mapURL }}" target="_blank" rel="noopener">
-                        <h3>{{ .name }}</h3>
+                    <article class="church">
+                        <h3>{{ .fullName | default .name }}</h3>
                         <p class="muted">{{ .address }}. {{ .summary }}</p>
-                        <p class="church-hint">Open in Google Maps</p>
-                    </a>
+                        <p class="church-actions">
+                            <a class="church-hint" href="{{ .mapURL }}" target="_blank" rel="noopener">Open in Google Maps</a>
+                            <span class="dot" aria-hidden="true">·</span>
+                            <button class="copy-address link-button" type="button" data-address="{{ .address }}">Copy address</button>
+                        </p>
+                    </article>
                 {{ end }}
             </div>
             <p><a href="{{ "churches/" | relURL }}">See all our churches</a></p>
+        </section>
+
+        <section>
+            <h2><a href="{{ "news/" | relURL }}">Community News</a></h2>
+            {{ $news := where site.RegularPages "Section" "news" }}
+            {{ partial "news-list.html" (first 3 $news.ByDate.Reverse) }}
+            <p><a href="{{ "news/" | relURL }}">All news</a></p>
         </section>
 
         <section class="support-band">
@@ -80,13 +158,6 @@
                 <p>The community is maintained entirely by the generosity of its members and friends. Your support helps keep the church open, care for our clergy, and continue our work in Edinburgh.</p>
             </div>
             <a class="btn" href="{{ "donations/" | relURL }}">Donate</a>
-        </section>
-
-        <section>
-            <h2><a href="{{ "news/" | relURL }}">Recent News</a></h2>
-            {{ $news := where site.RegularPages "Section" "news" }}
-            {{ partial "news-list.html" (first 3 $news.ByDate.Reverse) }}
-            <p><a href="{{ "news/" | relURL }}">All news</a></p>
         </section>
 
         {{/* TODO: Create content/history.md before treating the history link as complete. */}}
@@ -100,3 +171,7 @@
     </div>
 {{ end }}
 
+{{ define "scripts" }}
+    {{ $script := resources.Get "js/timetable.js" | js.Build (dict "minify" true "targetPath" "js/timetable.js") | fingerprint }}
+    <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}

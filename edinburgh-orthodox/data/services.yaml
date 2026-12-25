@@ -1,6 +1,15 @@
 # Weekly services, edited at /admin/.
-- date: Mon 26
-  note: St Demetrios the Myrrhstreamer of Thessaloniki
+- date: 2026-12-21
+  services:
+    - time: Matins 7:30am
+      location: Meadow Lane
+    - time: Vespers 6:30pm
+      location: Meadow Lane
+    - time: Supplicatory Canon to the Mother of God 7:00pm
+      location: Meadow Lane
+- date: 2026-12-22
+  note: >-
+    St Anastasia. Catechism with Bishop Raphael restarting 12/01/2027.
   services:
     - time: Matins 6:00am
       location: Meadow Lane
@@ -8,57 +17,51 @@
       location: Meadow Lane
     - time: Vespers 6:30pm
       location: Meadow Lane
-    - time: Supplicatory Canon to the Mother of God 7:00pm
-      location: Meadow Lane
-- date: Tue 27
+- date: 2026-12-23
   services:
     - time: Matins 7:30am
       location: Meadow Lane
     - time: Vespers 6:30pm
       location: Meadow Lane
-    - time: Catechetical Class led by Bishop Raphael 7:30pm
-      location: Meadow Lane
-- date: Wed 28
-  services:
-    - time: Matins 7:30am
-      location: Meadow Lane
-    - time: Vespers 6:30pm
-      location: Meadow Lane
-    - time: 'Choir Class: Christmas carols rehearsal 7:30pm'
-      location: Meadow Lane
-- date: Thu 29
-  services:
-    - time: Matins 7:30am
-      location: Meadow Lane
-    - time: Vespers 6:30pm
-      location: Meadow Lane
-    - time: 'Youth Fellowship: Dr Zinaida Lewczuk, Digital Addictions 7:30pm'
-      location: Meadow Lane
-- date: Fri 30
-  services:
-    - time: Matins 7:30am
-      location: Meadow Lane
-    - time: Vespers 6:30pm
-      location: Meadow Lane
-- date: Sat 31
+- date: 2026-12-24
   note: >-
-    Apostles Stachys, Amplias, Urban, Narcissus, Apelles & Aristobulus of the
-    Seventy
+    Eve of the Nativity. No Vespers at 6:30pm.
+  services:
+    - time: Matins 7:30am
+      location: Chapel Street
+    - time: Great Hours of the Nativity 8:30am
+      location: Chapel Street
+    - time: Hierarchical Vespers with Divine Liturgy of St Basil the Great 10:00am
+      location: Chapel Street
+- date: 2026-12-25
+  note: >-
+    The Nativity of our Lord and Saviour Jesus Christ. Christmas meal at
+    Craigmillar Park Church Hall on Christmas after Liturgy.
+  services:
+    - time: Matins 8:30am
+      location: Chapel Street
+    - time: Hierarchical Divine Liturgy 10:00am
+      location: Chapel Street
+    - time: Festal Vespers for the Synaxis of the Mother of God 6:30pm
+      location: Meadow Lane
+- date: 2026-12-26
+  note: >-
+    Synaxis of the Mother of God. Matins and Liturgy will be held in Greek. The
+    readings (Epistle and Gospel) will also be read in English.
   services:
     - time: Matins 8:30am
       location: Meadow Lane
     - time: Divine Liturgy 10:00am
       location: Meadow Lane
-    - time: Vespers 6:30pm
+    - time: Festal Vespers for St Stephen the First Martyr 6:30pm
       location: Meadow Lane
-- date: Sun 1
+- date: 2026-12-27
   note: >-
-    Wonderworkers and Unmercenaries Cosmas and Damian of Mesopotamia and their
-    Mother, St Theodota & St Cadfan of Bardsey
+    Sunday after Christmas, St Stephen the First Martyr.
   services:
     - time: Matins 8:30am
-      location: ''
-    - time: Divine Liturgy 10:00am
-      location: ''
+      location: Chapel Street
+    - time: Hierarchical Divine Liturgy 10:00am
+      location: Chapel Street
     - time: Vespers 6:30pm
       location: Meadow Lane

@@ -201,6 +201,18 @@
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
+@media (max-width: 900px) {
+  .nav-dropdown {
+    left: auto;
+    right: 0;
+    transform: translate(0, -6px);
+  }
+  .nav-item.has-children:hover > .nav-dropdown,
+  .nav-item.has-children:focus-within > .nav-dropdown,
+  .nav-item.has-children.open > .nav-dropdown {
+    transform: translate(0, 0);
+  }
+}
 .nav-dropdown-inner {
   margin: 0;
 }
