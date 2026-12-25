@@ -1,0 +1,15 @@
+{{/* A single week's announcements with a permanent link. */}}
+{{ define "main" }}
+    <article class="wrap content-page announcement-page">
+        <header>
+            <p class="announcement-eyebrow">
+                <a href="{{ "announcements/" | relURL }}">Announcements</a>
+                <span aria-hidden="true">·</span>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+            </p>
+            <h1>{{ .Title }}</h1>
+        </header>
+        <div class="page-content">{{ .Content }}</div>
+        <p class="announcement-back"><a href="{{ "announcements/" | relURL }}">All announcements</a></p>
+    </article>
+{{ end }}

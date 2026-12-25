@@ -11,7 +11,7 @@ clickable boxes in issue #32.
 - [ ] `content/faq.md`: implement the page once approved by the bishop, and add questions to `data/faq.yaml`
 - [ ] `data/services.yaml`: replace the sample week with current, confirmed information
 - [ ] `data/services.yaml`: decide whether this file stays the source or is generated from Google Calendar
-- [ ] `data/announcements.yaml`: replace with current, confirmed information
+- [ ] `content/announcements/`: replace with current, confirmed information
 - [ ] `data/wishlist.yaml`: replace with the final list once created by George
 
 ## 2. Donations and checkout
