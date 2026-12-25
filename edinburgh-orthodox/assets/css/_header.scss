@@ -32,7 +32,7 @@
 }
 .head-top {
   background: $header-bg;
-  border-bottom: 1px solid rgba(63, 42, 8, 0.22);
+  border-bottom: 1px solid rgba($ink, 0.1);
   transition: background-color 0.2s ease;
 }
 .site-head.is-scrolled .head-top {
@@ -81,7 +81,6 @@
   width: auto;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba($cream, 0.55);
 }
 // Match Apple's compact global nav: mark only on desktop, name returns when
 // the links wrap below the brand row on small screens.
@@ -131,14 +130,14 @@
   transition: transform 0.18s ease;
 }
 .nav-row a:hover {
-  color: $crimson;
+  color: $crimson-old;
 }
 .nav-row > li > a:hover::after,
 .nav-row > li > a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 .nav-row a[aria-current="page"] {
-  color: $crimson;
+  color: $crimson-old;
 }
 .nav-item.has-children {
   position: relative;
