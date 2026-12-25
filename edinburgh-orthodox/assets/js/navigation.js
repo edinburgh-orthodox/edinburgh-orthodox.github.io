@@ -47,28 +47,105 @@ function initializeNavDropdowns() {
         return;
     }
 
+    // Open state is driven by the .open class only. CSS :hover would re-open
+    // the panel on page load when the pointer happens to rest over News or
+    // Community, and :focus-within survives mouse clicks and back navigation.
+    const openTimers = new Map();
+    const closeTimers = new Map();
+
+    const clearTimer = (timers, item) => {
+        const timer = timers.get(item);
+
+        if (timer) {
+            window.clearTimeout(timer);
+            timers.delete(item);
+        }
+    };
+
+    const closeItem = (item) => {
+        clearTimer(openTimers, item);
+        clearTimer(closeTimers, item);
+        item.classList.remove("open");
+    };
+
     const closeAll = () => {
-        items.forEach((item) => item.classList.remove("open"));
+        items.forEach(closeItem);
+    };
+
+    const openItem = (item) => {
+        items.forEach((other) => {
+            if (other !== item) {
+                closeItem(other);
+            }
+        });
+        item.classList.add("open");
     };
 
     items.forEach((item) => {
         const link = item.querySelector(":scope > a");
 
-        if (!(link instanceof HTMLAnchorElement)) {
-            return;
-        }
-
         // On touch screens there is no hover, so the first tap opens the
         // panel; a second tap follows the parent link.
-        link.addEventListener("click", (event) => {
-            if (!window.matchMedia("(hover: none)").matches) {
+        if (link instanceof HTMLAnchorElement) {
+            link.addEventListener("click", (event) => {
+                if (!window.matchMedia("(hover: none)").matches) {
+                    return;
+                }
+
+                if (!item.classList.contains("open")) {
+                    event.preventDefault();
+                    openItem(item);
+                }
+            });
+        }
+
+        // Desktop hover needs a real pointer movement inside the item, not
+        // just CSS :hover matching a pointer left there by navigation. The
+        // 90ms delay also stops panels flashing open as the pointer crosses
+        // the bar, and pointermove covers a pointer already resting on the
+        // item that then moves within it.
+        const scheduleOpen = (event) => {
+            if (event.pointerType !== "mouse") {
                 return;
             }
 
-            if (!item.classList.contains("open")) {
-                event.preventDefault();
+            clearTimer(closeTimers, item);
+
+            if (item.classList.contains("open") || openTimers.has(item)) {
+                return;
+            }
+
+            openTimers.set(item, window.setTimeout(() => {
+                openTimers.delete(item);
+                openItem(item);
+            }, 90));
+        };
+
+        item.addEventListener("pointerenter", scheduleOpen);
+        item.addEventListener("pointermove", scheduleOpen);
+
+        item.addEventListener("pointerleave", (event) => {
+            if (event.pointerType !== "mouse") {
+                return;
+            }
+
+            clearTimer(openTimers, item);
+            clearTimer(closeTimers, item);
+            closeTimers.set(item, window.setTimeout(() => {
+                closeTimers.delete(item);
+                item.classList.remove("open");
+            }, 140));
+        });
+
+        // Close when following a link so bfcache can never restore an open panel.
+        // Skip when the touch handler above only opened the panel (defaultPrevented).
+        item.addEventListener("click", (event) => {
+            if (event.defaultPrevented) {
+                return;
+            }
+
+            if (event.target instanceof Element && event.target.closest("a")) {
                 closeAll();
-                item.classList.add("open");
             }
         });
     });
@@ -84,6 +161,8 @@ function initializeNavDropdowns() {
             closeAll();
         }
     });
+
+    window.addEventListener("pageshow", closeAll);
 }
 
 function initializeHeaderScroll() {
