@@ -1,6 +1,9 @@
 {{/* Shared HTML shell for every page. Owns metadata, global assets, navigation, footer, and the optional page-script block. */}}
 <!doctype html>
-<html lang="{{ site.Language.Locale }}">
+{{/* no-transitions is removed by navigation.js after the first frames. WebKit
+     otherwise animates the default styles into place when the stylesheet is
+     applied late, flashing hidden nav dropdowns and a pale header on load. */}}
+<html lang="{{ site.Language.Locale }}" class="no-transitions">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

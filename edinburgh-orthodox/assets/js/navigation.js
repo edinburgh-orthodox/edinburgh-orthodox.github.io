@@ -385,3 +385,13 @@ initializeNavigation();
 initializeNavDropdowns();
 initializeHeaderScroll();
 initializeSearchFocusReturn();
+
+// The <html> element ships with .no-transitions so initial style changes on
+// load cannot run through CSS transitions (WebKit briefly faded the hidden nav
+// dropdowns and the header background into place). Re-enable transitions once
+// the first frames have painted.
+window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+        document.documentElement.classList.remove("no-transitions");
+    });
+});
