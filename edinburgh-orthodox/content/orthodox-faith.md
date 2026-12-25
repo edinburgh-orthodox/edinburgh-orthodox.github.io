@@ -2,7 +2,7 @@
 title = "The Orthodox Faith"
 description = "An introduction to what Orthodox Christians believe and how the Church worships."
 layout = "orthodox-faith"
-note = "Books and other resources are valuable for learning about the Orthodox faith at any stage. They are most helpful alongside learning within the Church. We encourage anyone who would like to learn more to attend our [catechetical classes](/catechesis/), where we can recommend further reading and answer your questions. The Spiritual Meadow, our parish magazine, is also a good read: [browse past issues](/magazines/)."
+note = "Books and other resources are valuable for learning about the Orthodox faith at any stage. They are most helpful alongside learning within the Church. We encourage anyone who would like to learn more to attend our [catechetical classes](/catechesis/), where we can recommend further reading and answer your questions."
 
 [book]
 label = "Free online 4-book series"
