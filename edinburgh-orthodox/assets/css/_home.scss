@@ -124,7 +124,10 @@
 // ---------------------------------------------------------------------------
 .next-service {
   position: relative;
-  margin: 44px 0 12px;
+  // Capped and centred so the title and actions do not drift too far apart on
+  // wide laptop screens.
+  max-width: 1040px;
+  margin: 44px auto 12px;
   padding: 26px 34px;
   background: $cream;
   color: $ink;
