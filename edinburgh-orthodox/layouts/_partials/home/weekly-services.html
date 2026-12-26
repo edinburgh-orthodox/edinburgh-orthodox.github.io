@@ -8,7 +8,7 @@
 {{- $churches := .churches -}}
 {{- $firstDate := time.AsTime (index $services 0).date -}}
 {{- $lastDate := time.AsTime (index $services (sub (len $services) 1)).date -}}
-<section class="cal-section">
+<section class="cal-section" id="weekly-services">
     <header class="cal-header">
         <div>
             <p class="eyebrow">This week</p>

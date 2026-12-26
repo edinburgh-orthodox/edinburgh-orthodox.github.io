@@ -1,0 +1,85 @@
+{{- /* Site-wide Organization/Church and WebSite structured data, plus a
+       NewsArticle for news posts. baseof.html passes the resolved title,
+       description and absolute social image so metadata and schema agree. */ -}}
+{{- $page := .page -}}
+{{- $description := .description -}}
+{{- $image := .image -}}
+{{- $homeURL := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $homeURL -}}
+{{- $websiteID := printf "%s#website" $homeURL -}}
+{{- $logo := "images/church-logo.png" | absURL -}}
+{{- $email := site.Params.email | default "secretary@edinburgh-orthodox.org.uk" -}}
+
+{{- /* Build PostalAddress values from the human-readable church addresses in
+       data/churches.yaml, e.g. "2 Meadow Lane, Edinburgh, EH8 9NR". */ -}}
+{{- $locations := slice -}}
+{{- $primaryAddress := dict -}}
+{{- range $i, $church := hugo.Data.churches -}}
+    {{- $parts := split $church.address "," -}}
+    {{- $street := index $parts 0 | strings.TrimSpace -}}
+    {{- $locality := "Edinburgh" -}}
+    {{- $postal := "" -}}
+    {{- if ge (len $parts) 3 -}}
+        {{- $locality = index $parts 1 | strings.TrimSpace -}}
+        {{- $postal = index $parts 2 | strings.TrimSpace -}}
+    {{- else if eq (len $parts) 2 -}}
+        {{- $locality = index $parts 1 | strings.TrimSpace -}}
+    {{- end -}}
+    {{- $address := dict "@type" "PostalAddress" "streetAddress" $street "addressLocality" $locality "addressCountry" "GB" -}}
+    {{- with $postal }}{{ $address = merge $address (dict "postalCode" .) }}{{ end -}}
+    {{- if eq $i 0 }}{{ $primaryAddress = $address }}{{ end -}}
+    {{- $place := dict "@type" "Church" "name" $church.fullName "address" $address -}}
+    {{- with $church.mapURL }}{{ $place = merge $place (dict "hasMap" .) }}{{ end -}}
+    {{- $locations = $locations | append $place -}}
+{{- end -}}
+
+{{- $organization := dict
+    "@type" (slice "Organization" "Church")
+    "@id" $orgID
+    "name" "St Andrew's Orthodox Church"
+    "alternateName" (slice "Orthodox Community of St Andrew" "Orthodox Community of St Andrew, Edinburgh")
+    "url" $homeURL
+    "logo" $logo
+    "image" $image
+    "email" $email
+    "foundingDate" "1948"
+    "address" $primaryAddress
+    "location" $locations
+    "identifier" (dict "@type" "PropertyValue" "propertyID" "Scottish Charity Register" "value" site.Params.charityNumber)
+    "memberOf" (dict "@type" "Organization" "name" "Archdiocese of Thyateira and Great Britain" "url" "https://www.thyateira.org.uk/")
+-}}
+{{- /* Add verified social profiles from [params].socialProfiles when supplied. */ -}}
+{{- with site.Params.socialProfiles }}{{ $organization = merge $organization (dict "sameAs" .) }}{{ end -}}
+
+{{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "url" $homeURL
+    "name" site.Title
+    "description" site.Params.description
+    "inLanguage" "en-GB"
+    "publisher" (dict "@id" $orgID)
+-}}
+
+{{- $graph := slice $website $organization -}}
+
+{{- if and $page.IsPage (eq $page.Section "news") -}}
+    {{- $article := dict
+        "@type" "NewsArticle"
+        "@id" (printf "%s#article" $page.Permalink)
+        "headline" $page.Title
+        "description" $description
+        "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "url" $page.Permalink
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+        "image" $image
+        "author" (dict "@type" "Organization" "@id" $orgID "name" site.Title "url" $homeURL)
+        "publisher" (dict "@id" $orgID)
+        "isPartOf" (dict "@id" $websiteID)
+        "inLanguage" "en-GB"
+    -}}
+    {{- $graph = $graph | append $article -}}
+{{- end -}}
+
+{{- return (dict "@context" "https://schema.org" "@graph" $graph) -}}

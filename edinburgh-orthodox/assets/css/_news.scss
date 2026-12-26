@@ -53,7 +53,8 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.news-card h3 {
+.news-card h3,
+.news-card h2 {
   margin: 0;
   font-family: $font-display;
   font-size: 20px;
@@ -61,12 +62,14 @@
   color: $ink;
 }
 // Stretch the title link over the whole card, so anywhere on the card opens it.
-.news-card h3 a::after {
+.news-card h3 a::after,
+.news-card h2 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.news-card:hover h3 a {
+.news-card:hover h3 a,
+.news-card:hover h2 a {
   color: $crimson;
 }
 .news-card p {

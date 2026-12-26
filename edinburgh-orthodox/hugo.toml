@@ -5,8 +5,13 @@ disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
-  description = "Orthodox Community of St Andrew, Edinburgh"
+  description = "St Andrew's Orthodox Church, Edinburgh: an Orthodox community under the Ecumenical Patriarchate. Services are primarily in English and all are welcome."
   charityNumber = "SC054378"
+  email = "secretary@edinburgh-orthodox.org.uk"
+  ogImage = "images/og-default.jpg"
+  ogImageAlt = "St Andrew's Orthodox Church, Edinburgh"
+  # Verified social profiles added here are emitted as Organization sameAs URLs.
+  socialProfiles = []
 
 [permalinks]
   news = "/news/:contentbasename/"

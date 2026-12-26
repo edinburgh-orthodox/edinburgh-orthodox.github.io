@@ -74,3 +74,33 @@
     <div class="event-description">{{ . | $.Page.RenderString }}</div>
     {{- end }}
 </article>
+{{- /* Machine-readable copy for search engines. Events are authored in one
+       place in announcements/<week>.md, so the schema lives with the markup
+       instead of being maintained in a separate JSON file. */ -}}
+{{- if and $title $date -}}
+    {{- $placeName := $address | default "St Andrew's Orthodox Church, Edinburgh" -}}
+    {{- $location := dict "@type" "Place" "name" $placeName -}}
+    {{- with $address }}{{ $location = merge $location (dict "address" .) }}{{ end -}}
+    {{- with $map }}{{ $location = merge $location (dict "hasMap" .) }}{{ end -}}
+    {{- /* Strip the visual external-link marker and screen-reader note from the
+           Markdown-rendered description; they belong to the page, not the schema. */ -}}
+    {{- $eventDescription := $inner | markdownify | plainify | htmlUnescape | replaceRE `↗\s*\(opens in a new tab\)` "" | chomp -}}
+    {{- $eventSchema := dict
+        "@context" "https://schema.org"
+        "@type" "Event"
+        "name" $title
+        "startDate" $date
+        "eventStatus" "https://schema.org/EventScheduled"
+        "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+        "location" $location
+        "organizer" (dict "@type" "Organization" "@id" (printf "%s#organization" site.Home.Permalink) "name" site.Title "url" site.Home.Permalink)
+        "url" $.Page.Permalink
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" $.Page.Permalink)
+        "image" ((site.Params.ogImage | default "images/og-default.jpg") | absURL)
+    -}}
+    {{- with $endDate }}{{ $eventSchema = merge $eventSchema (dict "endDate" .) }}{{ end -}}
+    {{- with $eventDescription }}
+        {{- $eventSchema = merge $eventSchema (dict "description" (. | truncate 300)) }}
+    {{- end }}
+<script type="application/ld+json">{{ $eventSchema | jsonify | safeJS }}</script>
+{{- end -}}

@@ -1,11 +1,15 @@
 {{/* Renders the page collection passed as context as news cards with a front image.
-     The image comes from the `image` front matter key, resolved as a page bundle
-     resource or a site path. Posts without one get `cover*` from their bundle, or
-     the St Andrew icon, so every card keeps the same shape. Bundle images are
-     cropped to the 16:10 card shape at up to three widths. */}}
+     Context is a dict with `pages` and `headingLevel` ("h2" on the /news/ index,
+     "h3" on the homepage). The image comes from the `image` front matter key,
+     resolved as a page bundle resource or a site path. Posts without one get
+     `cover*` from their bundle, or the St Andrew icon, so every card keeps the
+     same shape. Bundle images are cropped to the 16:10 card shape at up to three
+     widths. */}}
+{{ $pages := .pages }}
+{{ $headingLevel := .headingLevel | default "h3" }}
 {{ $fallback := resources.Get "images/st-andrew-icon.jpg" }}
 <div class="news-grid">
-    {{ range $i, $page := . }}
+    {{ range $i, $page := $pages }}
         {{ $src := "" }}
         {{ $cover := false }}
         {{ with $page.Params.image }}
@@ -48,7 +52,11 @@
             </div>
             <div class="news-card-body">
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                {{ if eq $headingLevel "h2" }}
+                    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                {{ else }}
+                    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                {{ end }}
                 {{ with .Description }}<p>{{ . }}</p>{{ end }}
             </div>
         </article>
