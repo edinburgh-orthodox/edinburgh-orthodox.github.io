@@ -1,10 +1,11 @@
 // Bank details reveal
 .bank-details {
   margin-top: 12px;
-  padding: 14px 16px;
+  padding: 16px 18px;
   border: 1px solid $line;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   background: $cream;
+  box-shadow: $shadow-sm;
 }
 .bank-details table {
   width: 100%;

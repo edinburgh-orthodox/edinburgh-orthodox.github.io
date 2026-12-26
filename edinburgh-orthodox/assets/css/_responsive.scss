@@ -1,36 +1,34 @@
 // Responsive overrides live here (rather than inside each component file) so
 // the breakpoints can be reviewed together. Breakpoints in use:
 //   1180px - tighten the single-row desktop nav so 11 items still fit
-//    900px - nav wraps under the brand; weekly grid becomes day rows; TOC collapses
-//    760px - phone: burger + drawer replaces the nav; hero and cards tighten
+//   1000px - weekly service grid becomes horizontal day rows (it gets cramped)
+//    900px - nav wraps under the brand; hero stacks; TOC collapses
+//    760px - phone: burger + drawer replaces the nav; single-column cards
 //    560px - small phones: logos, galleries, bank table, support band
 //    360px - very narrow phones: shrink brand text and logo
 
-// Church rows stack below tablet width: the card first, then its map.
+// Church rows stack below tablet width: the text first, then its map.
 @media (max-width: 760px) {
   .church-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 }
+
 @media (max-width: 560px) {
   .head-tools {
     gap: 10px;
   }
-  .intro-heading {
-    gap: 12px;
+  .hero-masthead {
+    gap: 14px;
   }
-  .intro-heading .flank {
+  .hero-masthead .flank {
     width: auto;
-    height: 44px;
+    height: 42px;
   }
-  .intro-overline {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-  }
-  .intro p .dropcap {
-    font-size: 48px;
-    line-height: 0.8;
+  .hero-overline {
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
   // Styles for the parked bookstore block in layouts/donations.html; kept
   // beside the desktop rules so re-enabling that markup needs no CSS work.
@@ -69,13 +67,133 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 1180px) {
   .nav-row a {
-    padding: 9px 5px;
+    padding: 11px 6px;
     font-size: 13px;
   }
+  .nav-row > li > a::after {
+    left: 6px;
+    right: 6px;
+  }
 }
+
+// Weekly services: below 1000px the seven-column week grid is too cramped for
+// readable service names, so each day becomes a horizontal row (date left,
+// details right). Empty days are hidden because the row layout has no grid
+// context.
+@media (max-width: 1000px) {
+  .cal-grid {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .cal-day:not(.has-services) {
+    display: none;
+  }
+  .cal-day {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid $line;
+    background: transparent;
+  }
+  .cal-day.is-today {
+    margin: 6px 0;
+    padding: 16px 14px;
+    border-radius: 12px;
+    border-bottom-color: transparent;
+    box-shadow: inset 3px 0 0 $crimson;
+  }
+  .cal-date {
+    display: block;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .cal-day.is-today .cal-date {
+    border-bottom: 0;
+  }
+  .cal-date-weekday,
+  .cal-date-number {
+    display: block;
+  }
+  .cal-badge {
+    margin: 4px 0 0;
+  }
+  .cal-svc {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .cal-svc .loc,
+  .cal-note {
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 900px) {
+  .hero {
+    padding-top: 24px;
+  }
+  .hero-masthead {
+    margin-bottom: 28px;
+  }
+  .hero-masthead .flank {
+    height: 50px;
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    text-align: center;
+    justify-items: center;
+  }
+  .hero-portrait {
+    justify-self: center;
+  }
+  .hero-portrait .welcome-icon {
+    max-width: 230px;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .next-service {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding: 22px 24px;
+    margin-top: 32px;
+  }
+  .next-service-actions {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+  }
+  .notices-head,
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .home-history {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .support-band {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px 28px;
+  }
+  .churches {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
   .head-top .inner {
     flex-wrap: wrap;
     gap: 0 12px;
@@ -100,7 +218,7 @@
   .site-nav {
     order: 3;
     flex-basis: 100%;
-    border-top: 1px solid rgba($ink, 0.1);
+    border-top: 1px solid rgba($ink, 0.12);
     margin-top: 4px;
   }
   .nav-row {
@@ -113,94 +231,103 @@
     padding: 6px 0;
     font-size: 13.5px;
   }
+  .nav-row > li > a::after {
+    left: 0;
+    right: 0;
+    bottom: 1px;
+  }
   .cal-header {
     flex-direction: column;
-    gap: 4px;
-  }
-  // Below 900px the seven-column week grid is too cramped for readable
-  // service names, so each day becomes a horizontal row (date left, details
-  // right). Empty days are hidden because the row layout has no grid context.
-  .cal-grid {
-    display: block;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-  .cal-day:not(.has-services) {
-    display: none;
-  }
-  .cal-day {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 12px;
-    min-height: 0;
-    padding: 12px 0;
-    border-bottom: 1px solid $line;
-    background: transparent;
-  }
-  .cal-day.is-today {
-    padding: 12px 10px;
-    border-radius: 8px;
-    border-bottom-color: transparent;
-    box-shadow: inset 3px 0 0 $crimson;
-  }
-  .cal-date {
-    display: block;
-    margin-bottom: 0;
-  }
-  .cal-date-weekday,
-  .cal-date-number {
-    display: block;
-  }
-  .cal-svc {
-    font-size: 13px;
-  }
-  .cal-svc .loc,
-  .cal-note {
-    font-size: 12px;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
+
 @media (max-width: 760px) {
-  // Compact hero spacing so the whole Next Sunday card fits on the first
-  // screen of a 390x844 phone without scrolling.
-  .intro {
-    margin: 12px auto 4px;
+  // Phone hero: compact so the welcome and next service stay near the top.
+  // Sized so the whole Next Sunday card fits a 390x844 screen on first load.
+  .hero {
+    padding-top: 12px;
   }
-  .intro-heading {
-    margin-bottom: 12px;
+  .hero-masthead {
+    gap: 12px;
+    margin-bottom: 8px;
   }
-  .intro .welcome-icon {
-    width: 124px;
-    margin-bottom: 10px;
+  // Phone hero follows the original main-branch layout: drop-cap welcome
+  // line, plain 14px intro copy, no eyebrow or serif lead.
+  .hero-masthead .flank {
+    height: 44px;
   }
-  .intro p {
+  .hero-overline {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .hero-grid {
+    gap: 10px;
+  }
+  .hero-portrait .welcome-icon {
+    max-width: 124px;
+  }
+  .hero-copy .eyebrow,
+  .hero-lead {
+    display: none;
+  }
+  .hero-copy h1 {
+    margin: 0 0 12px;
+    color: $ink;
+    font-family: $font-sans;
     font-size: 17px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: wrap;
   }
-  .home-intro {
-    margin-bottom: 12px;
+  .hero-copy h1 .dropcap {
+    font-family: $font-display;
+    font-size: 48px;
+    line-height: 0.8;
+    vertical-align: middle;
+    font-weight: 700;
+    color: $crimson;
   }
-  .home-intro p {
-    margin-bottom: 6px;
+  .hero-copy h1 strong {
+    font-weight: 700;
+    color: $ink;
+  }
+  .hero-note {
+    color: $ink;
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
-  .home-intro-links {
-    margin-top: 8px !important;
+  .hero-actions {
+    margin-top: 10px;
     font-size: 14px;
   }
   .next-service {
-    margin-bottom: 16px;
-    padding: 14px 16px;
+    margin-top: 12px;
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+    text-align: center;
   }
   .next-service h2 {
-    font-size: 20px;
+    font-size: 1.2rem;
   }
-  .next-service-place {
-    margin-bottom: 8px;
-    font-size: 14px;
+  .next-service-place,
+  .next-service-actions {
+    font-size: 13px;
   }
   .next-service-actions {
-    gap: 6px 12px;
+    justify-content: center;
+  }
+  // Weekly services heading mirrors main on phones: no eyebrow, plain week line.
+  .cal-header .eyebrow {
+    display: none;
+  }
+  .cal-week {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $muted;
     font-size: 14px;
   }
   // Override the 900px wrap: the phone row keeps brand and tools on one line
@@ -223,7 +350,99 @@
   .head-tools {
     gap: 6px;
   }
+  .cal-section {
+    margin-top: 48px;
+  }
+  // Phone weekly list: tighter chips and a disclosure for earlier days so the
+  // section does not run to multiple screens before the upcoming services.
+  .cal-past-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: $crimson;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .cal-past-toggle::after {
+    content: "▾";
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .cal-past-toggle[aria-expanded="true"]::after {
+    content: "▴";
+  }
+  .cal-week-grid.past-collapsed .cal-day.is-past {
+    display: none;
+  }
+  .cal-day {
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .cal-day.is-today {
+    margin: 4px 0;
+    padding: 10px 12px;
+  }
+  .cal-svc {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .cal-svc .loc,
+  .cal-note {
+    font-size: 11.5px;
+  }
+  .cal-note {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+  .weekly-notices,
+  .home-churches,
+  .home-news,
+  .support-band,
+  .home-history {
+    margin-top: 48px;
+  }
+  .weekly-notices {
+    margin-bottom: 48px;
+  }
+  .support-band {
+    margin: 48px 0;
+    padding: 24px 22px;
+    border-radius: 16px;
+  }
+  .home-history {
+    padding-top: 28px;
+  }
+  .churches {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .church {
+    padding: 20px 20px 18px;
+  }
+  .notices-title {
+    font-size: 1.5rem;
+  }
+  .page-section,
+  .content-page {
+    margin-top: 40px;
+  }
+  .page-intro {
+    font-size: 17px;
+    margin-bottom: 22px;
+  }
+  section {
+    margin: 48px 0;
+  }
 }
+
 @media (max-width: 360px) {
   .brand {
     gap: 6px;

@@ -36,6 +36,8 @@
         <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
         {{ $copyScript := resources.Get "js/address-copy.js" | js.Build (dict "minify" true "targetPath" "js/address-copy.js") | fingerprint }}
         <script type="module" src="{{ $copyScript.RelPermalink }}" integrity="{{ $copyScript.Data.Integrity }}"></script>
+        {{ $eventScript := resources.Get "js/events.js" | js.Build (dict "minify" true "targetPath" "js/events.js") | fingerprint }}
+        <script type="module" src="{{ $eventScript.RelPermalink }}" integrity="{{ $eventScript.Data.Integrity }}"></script>
         <script type="module" src="{{ "pagefind/pagefind-component-ui.js" | relURL }}"></script>
         {{ block "scripts" . }}{{ end }}
     </body>

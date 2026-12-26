@@ -9,11 +9,17 @@
 {{- $firstDate := time.AsTime (index $services 0).date -}}
 {{- $lastDate := time.AsTime (index $services (sub (len $services) 1)).date -}}
 <section class="cal-section">
-    <div class="cal-header">
-        <h2>Weekly Services</h2>
+    <header class="cal-header">
+        <div>
+            <p class="eyebrow">This week</p>
+            <h2>Weekly Services</h2>
+        </div>
         <p class="cal-week">Week of {{ $firstDate.Format "2 January" }} to {{ $lastDate.Format "2 January 2006" }}</p>
-    </div>
+    </header>
     <p class="cal-hint">Select any service to see its full details, directions and notes.</p>
+    {{/* Shown on phones by timetable.js when the week contains earlier days; it
+         collapses those days so the upcoming services come first. */}}
+    <button class="cal-past-toggle" type="button" aria-expanded="false" hidden>Show earlier this week</button>
     <div class="cal-grid cal-week-grid" role="grid" aria-label="Weekly services">
         {{ range $services }}
             {{ $day := time.AsTime .date }}

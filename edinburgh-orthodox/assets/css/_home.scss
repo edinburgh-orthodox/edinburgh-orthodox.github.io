@@ -1,235 +1,235 @@
-// Intro hero
-.intro {
-  text-align: center;
-  max-width: 760px;
-  margin: 48px auto 8px;
-  padding: 0 24px;
+// Homepage styles — "cathedral editorial".
+// Hero with a parish letterhead, full icon and welcome copy; a cream Next
+// Sunday card; a week of service cells; notice cards; churches; news;
+// a cream support band and a closing history note.
+
+// ---------------------------------------------------------------------------
+// Hero
+// ---------------------------------------------------------------------------
+.hero {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 40px 0 4px;
+  background: $paper;
 }
-.intro-heading {
+.hero-masthead {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 24px;
+  margin-bottom: 40px;
 }
 // Both flanking logos are set to the same height and auto width so the
 // slightly non-square Thyateira artwork matches the square St Andrew's logo.
-.intro-heading .flank {
+.hero-masthead .flank {
   width: auto;
-  height: 64px;
+  height: 58px;
   flex-shrink: 0;
 }
-.intro-overlines {
+.hero-overlines {
+  display: grid;
+  gap: 3px;
   min-width: 0;
+  /* Centred so the two lines read as one crest between the symmetric logos. */
+  text-align: center;
 }
-.intro .welcome-icon {
-  display: block;
-  width: 200px;
-  height: auto;
-  margin: 0 auto 20px;
-  border-radius: 8px;
-}
-.intro-overline {
+.hero-overline {
   margin: 0;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: $muted;
-  line-height: 1.5;
-}
-
-
-.intro p {
-  display: block;
-  font-size: 20px;
-  color: $ink;
-  margin: 0;
-  line-height: 1.25;
-  text-align: center;
-}
-// Decorative drop-cap on the welcome line; the paragraph is still read as
-// "Welcome to ..." because the span only wraps the initial letter.
-.intro p .dropcap {
-  font-family: $font-display;
-  font-size: 66px;
-  line-height: 0.6;
-  vertical-align: middle;
-  font-weight: 700;
-  color: $crimson;
-}
-.intro p strong {
-  font-weight: 700;
-  color: $ink;
-}
-
-// Short parish introduction and first-visit links.
-.home-intro {
-  max-width: 760px;
-  margin: 0 auto 28px;
-  text-align: center;
-}
-.home-intro p {
-  margin: 0 0 10px;
-  color: $ink;
-  font-size: 16px;
-}
-.home-intro-links {
-  margin-top: 14px !important;
-  color: $muted;
-  font-size: 15px;
-}
-.home-intro-links a {
-  color: $crimson;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.home-intro-links span {
-  margin: 0 6px;
-  color: $muted;
-}
-
-// Next Sunday Divine Liturgy card.
-.next-service {
-  max-width: 760px;
-  margin: 0 auto 28px;
-  padding: 20px 24px;
-  background: $cream;
-  border: 1px solid $line;
-  border-left: 3px solid $crimson;
-  border-radius: 8px;
-  text-align: center;
-}
-.next-service-kicker {
-  margin: 0 0 6px;
-  color: $crimson;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.18em;
+  line-height: 1.55;
   text-transform: uppercase;
 }
-.next-service h2 {
-  margin: 0 0 8px;
-  font-size: 26px;
-  line-height: 1.2;
-}
-.next-service-place {
-  margin: 0 0 10px;
-  color: $ink;
-  font-size: 15px;
-}
-.next-service-actions {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 18px;
-  font-size: 15px;
-}
-.next-service-actions a {
-  color: $crimson;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.weekly-notices {
-  margin: 40px 0;
-}
-.announce-week {
-  margin: 0 0 12px;
-}
-.announce-week em {
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: $crimson;
-}
-.weekly-notices .announce-more {
-  margin-top: 16px;
-}
-
-// Support band
-.support-band {
-  display: flex;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 560px);
+  gap: 64px;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 28px;
-  background: $cream;
-  border: 1px solid $line;
-  border-left: 3px solid $crimson;
-  border-radius: 8px;
+  justify-content: center;
+  text-align: left;
 }
-.support-band h2 {
-  margin: 0 0 8px;
-  font-size: 26px;
-  line-height: 1.2;
-}
-.support-band p {
-  max-width: 720px;
+// The full icon is shown uncropped in a simple cream frame with a soft
+// shadow, like a mounted print.
+.hero-portrait {
   margin: 0;
+  justify-self: end;
+}
+.hero-portrait .welcome-icon {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: $shadow-lg;
+  background: $paper-deep;
+}
+.hero-copy .eyebrow {
+  color: $crimson;
+}
+.hero-copy h1 strong {
+  // Only bolded by the phone hero treatment; desktop keeps one weight.
+  font-weight: inherit;
+}
+.hero-copy h1 {
+  margin: 10px 0 18px;
+  color: $crimson;
+  font-size: clamp(2.2rem, 3.8vw, 2.95rem);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.hero-lead {
+  margin: 0 0 14px;
+  color: $ink;
+  font-family: $font-display;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  line-height: 1.4;
+}
+.hero-note {
+  margin: 0;
+  color: $muted;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.hero-note strong {
+  color: $ink-soft;
+  font-weight: 600;
+}
+// Quiet inline links under the welcome copy, matching the pre-redesign
+// homepage: underlined text with a middot separator instead of buttons.
+.hero-actions {
+  margin: 22px 0 0;
   color: $muted;
   font-size: 15px;
   line-height: 1.6;
 }
-.support-band .btn {
-  flex-shrink: 0;
+.hero-actions a {
+  color: $crimson;
+  text-decoration: underline;
+  text-decoration-color: rgba($crimson, 0.45);
+  text-underline-offset: 3px;
 }
-@media (max-width: 560px) {
-  .support-band {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 20px;
-  }
-  .support-band h2 {
-    font-size: 22px;
-  }
-  .support-band .btn {
-    width: 100%;
-  }
+.hero-actions a:hover {
+  text-decoration-color: $crimson;
+}
+.hero-actions span {
+  margin: 0 6px;
+  color: $muted;
 }
 
-// History teaser: aligned with the other homepage sections.
-.home-history {
-  margin: 40px 0;
+// ---------------------------------------------------------------------------
+// Next Sunday Divine Liturgy — cream card with the original burgundy accent
+// ---------------------------------------------------------------------------
+.next-service {
+  position: relative;
+  margin: 44px 0 12px;
+  padding: 26px 34px;
+  background: $cream;
+  color: $ink;
+  border: 1px solid $line;
+  border-left: 3px solid $crimson;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  align-items: center;
   text-align: left;
+  overflow: hidden;
 }
-.home-history div {
-  max-width: 720px;
+.next-service-kicker {
+  grid-column: 1;
+  margin: 0 0 4px;
+  color: $crimson;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.next-service h2 {
+  grid-column: 1;
+  margin: 0 0 6px;
+  color: $crimson;
+  font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+  line-height: 1.15;
+}
+.next-service-place {
+  grid-column: 1;
+  margin: 0;
+  color: $ink;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.next-service-place strong {
+  color: $ink;
+  font-weight: 600;
+}
+.next-service-actions {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.next-service-actions a,
+.next-service-actions .link-button {
+  color: $crimson;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.next-service-actions a:hover,
+.next-service-actions .link-button:hover {
+  color: $ink;
 }
 
-// Weekly services grid
+// ---------------------------------------------------------------------------
+// Weekly services — one week of day cells
+// ---------------------------------------------------------------------------
 // One row of seven day cells for the single week in data/services.yaml. This
 // replaced a full-month calendar: the week view is what visitors and regulars
-// scan, while a month grid was mostly empty cells. Below 900px the same cells
+// scan, while a month grid was mostly empty cells. Below 1000px the same cells
 // turn into horizontal day rows (see _responsive.scss).
 .cal-section {
   text-align: left;
+  margin-top: 68px;
 }
 .cal-header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .cal-header h2 {
   margin: 0;
 }
 .cal-week {
-  margin: 0;
-  color: $muted;
-  font-size: 15px;
+  margin: 0 0 2px;
+  padding: 6px 14px;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: $paper-deep;
+  color: $ink-soft;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
   text-align: left;
+  white-space: nowrap;
 }
 .cal-hint {
-  margin: -8px 0 14px;
+  margin: 0 0 18px;
   color: $muted;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.45;
 }
 // 1px grid gap over a line-coloured background draws cell dividers without
 // borders on each cell; overflow hidden clips the square outer corners.
@@ -239,71 +239,94 @@
   gap: 1px;
   overflow: hidden;
   border: 1px solid $line;
-  border-radius: 10px;
+  border-radius: 16px;
   background: $line;
+  box-shadow: $shadow-sm;
 }
 .cal-day {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 140px;
-  padding: 10px;
+  min-height: 190px;
+  padding: 14px 12px 12px;
   background: $cream;
 }
 .cal-date {
   display: flex;
+  flex-wrap: nowrap;
   align-items: baseline;
   gap: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid $line;
   color: $ink;
-  font-size: 14px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .cal-date-weekday {
   color: $muted;
   font-family: $font-sans;
   font-size: 10.5px;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .cal-date-number {
-  font-size: 15px;
+  font-family: $font-display;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 // Today is tinted rather than filled so service text keeps its contrast; the
 // badge and crimson date carry the signal too (not colour alone).
 .cal-day.is-today {
   background: mix($cream, $crimson, 96%);
-  box-shadow: inset 0 0 0 1px rgba($crimson, 0.5);
+  box-shadow: inset 0 0 0 1px rgba($crimson, 0.45);
+}
+.cal-day.is-today .cal-date {
+  border-bottom-color: rgba($crimson, 0.25);
 }
 .cal-day.is-today .cal-date {
   color: $crimson;
 }
 .cal-badge {
   display: inline-block;
+  margin-left: auto;
   padding: 1px 6px;
   border-radius: 999px;
   background: $crimson;
   color: #fff;
   font-family: $font-sans;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
   text-transform: uppercase;
   white-space: nowrap;
+}
+// Earlier-day disclosure only appears on phones (see _responsive.scss); hidden
+// on larger screens where the whole week fits in seven columns.
+.cal-past-toggle {
+  display: none;
 }
 .cal-cell-body {
   flex: 1;
   min-width: 0;
 }
+// Each service sits in its own soft chip: time and name share one line and the
+// muted church sits underneath, so entries are easy to scan and to tell apart.
 .cal-svc {
   display: block;
   margin-bottom: 7px;
-  padding: 6px 7px;
-  border-radius: 5px;
+  padding: 7px 8px;
+  border-radius: 6px;
   background: rgba($crimson, 0.05);
   font-size: 12.5px;
-  line-height: 1.3;
+  line-height: 1.35;
+}
+.cal-svc:last-of-type {
+  margin-bottom: 0;
 }
 .cal-svc:hover {
   background: rgba($crimson, 0.09);
@@ -325,37 +348,40 @@
 .cal-svc-button:focus-visible {
   outline: 2px solid $crimson;
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 .cal-svc-time {
+  display: inline;
   margin-right: 4px;
   color: $crimson;
   font-weight: 700;
 }
 .cal-svc-name {
+  display: inline;
   color: $ink;
+  font-weight: 400;
 }
 .cal-svc-button:hover .cal-svc-name {
   color: $crimson;
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .cal-note {
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid $line;
   color: $muted;
   font-size: 11.5px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 .loc {
   display: block;
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   font-size: 11.5px;
-  line-height: 1.25;
+  line-height: 1.3;
   color: $muted;
-}
-.cal-svc .loc {
-  margin-top: 2px;
 }
 .loc a {
   color: $muted;
@@ -369,18 +395,19 @@
 // Native <dialog> opened from timetable.js. The form in the markup posts
 // method="dialog" so the close button closes it without scripting.
 .service-dialog {
-  width: 440px;
+  width: 460px;
   max-width: calc(100vw - 32px);
-  padding: 26px 24px 22px;
+  padding: 28px 26px 24px;
   border: 1px solid $line;
-  border-radius: 14px;
+  border-top: 3px solid $crimson;
+  border-radius: 18px;
   background: $cream;
   color: $ink;
-  box-shadow: 0 24px 60px rgba($ink, 0.22);
+  box-shadow: $shadow-lg;
 }
 .service-dialog::backdrop {
-  background: rgba($ink, 0.38);
-  backdrop-filter: blur(3px);
+  background: rgba($ink, 0.5);
+  backdrop-filter: blur(4px);
 }
 .service-dialog form {
   position: absolute;
@@ -405,78 +432,141 @@
 }
 .service-dialog-kicker {
   margin: 0 0 6px;
-  color: $muted;
+  color: $crimson;
   font-family: $font-sans;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .service-dialog h2 {
   margin: 0 0 14px;
   color: $crimson;
-  font-size: 24px;
-  line-height: 1.2;
+  font-size: 25px;
+  line-height: 1.15;
 }
 .service-dialog-time {
   margin: 0 0 8px;
   color: $crimson;
-  font-size: 20px;
-  font-weight: 700;
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 600;
 }
 .service-dialog-location,
 .service-dialog-note {
   margin: 0 0 10px;
   color: $muted;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .service-dialog-actions {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
 }
 .service-dialog-actions a {
   color: $crimson;
   font-weight: 700;
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-// Churches (homepage cards)
+// ---------------------------------------------------------------------------
+// Parish notices (weekly announcements on the homepage)
+// ---------------------------------------------------------------------------
+.weekly-notices {
+  margin: 72px 0;
+}
+.notices-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.notices-title {
+  margin: 0;
+}
+.notices-archive,
+.section-link {
+  color: $crimson;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.notices-archive:hover,
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// Shared header row for homepage sections (churches, news).
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Our Churches (homepage cards)
+// ---------------------------------------------------------------------------
 // The card is not a link: only the explicit map and copy actions are
 // interactive, so tapping elsewhere on the card cannot navigate by accident.
+.home-churches {
+  margin-top: 64px;
+}
 .churches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 .church {
-  flex: 1 1 220px;
   display: flex;
   flex-direction: column;
-  border: 1px solid $line;
+  padding: 24px 24px 20px;
   background: $cream;
-  padding: 16px;
-  border-radius: 8px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
-// Highlight the card when a child action has keyboard focus too.
 .church:hover,
 .church:focus-within {
-  border-color: $crimson;
+  border-color: rgba($crimson, 0.45);
+  box-shadow: $shadow-md;
+  transform: translateY(-2px);
 }
 .church h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
+  color: $ink;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.church p {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.church p.muted {
+  color: $muted;
 }
 .church-actions {
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
+  align-items: baseline;
   gap: 6px;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 .church-actions .dot {
-  color: $muted;
+  color: $line-strong;
   font-size: 13px;
   line-height: 1;
 }
@@ -488,10 +578,102 @@
 .church-actions .link-button {
   color: $crimson;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: rgba($crimson, 0.4);
+  text-underline-offset: 3px;
+}
+.church-actions a:hover,
+.church-actions .link-button:hover {
+  text-decoration-color: $crimson;
 }
 .church-hint {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
+// ---------------------------------------------------------------------------
+// Community News section spacing
+// ---------------------------------------------------------------------------
+.home-news {
+  margin-top: 64px;
+}
+
+// ---------------------------------------------------------------------------
+// Support band — cream card with the original burgundy accent
+// ---------------------------------------------------------------------------
+.support-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 72px 0;
+  padding: 40px 44px;
+  background: $cream;
+  border: 1px solid $line;
+  border-left: 3px solid $crimson;
+  border-radius: $radius;
+  color: $ink;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+}
+.support-band > div {
+  position: relative;
+  z-index: 1;
+}
+.support-band .eyebrow {
+  color: $crimson;
+}
+.support-band h2 {
+  margin: 0 0 10px;
+  color: $crimson;
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  line-height: 1.15;
+}
+.support-band p {
+  max-width: 640px;
+  margin: 0;
+  color: $muted;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.support-band .btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Our History — closing editorial row
+// ---------------------------------------------------------------------------
+.home-history {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: start;
+  // Bottom margin keeps the closing section clear of the footer.
+  margin: 72px 0 72px;
+  padding-top: 44px;
+  border-top: 1px solid $line;
+}
+.home-history h2 {
+  margin: 0;
+}
+.home-history p {
+  margin: 0 0 12px;
+  max-width: 620px;
+  color: $ink-soft;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.home-history p:last-child {
+  margin-bottom: 0;
+}
+.home-history a {
+  color: $crimson;
+  text-decoration: underline;
+  text-decoration-color: rgba($crimson, 0.4);
+  text-underline-offset: 3px;
+}
+.home-history a:hover {
+  text-decoration-color: $crimson;
+}

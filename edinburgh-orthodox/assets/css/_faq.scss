@@ -10,11 +10,14 @@
 .faq details {
   background: $cream;
   border: 1px solid $line;
-  border-radius: 10px;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
   overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .faq details:hover {
   border-color: $crimson;
+  box-shadow: $shadow-md;
 }
 .faq summary {
   display: flex;
@@ -46,7 +49,8 @@
   outline-offset: 2px;
 }
 .faq details[open] {
-  border-color: $crimson;
+  border-color: rgba($crimson, 0.55);
+  box-shadow: $shadow-md;
 }
 .faq details[open] > summary {
   color: $crimson;
@@ -56,7 +60,7 @@
   transform: rotate(45deg);
 }
 .faq-answer {
-  padding: 16px 18px 18px;
+  padding: 16px 20px 20px;
   border-left: 3px solid $crimson;
 }
 .faq-answer p {

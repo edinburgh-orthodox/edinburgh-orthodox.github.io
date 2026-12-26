@@ -3,6 +3,7 @@
 // scrollbar appears or disappears.
 html {
   scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
 }
 
 // navigation.js removes this class after the first frames. Without it WebKit
@@ -21,10 +22,19 @@ html.no-transitions *::after {
 body {
   margin: 0;
   font-family: $font-sans;
+  font-size: 17px;
   background: $paper;
   color: $ink;
-  line-height: 1.6;
+  line-height: 1.65;
   font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba($crimson, 0.16);
+  color: $ink;
 }
 
 // Accessible label for controls that are otherwise icon-only or rely on
@@ -46,16 +56,16 @@ body {
 .external-indicator {
   display: inline-block;
   margin-left: 0.2em;
-  font-size: 0.8em;
+  font-size: 0.78em;
   line-height: 1;
-  vertical-align: 0.08em;
-  opacity: 0.7;
+  vertical-align: 0.1em;
+  opacity: 0.65;
 }
 
 .wrap {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
 // The header is sticky, so fragment links (search sub-results, in-page links)
@@ -96,34 +106,88 @@ a:visited {
 }
 
 section {
-  margin: 40px 0;
+  margin: 64px 0;
 }
 
 h1,
 h2 {
   font-family: $font-display;
-  font-size: 30px;
+  color: $crimson;
   font-weight: 600;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.018em;
   margin: 0 0 16px;
+  text-wrap: balance;
 }
 
-// Page and section headings carry the brand colour.
-h1,
-h2 {
-  color: $crimson;
+h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  line-height: 1.06;
 }
-.wrap h2 a {
-  color: inherit;
+
+h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  line-height: 1.15;
 }
 
 h3 {
   font-family: $font-display;
   font-size: 20px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  color: $ink;
+  margin: 24px 0 8px;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Small uppercase label used above section and page headings.
+.eyebrow {
+  margin: 0 0 8px;
+  color: $crimson;
+  font-family: $font-sans;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.wrap h2 a {
+  color: inherit;
 }
 
 // Used for de-emphasised supporting text (addresses, empty states, captions).
 .muted {
   color: $muted;
+}
+
+// Times and counts line up in tables and timetables.
+time,
+.cal-svc-time,
+.next-service h2 {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid $crimson;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

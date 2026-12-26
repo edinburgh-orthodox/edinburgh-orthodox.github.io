@@ -93,5 +93,48 @@ function initializeServiceDialog() {
     });
 }
 
+function initializePastDaysCollapse() {
+    const toggle = document.querySelector(".cal-past-toggle");
+    const grid = document.querySelector(".cal-week-grid");
+
+    if (!toggle || !grid) {
+        return;
+    }
+
+    const days = [...grid.querySelectorAll(".cal-day[data-date]")];
+    const today = formatDateKey(new Date());
+
+    // Only collapse when the week is current: if every date is in the past,
+    // hiding them would leave an empty grid on an old sample week.
+    if (!days.some((day) => day.dataset.date >= today)) {
+        return;
+    }
+
+    const pastDays = days.filter((day) => day.dataset.date < today);
+
+    if (!pastDays.length) {
+        return;
+    }
+
+    pastDays.forEach((day) => day.classList.add("is-past"));
+    grid.classList.add("past-collapsed");
+
+    const label = (expanded) => {
+        if (expanded) {
+            return "Hide earlier this week";
+        }
+        return `Show earlier this week (${pastDays.length} ${pastDays.length === 1 ? "day" : "days"})`;
+    };
+
+    toggle.hidden = false;
+    toggle.textContent = label(false);
+    toggle.addEventListener("click", () => {
+        const collapsed = grid.classList.toggle("past-collapsed");
+        toggle.setAttribute("aria-expanded", String(!collapsed));
+        toggle.textContent = label(!collapsed);
+    });
+}
+
 initializeTimetable();
+initializePastDaysCollapse();
 initializeServiceDialog();

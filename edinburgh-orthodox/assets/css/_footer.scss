@@ -1,4 +1,5 @@
-// Footer
+// Footer: quiet light band separated by a hairline, so the closing links
+// stay part of the page rather than competing with the content.
 .site-foot {
   border-top: 1px solid $line;
   padding: 32px 0 40px;
@@ -28,4 +29,7 @@
 }
 .site-foot .foot-contact a {
   color: $ink;
+}
+.site-foot p {
+  margin: 0 0 8px;
 }

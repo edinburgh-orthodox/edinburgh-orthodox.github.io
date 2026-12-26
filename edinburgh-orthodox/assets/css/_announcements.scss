@@ -1,10 +1,10 @@
-// Announcements archive and single week pages
+// Announcements archive, weekly notice sections and structured events.
 .announcements-archive {
   display: flex;
   flex-direction: column;
   gap: 12px;
   max-width: 760px;
-  margin: 28px auto 0;
+  margin: 32px auto 0;
   text-align: left;
 }
 .announcement-card {
@@ -13,26 +13,24 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 20px 24px;
   background: $cream;
   border: 1px solid $line;
-  border-left: 3px solid $crimson;
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba($ink, 0.04);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 .announcement-card:hover {
-  border-color: $crimson;
-  border-left-color: $crimson;
-  box-shadow: 0 4px 14px rgba($ink, 0.08);
-  transform: translateY(-1px);
+  border-color: rgba($crimson, 0.45);
+  box-shadow: $shadow-md;
+  transform: translateY(-2px);
 }
 .announcement-card h2 {
   margin: 0;
   font-family: $font-display;
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.25;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.01em;
 }
 .announcement-card h2 a {
   color: $ink;
@@ -57,23 +55,24 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: $muted;
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .announcement-eyebrow a {
   color: $crimson;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none !important;
 }
 .announcement-eyebrow a:hover {
   text-decoration: underline !important;
 }
 .announcement-back {
-  margin-top: 32px;
-  padding-top: 18px;
+  margin-top: 36px;
+  padding-top: 20px;
   border-top: 1px solid $line;
 }
 .announcement-back a {
@@ -88,36 +87,57 @@
 .notice-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 .notice-sections {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
+}
+// When every event has expired, events.js hides the Upcoming events card and
+// adds .no-events so the remaining cards span the full width.
+.notice-sections.no-events {
+  grid-template-columns: minmax(0, 1fr);
+}
+// Homepage hides past events; the permanent week page keeps them for history.
+.notice-section .event.is-past {
+  display: none;
+}
+.event-status {
+  margin: 0 0 6px;
+  color: $muted;
+  font-family: $font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 .notice-side {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 .notice-section {
   margin: 0;
-  padding: 20px 24px;
+  padding: 24px 26px 22px;
   background: $cream;
   border: 1px solid $line;
-  border-left: 3px solid $crimson;
-  border-radius: 8px;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
 }
 .notice-section-title {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $line;
   font-family: $font-display;
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1.2;
   color: $crimson;
 }
 .notice-section-body {
   max-width: none;
+  font-size: 15.5px;
 }
 .notice-section-body p {
   margin: 0 0 12px;
@@ -125,15 +145,14 @@
 .notice-section-body > :last-child {
   margin-bottom: 0;
 }
-// Second-level headings inside a weekly notice are the individual notices
-// (for example "Christmas Day Community Meal").
+// Individual notices inside a weekly section (for example "Baptisms").
 .notice-section-body h3 {
-  margin: 18px 0 6px;
+  margin: 18px 0 4px;
   font-family: $font-display;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.25;
-  color: $crimson;
+  color: $ink;
 }
 .notice-section-body h3:first-child {
   margin-top: 0;
@@ -142,33 +161,40 @@
 // in notices those become small uppercase labels rather than italics.
 .notice-section-body em {
   font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $muted;
 }
 .notice-section-body a {
   color: $crimson;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: rgba($crimson, 0.4);
+  text-underline-offset: 3px;
+}
+.notice-section-body a:hover {
+  text-decoration-color: $crimson;
 }
 .notice-block {
   margin: 0;
   background: $cream;
   border: 1px solid $line;
-  border-left: 3px solid $crimson;
-  border-radius: 8px;
-  padding: 16px 18px;
+  border-radius: $radius;
+  padding: 22px 26px;
+  box-shadow: $shadow-sm;
 }
 .notice-block-title {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: $crimson;
   font-family: $font-sans;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+.notice-block-body {
+  font-size: 15.5px;
 }
 .notice-block-body p {
   margin: 0 0 12px;
@@ -179,57 +205,84 @@
 // Single-week pages use H2 for notice section titles, so individual event
 // and notice headings inside keep their Markdown H3 level.
 .notice-block-body h3 {
-  margin: 18px 0 6px;
+  margin: 18px 0 4px;
   font-family: $font-display;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.2px;
-  color: $crimson;
+  letter-spacing: -0.01em;
+  color: $ink;
 }
 .notice-block-body h3:first-child {
   margin-top: 0;
 }
 .notice-block-body em {
   font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $muted;
 }
 .notice-block-body a {
   color: $crimson;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: rgba($crimson, 0.4);
+  text-underline-offset: 3px;
 }
-// Structured events written with the `event` shortcode. The heading and
-// description reuse the notice typography; date, time, address and contact
-// render as a labelled list so the details stay together and in one order.
+
+// Structured events written with the `event` shortcode. Each event is an
+// entry separated by a hairline; heading and description reuse notice
+// typography, and the labelled metadata stays together in one order.
 .event {
-  margin: 0 0 18px;
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid $line;
+}
+.event:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 .event:last-child {
-  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.event-title {
+  margin: 0 0 8px;
+  font-family: $font-display;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: $crimson;
 }
 .event-meta {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 4px 12px;
+  gap: 4px 14px;
   margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 1.45;
+  padding: 10px 14px;
+  border-radius: $radius-sm;
+  background: rgba($paper, 0.85);
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 .event-meta dt {
-  padding-top: 2px;
+  padding-top: 1px;
   color: $muted;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .event-meta dd {
   margin: 0;
+  color: $ink-soft;
+}
+.event-meta a {
+  color: $crimson;
+}
+.event-description {
+  font-size: 15px;
+  line-height: 1.6;
 }
 .event-description > :last-child {
   margin-bottom: 0;
@@ -247,5 +300,9 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+  .notice-section,
+  .notice-block {
+    padding: 20px 20px 18px;
   }
 }

@@ -11,12 +11,12 @@
   --pf-outline-focus: #{$crimson};
   --pf-hover: #{$hover};
   --pf-mark: #{$crimson};
-  --pf-border-radius: 8px;
-  --pf-modal-backdrop: #{rgba($ink, 0.35)};
+  --pf-border-radius: 10px;
+  --pf-modal-backdrop: #{rgba($ink, 0.4)};
 }
 
-// Header: one slim translucent bar, Apple-style. Brand, all menu links and
-// search share a single row on desktop; links wrap underneath on small screens.
+// Header: one slim gold bar, Apple-style. Brand, all menu links and search
+// share a single row on desktop; links wrap underneath on small screens.
 // The header stays sticky so the nav and search are always reachable. z-index
 // order: sticky header 45 < page-dim overlay 40 (below header height) <
 // dropdown 50 < phone drawer 60. Only .head-top is translucent/frosted when
@@ -28,15 +28,20 @@
   transition: box-shadow 0.2s ease;
 }
 .site-head.is-scrolled {
-  box-shadow: 0 1px 0 rgba($ink, 0.08), 0 8px 22px rgba($ink, 0.08);
+  box-shadow: 0 1px 0 rgba($ink, 0.08), 0 12px 28px -12px rgba($ink, 0.22);
 }
 .head-top {
+  // When scrolled, backdrop-filter makes .head-top a stacking context. Raising
+  // it above .nav-overlay keeps the dropdown (inside the nav) from painting
+  // under the page dimmer and blur.
+  position: relative;
+  z-index: 46;
   background: $header-bg;
   border-bottom: 1px solid rgba($ink, 0.1);
   transition: background-color 0.2s ease;
 }
 .site-head.is-scrolled .head-top {
-  background: rgba($header-bg, 0.8);
+  background: rgba($header-bg, 0.82);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   backdrop-filter: blur(24px) saturate(150%);
 }
@@ -57,7 +62,7 @@
   align-items: center;
   gap: 18px;
   max-width: 1240px;
-  min-height: 66px;
+  min-height: 68px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -77,7 +82,7 @@
 // width/height attributes in header.html plus CSS height reserve the logo's
 // box before the image decodes, preventing the centred nav shifting on load.
 .brand img {
-  height: 36px;
+  height: 38px;
   width: auto;
   border-radius: 50%;
   flex-shrink: 0;
@@ -96,24 +101,45 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .nav-row a {
+  position: relative;
   display: inline-block;
-  padding: 10px 7px;
-  color: rgba($ink, 0.84);
+  padding: 12px 8px;
+  color: rgba($ink, 0.82);
   text-decoration: none;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0.005em;
   white-space: nowrap;
+  transition: color 0.15s ease;
+}
+// Underline grows from the centre on hover and stays for the active page.
+// It is a pseudo-element, so the tab never changes width or shifts the row.
+.nav-row > li > a::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.18s ease;
 }
 .nav-row a:hover {
   color: $crimson;
+}
+.nav-row > li > a:hover::after,
+.nav-row > li > a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 .nav-row a[aria-current="page"] {
   color: $crimson;
@@ -142,9 +168,9 @@
 // Frosted backdrop and floating dropdown when a nav group is open.
 .nav-overlay {
   position: fixed;
-  inset: var(--header-height, 67px) 0 0 0;
+  inset: var(--header-height, 68px) 0 0 0;
   z-index: 40;
-  background: rgba($ink, 0.16);
+  background: rgba($ink, 0.2);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -152,8 +178,8 @@
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .nav-overlay {
-    -webkit-backdrop-filter: blur(3px) saturate(0.85);
-    backdrop-filter: blur(3px) saturate(0.85);
+    -webkit-backdrop-filter: blur(4px) saturate(0.85);
+    backdrop-filter: blur(4px) saturate(0.85);
   }
 }
 .site-head:has(.nav-item.has-children.open) .nav-overlay {
@@ -166,13 +192,13 @@
   top: calc(100% + 12px);
   left: 50%;
   z-index: 50;
-  width: 260px;
+  width: 264px;
   max-width: calc(100vw - 32px);
   padding: 8px;
   background: $cream;
   border: 1px solid rgba($ink, 0.1);
-  border-radius: 12px;
-  box-shadow: 0 18px 44px rgba($ink, 0.18), 0 2px 8px rgba($ink, 0.08);
+  border-radius: 16px;
+  box-shadow: $shadow-lg;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -193,9 +219,9 @@
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .nav-dropdown {
-    background: rgba($cream, 0.84);
-    -webkit-backdrop-filter: saturate(1.6) blur(24px);
-    backdrop-filter: saturate(1.6) blur(24px);
+    background: rgba($cream, 0.82);
+    -webkit-backdrop-filter: saturate(1.6) blur(26px);
+    backdrop-filter: saturate(1.6) blur(26px);
   }
 }
 .nav-item.has-children.open > .nav-dropdown {
@@ -229,7 +255,7 @@
 .nav-dropdown-list a {
   display: block;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   color: $ink;
   text-decoration: none;
   font-size: 15px;
@@ -237,7 +263,7 @@
 }
 .nav-dropdown-list a:hover {
   color: $crimson;
-  background: rgba($crimson, 0.08);
+  background: rgba($crimson, 0.07);
 }
 .nav-dropdown-list a[aria-current="page"] {
   color: $crimson;
@@ -247,7 +273,7 @@
 .head-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -270,6 +296,7 @@
   height: 2px;
   margin: 0 auto;
   background: $ink;
+  border-radius: 2px;
 }
 .mobile-menu {
   display: none;
@@ -330,7 +357,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba($ink, 0.32);
+    background: rgba($ink, 0.36);
     opacity: 0;
     transition: opacity 0.2s ease;
   }
@@ -356,7 +383,7 @@
     list-style: none;
     background: $cream;
     border-left: 1px solid $line;
-    box-shadow: -8px 0 28px rgba($ink, 0.16);
+    box-shadow: -12px 0 36px rgba($ink, 0.22);
     transform: translateX(100%);
     transition: transform 0.25s ease;
     overflow-y: auto;
@@ -371,7 +398,7 @@
     align-items: center;
     min-height: 44px;
     padding: 7px 12px;
-    border-radius: 6px;
+    border-radius: 10px;
     color: $ink;
     text-decoration: none;
     font-size: 16px;
