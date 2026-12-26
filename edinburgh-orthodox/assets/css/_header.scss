@@ -18,9 +18,9 @@
 // Header: one slim gold bar, Apple-style. Brand, all menu links and search
 // share a single row on desktop; links wrap underneath on small screens.
 // The header stays sticky so the nav and search are always reachable. z-index
-// order: sticky header 45 < page-dim overlay 40 (below header height) <
-// dropdown 50 < phone drawer 60. Only .head-top is translucent/frosted when
-// scrolled; the full gold stays solid at the top for contrast.
+// order: page-dim overlay 40 < sticky header 45 < dropdown 50 < phone drawer 60.
+// Only .head-top is translucent/frosted when scrolled; the full gold stays
+// solid at the top for contrast.
 .site-head {
   position: sticky;
   top: 0;

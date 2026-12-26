@@ -50,8 +50,8 @@
   justify-content: center;
   text-align: left;
 }
-// The full icon is shown uncropped in a simple cream frame with a soft
-// shadow, like a mounted print.
+// The full icon is shown uncropped with rounded corners and a soft shadow,
+// like a mounted print.
 .hero-portrait {
   margin: 0;
   justify-self: end;
@@ -64,9 +64,6 @@
   border-radius: 14px;
   box-shadow: $shadow-lg;
   background: $paper-deep;
-}
-.hero-copy .eyebrow {
-  color: $crimson;
 }
 .hero-copy h1 strong {
   // Only bolded by the phone hero treatment; desktop keeps one weight.
@@ -289,8 +286,6 @@
 }
 .cal-day.is-today .cal-date {
   border-bottom-color: rgba($crimson, 0.25);
-}
-.cal-day.is-today .cal-date {
   color: $crimson;
 }
 .cal-badge {
@@ -583,9 +578,6 @@
   font-size: 14.5px;
   line-height: 1.55;
 }
-.church p.muted {
-  color: $muted;
-}
 .church-actions {
   margin-top: auto;
   display: flex;
@@ -649,9 +641,6 @@
 .support-band > div {
   position: relative;
   z-index: 1;
-}
-.support-band .eyebrow {
-  color: $crimson;
 }
 .support-band h2 {
   margin: 0 0 10px;

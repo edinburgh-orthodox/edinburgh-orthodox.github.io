@@ -27,7 +27,7 @@
             {{ $dateLabel := $day.Format "Monday 2 January 2006" }}
             {{ $dayNote := "" }}
             {{ with .note }}{{ $dayNote = . }}{{ end }}
-            <div class="cal-day has-services" data-date="{{ $key }}" role="gridcell">
+            <div class="cal-day" data-date="{{ $key }}" role="gridcell">
                 <div class="cal-date">
                     <span class="cal-date-weekday">{{ $day.Format "Mon" }}</span>
                     <span class="cal-date-number">{{ $day.Format "2 Jan" }}</span>

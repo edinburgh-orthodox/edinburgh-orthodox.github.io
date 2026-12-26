@@ -148,31 +148,44 @@
   line-height: 1.2;
   color: $crimson;
 }
-.notice-section-body {
-  max-width: none;
+// The homepage cards (.notice-section-body) and permanent week page cards
+// (.notice-block-body) share the same inner typography; only the outer card
+// differs.
+.notice-section-body,
+.notice-block-body {
   font-size: 15.5px;
 }
-.notice-section-body p {
+.notice-section-body {
+  max-width: none;
+}
+.notice-section-body p,
+.notice-block-body p {
   margin: 0 0 12px;
 }
-.notice-section-body > :last-child {
+.notice-section-body > :last-child,
+.notice-block-body > :last-child {
   margin-bottom: 0;
 }
-// Individual notices inside a weekly section (for example "Baptisms").
-.notice-section-body h3 {
+// Individual notices inside a weekly section (for example "Baptisms"). The
+// enclosing section title is H2, so these keep their Markdown H3 level.
+.notice-section-body h3,
+.notice-block-body h3 {
   margin: 18px 0 4px;
   font-family: $font-display;
   font-size: 19px;
   font-weight: 600;
   line-height: 1.25;
+  letter-spacing: -0.01em;
   color: $ink;
 }
-.notice-section-body h3:first-child {
+.notice-section-body h3:first-child,
+.notice-block-body h3:first-child {
   margin-top: 0;
 }
 // Editors mark inline labels with Markdown emphasis (*TRAVEL*, *TIMETABLE*);
 // in notices those become small uppercase labels rather than italics.
-.notice-section-body em {
+.notice-section-body em,
+.notice-block-body em {
   font-style: normal;
   font-weight: 700;
   font-size: 11.5px;
@@ -180,13 +193,15 @@
   text-transform: uppercase;
   color: $muted;
 }
-.notice-section-body a {
+.notice-section-body a,
+.notice-block-body a {
   color: $crimson;
   text-decoration: underline;
   text-decoration-color: rgba($crimson, 0.4);
   text-underline-offset: 3px;
 }
-.notice-section-body a:hover {
+.notice-section-body a:hover,
+.notice-block-body a:hover {
   text-decoration-color: $crimson;
 }
 .notice-block {
@@ -206,43 +221,6 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.notice-block-body {
-  font-size: 15.5px;
-}
-.notice-block-body p {
-  margin: 0 0 12px;
-}
-.notice-block-body > :last-child {
-  margin-bottom: 0;
-}
-// Single-week pages use H2 for notice section titles, so individual event
-// and notice headings inside keep their Markdown H3 level.
-.notice-block-body h3 {
-  margin: 18px 0 4px;
-  font-family: $font-display;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: $ink;
-}
-.notice-block-body h3:first-child {
-  margin-top: 0;
-}
-.notice-block-body em {
-  font-style: normal;
-  font-weight: 700;
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $muted;
-}
-.notice-block-body a {
-  color: $crimson;
-  text-decoration: underline;
-  text-decoration-color: rgba($crimson, 0.4);
-  text-underline-offset: 3px;
-}
 
 // Structured events written with the `event` shortcode. Each event is an
 // entry separated by a hairline; heading and description reuse notice
@@ -259,7 +237,9 @@
 .event:last-child {
   padding-bottom: 0;
 }
-.event-title {
+// Scoped to .event so the generic notice-body h3 rules do not override the
+// event title's crimson colour, size and spacing.
+.event .event-title {
   margin: 0 0 8px;
   font-family: $font-display;
   font-size: 20px;

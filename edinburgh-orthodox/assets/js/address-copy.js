@@ -54,7 +54,6 @@ function initializeAddressCopy() {
 
             const copied = await copyText(address);
             button.textContent = copied ? "Address copied" : "Copy failed";
-            button.classList.toggle("is-copied", copied);
 
             const existingTimer = timers.get(button);
 
@@ -66,7 +65,6 @@ function initializeAddressCopy() {
                 button,
                 window.setTimeout(() => {
                     button.textContent = originalLabel;
-                    button.classList.remove("is-copied");
                 }, 1800)
             );
         });

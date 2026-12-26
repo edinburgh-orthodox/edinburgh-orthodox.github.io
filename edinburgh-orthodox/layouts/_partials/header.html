@@ -1,5 +1,6 @@
 {{/* Shared site header. Top-level menu items sit in one slim bar; items with
-     children open hover/focus flyout panels. Phones use the drawer instead. */}}
+     children open flyout panels on hover or from the keyboard. Phones use the
+     drawer instead. */}}
 <header class="site-head">
     <div class="head-top">
         <div class="inner">
@@ -63,7 +64,7 @@
                 {{ if not .Parent }}
                     {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
                     {{ if .HasChildren }}
-                        <li class="more-group">
+                        <li>
                             <a class="more-group-link" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
                             <ul class="more-sub">
                                 {{ range .Children }}

@@ -4,7 +4,7 @@
 //   1000px - weekly service grid becomes horizontal day rows (it gets cramped)
 //    900px - nav wraps under the brand; hero stacks; TOC collapses
 //    760px - phone: burger + drawer replaces the nav; single-column cards
-//    560px - small phones: logos, galleries, bank table, support band
+//    560px - small phones: logos, galleries, bank table
 //    360px - very narrow phones: shrink brand text and logo
 
 // Church rows stack below tablet width: the text first, then its map.
@@ -16,20 +16,8 @@
 }
 
 @media (max-width: 560px) {
-  .head-tools {
-    gap: 10px;
-  }
-  .hero-masthead {
-    gap: 14px;
-  }
-  .hero-masthead .flank {
-    width: auto;
-    height: 42px;
-  }
-  .hero-overline {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-  }
+  // Hero geometry at this width comes from the 760px block below; only the
+  // gallery, table and parked bookstore rules need another step down here.
   // Styles for the parked bookstore block in layouts/donations.html; kept
   // beside the desktop rules so re-enabling that markup needs no CSS work.
   .bookshop-fields {
@@ -91,9 +79,6 @@
     background: transparent;
     box-shadow: none;
   }
-  .cal-day:not(.has-services) {
-    display: none;
-  }
   .cal-day {
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);
@@ -114,9 +99,6 @@
     display: block;
     margin-bottom: 0;
     padding-bottom: 0;
-    border-bottom: 0;
-  }
-  .cal-day.is-today .cal-date {
     border-bottom: 0;
   }
   .cal-date-weekday,
@@ -157,9 +139,6 @@
   }
   .hero-portrait .welcome-icon {
     max-width: 230px;
-  }
-  .hero-actions {
-    justify-content: center;
   }
   .next-service {
     grid-template-columns: minmax(0, 1fr);
@@ -390,9 +369,8 @@
     padding: 10px 12px;
   }
   .cal-svc {
+    // Font size and padding come from the 1000px phone-list block.
     margin-bottom: 6px;
-    padding: 6px 8px;
-    font-size: 13px;
   }
   .cal-svc .loc,
   .cal-note {

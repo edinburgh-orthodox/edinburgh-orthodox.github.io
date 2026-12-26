@@ -35,13 +35,16 @@
   font-size: 17px;
   line-height: 1.7;
 }
-.page-content h2 {
+// Direct children only: ordinary Markdown headings inside a content page.
+// Embedded cards (such as the announcement week cards) carry their own
+// heading styles and must not inherit these margins or sizes.
+.page-content > h2 {
   margin-top: 40px;
   font-size: 26px;
   // Small default offset; .faith-page below uses the live header height.
   scroll-margin-top: 24px;
 }
-.page-content h3 {
+.page-content > h3 {
   margin: 28px 0 6px;
 }
 .page-content a {

@@ -90,8 +90,8 @@ a:visited {
 }
 
 // Links inside page content are underlined (distinct from nav/footer/buttons).
-// Card/button-like links opt out; .item covers the parked wishlist labels.
-.wrap a:not(.btn):not(.church):not(.item):not(.photo-grid-link) {
+// Buttons and photo-grid tiles opt out.
+.wrap a:not(.btn):not(.photo-grid-link) {
   text-decoration: underline;
 }
 
