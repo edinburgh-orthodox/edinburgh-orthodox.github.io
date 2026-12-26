@@ -418,6 +418,8 @@
     border-radius: 16px;
   }
   .home-history {
+    // Keep the roomier footer gap on phones while desktop is tightened.
+    margin-bottom: 72px;
     padding-top: 28px;
   }
   .churches {
