@@ -5,6 +5,40 @@ function eventDateKey(date) {
     return `${year}-${month}-${day}`;
 }
 
+function initializeEventOrder() {
+    document.querySelectorAll(".notice-section-body, .notice-block-body").forEach((container) => {
+        const allEvents = [...container.querySelectorAll(":scope > .event")];
+        const events = allEvents.filter((event) => event.dataset.eventStart);
+
+        if (allEvents.length !== events.length || events.length < 2) {
+            return;
+        }
+
+        const groups = events.map((event) => {
+            const nodes = [event];
+            const next = event.nextElementSibling;
+
+            if (next && next.tagName === "SCRIPT" && next.type === "application/ld+json") {
+                nodes.push(next);
+            }
+
+            return { event, nodes, start: event.dataset.eventStart };
+        });
+        const sorted = [...groups].sort((a, b) => a.start.localeCompare(b.start));
+
+        if (sorted.every((group, index) => group === groups[index])) {
+            return;
+        }
+
+        const marker = document.createComment("");
+        container.insertBefore(marker, events[0]);
+        sorted.forEach((group) => {
+            group.nodes.forEach((node) => marker.before(node));
+        });
+        marker.remove();
+    });
+}
+
 function initializeEventExpiry() {
     const events = [...document.querySelectorAll(".event[data-event-end]")];
 
@@ -35,6 +69,11 @@ function initializeEventExpiry() {
     // whole "Upcoming events" card rather than leaving an empty panel.
     document.querySelectorAll(".notice-sections").forEach((grid) => {
         const sectionEvents = [...grid.querySelectorAll(".event")];
+        const firstVisible = sectionEvents.find((event) => !event.classList.contains("is-past"));
+
+        if (firstVisible) {
+            firstVisible.classList.add("is-first-visible");
+        }
 
         if (!sectionEvents.length || sectionEvents.some((event) => !event.classList.contains("is-past"))) {
             return;
@@ -50,4 +89,5 @@ function initializeEventExpiry() {
     });
 }
 
+initializeEventOrder();
 initializeEventExpiry();

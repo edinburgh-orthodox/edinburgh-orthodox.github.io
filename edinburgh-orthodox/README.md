@@ -127,7 +127,8 @@ Use the `event` shortcode for each upcoming event so its name, date, time, addre
 stay together in a consistent layout. Every field except `title` is optional; use `endDate`
 (an ISO date) for a multi-day event. Events expire automatically after `endDate` or `date`:
 past events disappear from the homepage but stay on the week's permanent page marked
-"Past event". Add `expires="2026-12-20"` when a deadline falls before the event itself. Use a `###` heading for ordinary notices under
+"Past event". Add `expires="2026-12-20"` when a deadline falls before the event itself. Events in
+a section are displayed chronologically by date. Use a `###` heading for ordinary notices under
 **Announcements**. The homepage displays **Upcoming events** wide, with **Announcements** and
 **Confessions** stacked beside it. Every week also gets its own page under `/announcements/`,
 newest first. The old weeks stay in the archive; do not delete them.
