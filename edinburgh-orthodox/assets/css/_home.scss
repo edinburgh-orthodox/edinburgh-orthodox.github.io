@@ -199,7 +199,7 @@
 // turn into horizontal day rows (see _responsive.scss).
 .cal-section {
   text-align: left;
-  margin-top: 56px;
+  margin-top: 68px;
 }
 .cal-header {
   display: flex;
@@ -473,7 +473,7 @@
 // Parish notices (weekly announcements on the homepage)
 // ---------------------------------------------------------------------------
 .weekly-notices {
-  margin: 56px 0;
+  margin: 72px 0;
 }
 .notices-head {
   display: flex;
@@ -519,7 +519,7 @@
 // The card is not a link: only the explicit map and copy actions are
 // interactive, so tapping elsewhere on the card cannot navigate by accident.
 .home-churches {
-  margin-top: 56px;
+  margin-top: 64px;
 }
 .churches {
   display: grid;
@@ -594,7 +594,7 @@
 // Community News section spacing
 // ---------------------------------------------------------------------------
 .home-news {
-  margin-top: 56px;
+  margin-top: 64px;
 }
 
 // ---------------------------------------------------------------------------
@@ -606,7 +606,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  margin: 56px 0;
+  margin: 72px 0;
   padding: 40px 44px;
   background: $cream;
   border: 1px solid $line;
@@ -651,7 +651,7 @@
   gap: 24px 48px;
   align-items: start;
   // Bottom margin keeps the closing section clear of the footer.
-  margin: 56px 0;
+  margin: 72px 0 72px;
   padding-top: 44px;
   border-top: 1px solid $line;
 }

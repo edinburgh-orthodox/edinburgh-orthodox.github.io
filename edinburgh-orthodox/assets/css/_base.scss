@@ -63,7 +63,9 @@ body {
 }
 
 .wrap {
-  max-width: 1160px;
+  // Matches the header inner width so content sits closer to the screen edges
+  // on laptops and lines up with the brand.
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 28px;
 }
@@ -106,7 +108,7 @@ a:visited {
 }
 
 section {
-  margin: 56px 0;
+  margin: 64px 0;
 }
 
 h1,
