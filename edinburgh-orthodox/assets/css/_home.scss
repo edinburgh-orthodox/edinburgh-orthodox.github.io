@@ -303,6 +303,11 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+// Earlier-day disclosure only appears on phones (see _responsive.scss); hidden
+// on larger screens where the whole week fits in seven columns.
+.cal-past-toggle {
+  display: none;
+}
 .cal-cell-body {
   flex: 1;
   min-width: 0;
