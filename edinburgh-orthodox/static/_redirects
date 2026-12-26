@@ -1,0 +1,53 @@
+# Cloudflare Pages redirects for URLs from the old WordPress site.
+# Format: source destination [status]. Order matters; static rules come first.
+# Keep these as 301s so search engines transfer old signals to the new URLs.
+
+# Old WordPress pages
+/our-history/ /history/ 301
+/catechetical-classes-2/ /catechesis/ 301
+/catechetical-classes-2/on-the-incarnation/ /catechesis/ 301
+/catechetical-classes-2/audio-orthodox-lectern/ /catechesis/ 301
+/catechetical-classes/ /catechesis/ 301
+/ss-gregory-the-theologian-and-cuthbert-of-lindisfarne-youth-fellowship/ /news/ 301
+/services/ /#weekly-services 301
+/latest-news/ /news/ 301
+/newsletter/ /magazines/ 301
+/finding-us/ /contact/ 301
+/bookshop/ /donations/ 301
+/programme/ /news/ 301
+/feed/ /index.xml 301
+
+# Old WordPress posts (date-based URLs)
+/2026/12/23/christmas-season-announcements-2026-2027/ /news/christmas-season-announcements-2026-2027/ 301
+/2026/12/02/pre-registration-open-for-thyateira-2027/ /news/pre-registration-open-for-thyateira-2027/ 301
+/2026/12/02/new-iocs-diploma-in-theology-for-ministry/ /news/new-iocs-diploma-in-theology-for-ministry/ 301
+/2026/12/02/academic-enrichment-club/ /news/academic-enrichment-club/ 301
+/2026/10/05/meeting-of-the-ecumenical-patriarch-with-king-charles/ /news/meeting-of-the-ecumenical-patriarch-with-king-charles/ 301
+/2026/09/04/orthodox-christian-prayer-and-witness-at-march-for-life-uk/ /news/orthodox-christian-prayer-and-witness-at-march-for-life-uk/ 301
+/2026/05/31/pentecost-with-archbishop-nikitas/ /news/pentecost-with-archbishop-nikitas/ 301
+/2026/03/22/a-pastoral-visit-from-archbishop-nikitas/ /news/a-pastoral-visit-from-archbishop-nikitas/ 301
+/2026/02/22/byzantine-iconography-workshop-by-fr-ilie/ /news/at-the-easel-of-a-master/ 301
+/2026/02/02/services-lent-pentecost-2026/ /news/services-lent-pentecost-2026/ 301
+/2025/08/09/st-bega-orthodox-youth-camp-2025/ /news/st-bega-orthodox-youth-camp-2025/ 301
+/2023/12/18/ordination-to-the-holy-priesthood-of-deacon-caius-anton-gurgu/ /news/ordination-holy-priesthood-caius-anton-gurgu/ 301
+/2023/01/24/anton-caius-gurgu-ordained-to-the-holy-diaconate/ /news/anton-caius-gurgu-ordained-holy-diaconate/ 301
+/2022/03/16/homes-for-ukraine/ /news/homes-for-ukraine/ 301
+/2021/06/12/ordination-of-mr-caius-anton-gurgu-as-a-reader/ /news/ordination-reader-caius-gurgu/ 301
+/2021/04/10/ordination-to-the-diaconate-of-mr-janis-stumbris/ /news/ordination-deacon-janis-stumbris/ 301
+/2021/03/09/ordination-of-archimandrite-raphael-pavouris/ /news/ordination-bishop-raphael-of-ilion/ 301
+
+# Old WordPress categories and tags
+/category/announcements/ /announcements/ 301
+/category/events/ /announcements/ 301
+/category/latest-news/ /news/ 301
+/category/latest-news/statement-from-canonical-orthodox-hierarchs/ /news/ 301
+/tag/bible/ /news/ 301
+/tag/byzantine/ /news/ 301
+/tag/christianity/ /news/ 301
+/tag/church/ /news/ 301
+/tag/faith/ /orthodox-faith/ 301
+/tag/iconography/ /news/at-the-easel-of-a-master/ 301
+/tag/jesus/ /news/ 301
+/tag/liturgy/ /news/ 301
+/tag/priesthood/ /news/ 301
+/tag/writing/ /news/ 301

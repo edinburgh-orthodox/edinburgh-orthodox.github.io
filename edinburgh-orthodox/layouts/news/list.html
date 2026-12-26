@@ -5,7 +5,7 @@
             <h1>{{ .Title }}</h1>
             {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
 
-            {{ partial "news-list.html" .Pages.ByDate.Reverse }}
+            {{ partial "news-list.html" (dict "pages" .Pages.ByDate.Reverse "headingLevel" "h2") }}
         </section>
     </div>
 {{ end }}

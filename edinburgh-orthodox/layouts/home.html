@@ -97,7 +97,7 @@
             </header>
             {{/* Three newest published posts; news-list.html supplies the images and lazy loading. */}}
             {{ $news := where site.RegularPages "Section" "news" }}
-            {{ partial "news-list.html" (first 3 $news.ByDate.Reverse) }}
+            {{ partial "news-list.html" (dict "pages" (first 3 $news.ByDate.Reverse) "headingLevel" "h3") }}
         </section>
 
         <section class="support-band">

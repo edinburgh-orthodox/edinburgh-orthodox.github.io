@@ -32,6 +32,19 @@ the site and publishes it to GitHub Pages. Every pull request runs
 `.github/workflows/hugo.yml`, which builds the site and nothing else. The pre-commit hook in
 `lefthook.yml` runs the same build.
 
+## SEO and old URLs
+
+`_default/baseof.html` adds the canonical URL, Open Graph and Twitter tags, and
+JSON-LD (Organization/Church, WebSite, NewsArticle on news posts, and Event from
+the announcement `event` shortcode). Site-wide defaults live under `[params]` in
+`hugo.toml`: `description`, `ogImage`, `ogImageAlt`, `email`, and `socialProfiles`
+(verified profiles become `sameAs` URLs in the Organization schema).
+
+Old WordPress URLs are mapped to their new pages in `static/_redirects` as 301s
+for Cloudflare Pages. Add a rule there whenever a page moves. The Hugo `aliases`
+front matter on old posts stays as a fallback for hosts that do not read
+`_redirects`.
+
 ## Search
 
 The top bar has a search button that opens a Pagefind dialog. Pagefind reads the finished site
