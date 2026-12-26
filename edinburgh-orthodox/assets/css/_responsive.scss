@@ -127,12 +127,12 @@
     margin: 4px 0 0;
   }
   .cal-svc {
-    font-size: 14px;
-    padding: 8px 0;
+    font-size: 13px;
+    padding: 6px 8px;
   }
   .cal-svc .loc,
   .cal-note {
-    font-size: 12.5px;
+    font-size: 12px;
   }
 }
 
@@ -390,16 +390,13 @@
     padding: 10px 12px;
   }
   .cal-svc {
-    padding: 5px 0;
-    font-size: 13.5px;
-  }
-  .cal-svc-time {
-    font-size: 11.5px;
-    line-height: 1.35;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
   }
   .cal-svc .loc,
   .cal-note {
-    font-size: 12px;
+    font-size: 11.5px;
   }
   .cal-note {
     margin-top: 6px;

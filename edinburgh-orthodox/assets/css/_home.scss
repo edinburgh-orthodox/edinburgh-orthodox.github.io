@@ -314,14 +314,22 @@
   flex: 1;
   min-width: 0;
 }
+// Each service sits in its own soft chip: time and name share one line and the
+// muted church sits underneath, so entries are easy to scan and to tell apart.
 .cal-svc {
   display: block;
-  padding: 9px 0;
-  font-size: 13.5px;
+  margin-bottom: 7px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: rgba($crimson, 0.05);
+  font-size: 12.5px;
   line-height: 1.35;
 }
-.cal-svc + .cal-svc {
-  border-top: 1px dashed rgba($ink, 0.13);
+.cal-svc:last-of-type {
+  margin-bottom: 0;
+}
+.cal-svc:hover {
+  background: rgba($crimson, 0.09);
 }
 // Each service is a full-size button so it is keyboard-focusable and opens the
 // detail dialog; reset the browser button chrome so it reads as inline text.
@@ -343,18 +351,15 @@
   border-radius: 4px;
 }
 .cal-svc-time {
-  display: block;
+  display: inline;
+  margin-right: 4px;
   color: $crimson;
-  font-family: $font-sans;
-  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.5;
 }
 .cal-svc-name {
-  display: block;
+  display: inline;
   color: $ink;
-  font-weight: 500;
+  font-weight: 400;
 }
 .cal-svc-button:hover .cal-svc-name {
   color: $crimson;
@@ -373,9 +378,9 @@
 }
 .loc {
   display: block;
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   font-size: 11.5px;
-  line-height: 1.35;
+  line-height: 1.3;
   color: $muted;
 }
 .loc a {
