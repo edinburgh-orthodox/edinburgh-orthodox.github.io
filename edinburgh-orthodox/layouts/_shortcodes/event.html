@@ -13,10 +13,17 @@
      `date` and `endDate` are ISO dates; a multi-day event formats as
      "24–30 July 2027" when both dates share a month and year, otherwise
      "24 December 2026 to 2 January 2027". Every field except `title` is
-     optional. The heading is H3 because the enclosing notice section is H2. */}}
+     optional. The heading is H3 because the enclosing notice section is H2.
+
+     Events expire automatically after `expires`, which defaults to `endDate`
+     or `date`: assets/js/events.js hides past events from the homepage while
+     keeping them on the permanent week page marked "Past event". Set
+     `expires="2026-12-20"` when a sign-up deadline falls before the event. */}}
 {{- $title := .Get "title" -}}
 {{- $date := .Get "date" -}}
 {{- $endDate := .Get "endDate" -}}
+{{- $expires := .Get "expires" -}}
+{{- $expiresAt := $expires | default ($endDate | default $date) -}}
 {{- $time := .Get "time" -}}
 {{- $address := .Get "address" -}}
 {{- $map := .Get "map" -}}
@@ -35,7 +42,7 @@
     {{- end -}}
 {{- end -}}
 {{- $inner := trim .Inner " \n\r\t" -}}
-<article class="event">
+<article class="event"{{ with $expiresAt }} data-event-end="{{ . }}"{{ end }}>
     {{- with $title }}
     <h3 class="event-title">{{ . }}</h3>
     {{- end }}
