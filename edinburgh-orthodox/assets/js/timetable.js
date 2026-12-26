@@ -54,6 +54,7 @@ function initializeServiceDialog() {
         name: dialog.querySelector("[data-dialog-name]"),
         time: dialog.querySelector("[data-dialog-time]"),
         location: dialog.querySelector("[data-dialog-location]"),
+        actions: dialog.querySelector(".service-dialog-actions"),
         map: dialog.querySelector("[data-dialog-map]"),
         note: dialog.querySelector("[data-dialog-note]"),
     };
@@ -65,6 +66,7 @@ function initializeServiceDialog() {
         fields.time.textContent = data.serviceTime || "";
         fields.location.textContent = data.serviceLocation || "";
         fields.location.hidden = !data.serviceLocation;
+        fields.actions.hidden = !data.serviceMap;
         if (data.serviceMap) {
             fields.map.href = data.serviceMap;
             fields.map.hidden = false;
@@ -80,6 +82,9 @@ function initializeServiceDialog() {
         } else {
             dialog.setAttribute("open", "");
         }
+        // Move focus off the close button so its focus ring is not shown on
+        // open; Tab still reaches the close button and the directions link.
+        dialog.focus();
     };
 
     document.querySelectorAll(".cal-svc-button").forEach((button) => {

@@ -81,8 +81,10 @@
 }
 
 // Two layouts share this partial:
-//   .notice-sections - homepage: first section wide on the left, the rest
-//                      stacked in .notice-side (see announcement-sections.html).
+//   .notice-sections - homepage. With two or more titled sections, the
+//                      Announcements and Confessions cards stack in
+//                      .notice-side on the left and the wide Upcoming events
+//                      card takes the right column (.notice-sections-split).
 //   .notice-list     - permanent week page: simple stacked cards.
 .notice-list {
   display: flex;
@@ -91,9 +93,20 @@
 }
 .notice-sections {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   align-items: start;
+}
+.notice-sections-split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.notice-sections-split > .notice-side {
+  grid-column: 1;
+  grid-row: 1;
+}
+.notice-sections-split > .notice-section-wide {
+  grid-column: 2;
+  grid-row: 1;
 }
 // When every event has expired, events.js hides the Upcoming events card and
 // adds .no-events so the remaining cards span the full width.
@@ -293,6 +306,13 @@
 @media (max-width: 760px) {
   .notice-sections {
     grid-template-columns: minmax(0, 1fr);
+  }
+  // Single column: release the explicit placement so the right-hand card
+  // cannot create an implicit second column and overflow the screen.
+  .notice-sections-split > .notice-side,
+  .notice-sections-split > .notice-section-wide {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 @media (max-width: 560px) {

@@ -1,14 +1,24 @@
 {{/* Empty shell for the service detail popup. timetable.js fills the
      [data-dialog-*] elements from the clicked .cal-svc-button dataset; fields
-     with no value are hidden. method="dialog" closes the form natively. */}}
-<dialog class="service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
+     with no value are hidden. method="dialog" closes the form natively.
+     tabindex="-1" lets the script move focus to the container on open so the
+     close button's focus ring only appears for keyboard users. */}}
+<dialog class="service-dialog" id="service-dialog" tabindex="-1" aria-labelledby="service-dialog-title">
     <form method="dialog">
-        <button class="service-dialog-close" type="submit" aria-label="Close service details">×</button>
+        <button class="service-dialog-close" type="submit" aria-label="Close service details">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+        </button>
     </form>
     <p class="service-dialog-kicker" data-dialog-date></p>
     <h2 id="service-dialog-title" data-dialog-name></h2>
     <p class="service-dialog-time" data-dialog-time></p>
     <p class="service-dialog-location" data-dialog-location></p>
-    <p class="service-dialog-actions"><a data-dialog-map target="_blank" rel="noopener">Open directions in Google Maps</a></p>
+    <p class="service-dialog-actions">
+        <a data-dialog-map target="_blank" rel="noopener">Open directions in Google Maps<span class="external-indicator" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+    {{/* Day-level note (e.g. "No Vespers at 6:30pm.") sits last because it is
+         not necessarily specific to the service being viewed. */}}
     <p class="service-dialog-note" data-dialog-note></p>
 </dialog>

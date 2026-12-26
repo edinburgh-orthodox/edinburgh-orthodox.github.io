@@ -1,9 +1,10 @@
 {{/* Renders a week's announcement content as separate cards, using the
      {title, body} sections returned by announcement-parts.html. Contract:
        - style "sections" (homepage): the first titled section (Upcoming
-         events) fills the wide left column; the remaining titled sections
-         (Announcements, Confessions) are wrapped in .notice-side and stack
-         in the right column.
+         events) becomes the wide card in the right column; the remaining
+         sections (Announcements, Confessions) stack in .notice-side in the
+         left column. The side column comes first in the markup so keyboard
+         and screen-reader order matches the left-to-right visual order.
        - style "cards" (default, permanent week page): one stacked .notice-block
          per section.
      Section titles are always H2: each page has a single H1 (the page or week
@@ -15,25 +16,52 @@
 {{- $cardClass := cond $isSections "notice-section" "notice-block" -}}
 {{- $titleClass := cond $isSections "notice-section-title" "notice-block-title" -}}
 {{- $bodyClass := cond $isSections "notice-section-body" "notice-block-body" -}}
-<div class="{{ $listClass }}">
-{{- $titled := 0 -}}
-{{- range $section := $sections -}}
-    {{- if $section.title -}}
-        {{- if and $isSections (eq $titled 1) -}}
-        <div class="notice-side">
+{{- $lead := false -}}
+{{- $side := slice -}}
+{{- if $isSections -}}
+    {{- range $section := $sections -}}
+        {{- if and (not $lead) $section.title -}}
+            {{- $lead = $section -}}
+        {{- else -}}
+            {{- $side = $side | append $section -}}
         {{- end -}}
-        <section class="{{ $cardClass }}">
-            <h2 class="{{ $titleClass }}">{{ $section.title | safeHTML }}</h2>
-            <div class="{{ $bodyClass }}">{{ $section.body | safeHTML }}</div>
-        </section>
-        {{- $titled = add $titled 1 -}}
-    {{- else -}}
-        <section class="{{ $cardClass }}">
-            <div class="{{ $bodyClass }}">{{ $section.body | safeHTML }}</div>
-        </section>
     {{- end -}}
 {{- end -}}
-{{- if and $isSections (gt $titled 1) -}}
+{{- $split := and $isSections $lead (gt (len $side) 0) -}}
+<div class="{{ $listClass }}{{ if $split }} notice-sections-split{{ end }}">
+{{- if $isSections -}}
+    {{- if $lead -}}
+        {{- if $split -}}
+        <div class="notice-side">
+            {{- range $side }}
+            <section class="{{ $cardClass }}">
+                {{- if .title }}
+                <h2 class="{{ $titleClass }}">{{ .title | safeHTML }}</h2>
+                {{- end }}
+                <div class="{{ $bodyClass }}">{{ .body | safeHTML }}</div>
+            </section>
+            {{- end }}
         </div>
+        {{- end }}
+        <section class="{{ $cardClass }} notice-section-wide">
+            <h2 class="{{ $titleClass }}">{{ $lead.title | safeHTML }}</h2>
+            <div class="{{ $bodyClass }}">{{ $lead.body | safeHTML }}</div>
+        </section>
+    {{- else -}}
+        {{- range $side }}
+        <section class="{{ $cardClass }}">
+            <div class="{{ $bodyClass }}">{{ .body | safeHTML }}</div>
+        </section>
+        {{- end }}
+    {{- end -}}
+{{- else -}}
+    {{- range $sections }}
+    <section class="{{ $cardClass }}">
+        {{- if .title }}
+        <h2 class="{{ $titleClass }}">{{ .title | safeHTML }}</h2>
+        {{- end }}
+        <div class="{{ $bodyClass }}">{{ .body | safeHTML }}</div>
+    </section>
+    {{- end }}
 {{- end -}}
 </div>
