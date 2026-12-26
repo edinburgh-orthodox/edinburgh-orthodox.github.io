@@ -31,6 +31,11 @@
   box-shadow: 0 1px 0 rgba($ink, 0.08), 0 12px 28px -12px rgba($ink, 0.22);
 }
 .head-top {
+  // When scrolled, backdrop-filter makes .head-top a stacking context. Raising
+  // it above .nav-overlay keeps the dropdown (inside the nav) from painting
+  // under the page dimmer and blur.
+  position: relative;
+  z-index: 46;
   background: $header-bg;
   border-bottom: 1px solid rgba($ink, 0.1);
   transition: background-color 0.2s ease;
