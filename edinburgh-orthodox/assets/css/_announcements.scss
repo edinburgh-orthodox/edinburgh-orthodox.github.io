@@ -117,6 +117,13 @@
 .notice-section .event.is-past {
   display: none;
 }
+// Once earlier past events are hidden on the homepage, the next event becomes
+// the first visible one (events.js marks it). Drop its top divider so it does
+// not draw a second rule under the section title.
+.notice-sections .event.is-first-visible {
+  padding-top: 0;
+  border-top: 0;
+}
 .event-status {
   margin: 0 0 6px;
   color: $muted;

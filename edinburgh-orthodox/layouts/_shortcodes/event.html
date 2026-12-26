@@ -42,7 +42,7 @@
     {{- end -}}
 {{- end -}}
 {{- $inner := trim .Inner " \n\r\t" -}}
-<article class="event"{{ with $expiresAt }} data-event-end="{{ . }}"{{ end }}>
+<article class="event"{{ with $date }} data-event-start="{{ . }}"{{ end }}{{ with $expiresAt }} data-event-end="{{ . }}"{{ end }}>
     {{- with $title }}
     <h3 class="event-title">{{ . }}</h3>
     {{- end }}
