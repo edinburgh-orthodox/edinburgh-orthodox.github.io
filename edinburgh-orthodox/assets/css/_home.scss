@@ -62,13 +62,15 @@
   max-width: 330px;
   height: auto;
   border-radius: 14px;
-  border: 8px solid $cream;
-  outline: 1px solid $line;
   box-shadow: $shadow-lg;
   background: $paper-deep;
 }
 .hero-copy .eyebrow {
   color: $crimson;
+}
+.hero-copy h1 strong {
+  // Only bolded by the phone hero treatment; desktop keeps one weight.
+  font-weight: inherit;
 }
 .hero-copy h1 {
   margin: 10px 0 18px;
