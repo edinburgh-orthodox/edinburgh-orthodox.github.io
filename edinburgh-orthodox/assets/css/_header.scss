@@ -93,7 +93,7 @@
   position: relative;
   display: inline-block;
   padding: 12px 8px;
-  color: rgba($ink, 0.82);
+  color: $ink;
   text-decoration: none;
   font-size: 14px;
   font-weight: 400;
@@ -298,13 +298,15 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
+  // Same colour as the nav tabs so the magnifier reads as part of the bar.
   color: $ink;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 .search-trigger:hover {
   background: $hover;
+  color: $crimson;
 }
 .search-trigger svg {
   display: block;
