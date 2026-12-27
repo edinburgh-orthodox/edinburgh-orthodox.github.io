@@ -185,6 +185,8 @@ Most pages are plain Markdown files under `content/`:
 Structured information is kept in `data/` when a layout needs it:
 
 - `data/churches.yaml` supplies the homepage and Our Churches page.
+- `data/communities.yaml` supplies the Other Orthodox Communities page (facts, links and
+  photo captions; the photos stay in `content/other-communities/`).
 - `data/services.yaml` supplies the weekly services and Next Sunday card. Edit it for the coming
   week before Sunday.
 - `content/announcements/` holds the weekly announcements, one Markdown file per week. The

@@ -40,7 +40,7 @@ Pages now, and the WordPress subscription should stop once the domain points her
   (for example `2026-10-25.md`). The homepage shows the latest week; `/announcements/` lists
   all past weeks.
 - `edinburgh-orthodox/data/` - the structured content: `services.yaml`,
-  `churches.yaml`, `magazines.yaml`, `wishlist.yaml`, `faq.yaml`.
+  `churches.yaml`, `communities.yaml`, `magazines.yaml`, `wishlist.yaml`, `faq.yaml`.
 - `edinburgh-orthodox/layouts/` - templates, including the header, footer, and news list
   partials.
 - `edinburgh-orthodox/assets/css/` - SCSS partials, imported by `main.scss`. The design

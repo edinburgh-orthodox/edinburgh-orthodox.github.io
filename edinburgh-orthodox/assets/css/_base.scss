@@ -90,10 +90,11 @@ a:visited {
 }
 
 // Links inside page content are underlined (distinct from nav/footer/buttons).
-// Buttons and photo-grid tiles opt out.
-.wrap a:not(.btn):not(.photo-grid-link) {
+// Buttons opt out.
+.wrap a:not(.btn) {
   text-decoration: underline;
 }
+
 
 // Heading links stay clean.
 .wrap h1 a,

@@ -61,7 +61,7 @@ in `lefthook.yml` runs the Hugo build.
 | `edinburgh-orthodox/content/` | The pages, one Markdown file each |
 | `edinburgh-orthodox/content/news/` | News posts, newest first on the News page |
 | `edinburgh-orthodox/content/announcements/` | Weekly announcements, archived at `/announcements/` |
-| `edinburgh-orthodox/data/` | The weekly services, churches, magazines, wishlist, and FAQ |
+| `edinburgh-orthodox/data/` | The weekly services, churches, other communities, magazines, wishlist, and FAQ |
 | `edinburgh-orthodox/layouts/` | The templates and partials |
 | `edinburgh-orthodox/assets/css/` | The SCSS partials, built from the mockups |
 | `edinburgh-orthodox/static/_redirects` | 301 redirects for old WordPress URLs on Cloudflare Pages |
