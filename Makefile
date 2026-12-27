@@ -1,20 +1,24 @@
 HUGO ?= hugo
-PAGEFIND ?= npx -y pagefind@1.6.0
+NODE ?= node
 SITE := edinburgh-orthodox
 PUBLIC := $(SITE)/public
+SEARCH_DOCS := scripts/build-search-documents.mjs
+SERVE := scripts/serve.mjs
 
 .DEFAULT_GOAL := preview
 
-.PHONY: site build preview clean
+.PHONY: site search build preview clean
 
 site:
 	$(HUGO) --source $(SITE) --minify --cleanDestinationDir
 
-build: site
-	$(PAGEFIND) --site $(PUBLIC)
+search:
+	$(NODE) $(SEARCH_DOCS) $(PUBLIC)
 
-preview: site
-	$(PAGEFIND) --site $(PUBLIC) --serve
+build: site search
+
+preview: build
+	$(NODE) $(SERVE) $(PUBLIC) 1414
 
 clean:
 	rm -rf $(PUBLIC)

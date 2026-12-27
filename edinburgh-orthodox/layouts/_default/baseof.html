@@ -68,10 +68,6 @@
         {{/* Kept alongside rel="icon" for older browsers that only use shortcut icon. */}}
         <link rel="shortcut icon" type="image/png" href="{{ "images/church-logo.png?v=3" | relURL }}">
         <link rel="apple-touch-icon" href="{{ "images/church-logo.png?v=3" | relURL }}">
-        {{/* Pagefind assets are generated after the Hugo build, so they cannot be
-             fingerprinted. Load them first so the site CSS can override the
-             --pf-* defaults that Pagefind sets on :root. */}}
-        <link rel="stylesheet" href="{{ "pagefind/pagefind-component-ui.css" | relURL }}">
         {{ $styles := resources.Get "css/main.scss" | css.Sass | minify | fingerprint }}
         <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
         <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ $pageTitle }} | {{ site.Title }}{{ end }}</title>
@@ -79,9 +75,7 @@
     <body>
         {{ partial "header.html" . }}
 
-        {{/* data-pagefind-body limits the search index to page content, so the
-             navigation and footer text stays out of the search results. */}}
-        <main data-pagefind-body>
+        <main>
             {{ block "main" . }}{{ end }}
         </main>
 
@@ -93,7 +87,8 @@
         <script type="module" src="{{ $copyScript.RelPermalink }}" integrity="{{ $copyScript.Data.Integrity }}"></script>
         {{ $eventScript := resources.Get "js/events.js" | js.Build (dict "minify" true "targetPath" "js/events.js") | fingerprint }}
         <script type="module" src="{{ $eventScript.RelPermalink }}" integrity="{{ $eventScript.Data.Integrity }}"></script>
-        <script type="module" src="{{ "pagefind/pagefind-component-ui.js" | relURL }}"></script>
+        {{ $searchScript := resources.Get "js/search.js" | js.Build (dict "minify" true "targetPath" "js/search.js") | fingerprint }}
+        <script type="module" src="{{ $searchScript.RelPermalink }}" integrity="{{ $searchScript.Data.Integrity }}"></script>
         {{ block "scripts" . }}{{ end }}
     </body>
 </html>

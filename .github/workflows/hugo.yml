@@ -33,4 +33,4 @@ jobs:
         run: hugo --source edinburgh-orthodox --minify
 
       - name: Build search index
-        run: npx -y pagefind@1.6.0 --site edinburgh-orthodox/public
+        run: node scripts/build-search-documents.mjs edinburgh-orthodox/public

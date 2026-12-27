@@ -12,10 +12,11 @@ From the repository root:
 make
 ```
 
-Open `http://localhost:1414/`. This builds the site, creates the Pagefind search index, and
-serves the indexed result, so search works locally. Run it again after content or template
-changes; there is no live reload. `make build` builds and indexes without serving, and
-`make clean` removes `edinburgh-orthodox/public/`.
+Open `http://localhost:1414/`. This builds the site, creates `public/search-documents.json`
+for the MiniSearch search prototype, and serves the built result, so search works locally.
+Run it again after content or template changes; there is no live reload. `make build` builds
+the site and search documents without serving, and `make clean` removes
+`edinburgh-orthodox/public/`.
 
 The workflows pin Hugo (extended) version `0.165.0`, so match that if a build behaves
 differently on your machine.
@@ -28,9 +29,9 @@ hugo --source edinburgh-orthodox --minify
 
 The generated static site is written to `edinburgh-orthodox/public/`, which is not committed.
 Deployment is automatic: merging into `main` runs `.github/workflows/pages.yml`, which builds
-the site and publishes it to GitHub Pages. Every pull request runs
-`.github/workflows/hugo.yml`, which builds the site and nothing else. The pre-commit hook in
-`lefthook.yml` runs the same build.
+the site, builds the search documents, and publishes to GitHub Pages. Every pull request runs
+`.github/workflows/hugo.yml`, which builds the site and search documents. The pre-commit hook
+in `lefthook.yml` runs the same Hugo build.
 
 ## SEO and old URLs
 
@@ -47,18 +48,32 @@ front matter on old posts stays as a fallback for hosts that do not read
 
 ## Search
 
-The top bar has a search button that opens a Pagefind dialog. Pagefind reads the finished site
-in `public/` and writes a search index to `public/pagefind/`, so both workflows run it straight
-after the Hugo build:
+This branch prototypes **MiniSearch** in place of Pagefind. The top bar has a search button
+that opens a native `<dialog>` at `layouts/_partials/search-modal.html`; the behaviour is in
+`assets/js/search.js`.
+
+After Hugo builds, `scripts/build-search-documents.mjs` scans the pages in `public/` that have
+a `<main>` element and writes plain-text search documents to `public/search-documents.json`.
+Both workflows and the Makefile run it straight after the Hugo build:
 
 ```sh
-npx -y pagefind@1.6.0 --site edinburgh-orthodox/public
+node scripts/build-search-documents.mjs edinburgh-orthodox/public
 ```
 
-Nothing runs on a server. Visitors download the index and the search happens in the browser,
-which is why it works on the free GitHub Pages and Cloudflare Pages plans. `make` keeps the
-Hugo and Pagefind steps together. Bump the Pagefind version in the Makefile and both workflows
-together when you upgrade it.
+Nothing runs on a server. On first search intent, the browser downloads the documents JSON,
+builds a MiniSearch index in memory and caches it for the visit. Search runs exact and prefix
+matching first, then falls back to fuzzy matching when there are no exact matches, so typos
+like `chruch` or `dunblain` still find the right pages without making valid words such as
+`communion` match `community`.
+
+`scripts/serve.mjs` is the local static preview server used by `make preview`. The vendored
+MiniSearch browser bundle is in `assets/js/vendor/minisearch.js` (v7.3.0, MIT); see
+`minisearch.LICENSE.txt` beside it. If this branch is deployed to Cloudflare Pages, add the
+search documents command to the Cloudflare build command after Hugo:
+
+```sh
+hugo --source edinburgh-orthodox --minify --cleanDestinationDir && node scripts/build-search-documents.mjs edinburgh-orthodox/public
+```
 
 ## Add a news post
 

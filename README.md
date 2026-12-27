@@ -41,15 +41,15 @@ visual mockups that set the design.
 ## Run it locally
 
 You need [Hugo extended](https://gohugo.io/installation/) (the workflows pin version
-`0.165.0`) and Node for the Pagefind search index.
+`0.165.0`) and Node for the search index.
 
 ```sh
 make
 ```
 
-Open http://localhost:1414/. This builds the site, creates the Pagefind search index, and
-serves the indexed result in one command, so search works locally. Run it again after content
-or template changes.
+Open http://localhost:1414/. This builds the site, creates the search documents for the
+MiniSearch prototype, and serves the built result in one command, so search works locally.
+Run it again after content or template changes.
 
 The files land in `edinburgh-orthodox/public/`, which is not committed. The pre-commit hook
 in `lefthook.yml` runs the Hugo build.

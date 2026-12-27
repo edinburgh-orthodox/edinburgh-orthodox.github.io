@@ -317,65 +317,38 @@ function initializeHeaderScroll() {
     }
 }
 
-// Pagefind hands focus back to the search button when the dialog closes. If the
-// user closed it with Escape, the browser marks that programmatic focus as
+// Closing the search dialog returns focus to its trigger. When the user closes
+// it with Escape or the close button, the browser marks that returned focus as
 // keyboard focus and draws the focus ring, which reads like a lingering
 // selection. Suppress the ring for that state only; tabbing to the button still
 // shows it.
 function initializeSearchFocusReturn() {
-    const modal = document.querySelector("pagefind-modal");
+    const dialog = document.querySelector(".search-modal");
     const trigger = document.querySelector(".search-trigger");
 
-    if (!(modal instanceof HTMLElement) || !(trigger instanceof HTMLElement)) {
+    if (!(dialog instanceof HTMLDialogElement) || !(trigger instanceof HTMLElement)) {
         return;
     }
 
     const clear = () => trigger.classList.remove("is-focus-returned");
 
-    const watchDialog = (dialog) => {
-        // Escape closes the dialog and focus returns in the same task, so mark
-        // the button before the browser paints the returned focus.
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && dialog.hasAttribute("open")) {
+    // Escape closes the dialog and focus returns in the same task, so mark
+    // the button before the browser paints the returned focus.
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && dialog.open) {
+            trigger.classList.add("is-focus-returned");
+        }
+    }, true);
+
+    dialog.addEventListener("close", () => {
+        // Focus restoration runs after the close event; re-check once the task
+        // finishes.
+        window.setTimeout(() => {
+            if (trigger.contains(document.activeElement)) {
                 trigger.classList.add("is-focus-returned");
             }
-        }, true);
-
-        const observer = new MutationObserver(() => {
-            if (dialog.hasAttribute("open")) {
-                clear();
-                return;
-            }
-
-            // Other keyboard closes (the mobile close button) restore focus a
-            // moment later, so re-check once the task finishes.
-            window.setTimeout(() => {
-                if (trigger.contains(document.activeElement)) {
-                    trigger.classList.add("is-focus-returned");
-                }
-            }, 0);
-        });
-
-        observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
-    };
-
-    const dialog = modal.querySelector("dialog");
-
-    if (dialog) {
-        watchDialog(dialog);
-    } else {
-        // The component adds its dialog after the script runs.
-        const observer = new MutationObserver(() => {
-            const added = modal.querySelector("dialog");
-
-            if (added) {
-                watchDialog(added);
-                observer.disconnect();
-            }
-        });
-
-        observer.observe(modal, { childList: true });
-    }
+        }, 0);
+    });
 
     trigger.addEventListener("focusout", clear);
     document.addEventListener("pointerdown", clear, true);
