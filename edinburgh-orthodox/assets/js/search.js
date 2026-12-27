@@ -5,10 +5,12 @@ import MiniSearch from "./vendor/minisearch.js";
 // on first intent (search button focus or modal open) and cached for the visit.
 const SEARCH_OPTIONS = {
     idField: "url",
-    fields: ["title", "section", "text"],
-    storeFields: ["title", "url", "section"],
+    fields: ["title", "section", "heading", "text"],
+    storeFields: ["title", "url", "pageUrl", "section", "heading"],
     searchOptions: {
-        boost: { title: 4, section: 2 },
+        // Section headings usually describe the exact content a visitor wants,
+        // so they rank slightly above the page title.
+        boost: { heading: 4, title: 3, section: 2 },
         prefix: true,
         fuzzy: (term) => (term.length >= 4 ? 0.25 : false),
         combineWith: "AND",
@@ -136,6 +138,24 @@ function setActive(index) {
     state.input.setAttribute("aria-activedescendant", `search-result-${state.activeIndex}`);
 }
 
+// Sections are indexed separately so a result can link to the matching
+// heading, but visitors should still see one result per page. MiniSearch
+// returns chunks in score order, so keep the best-scoring section for each page.
+function groupResults(results) {
+    const seen = new Set();
+    const grouped = [];
+
+    for (const result of results) {
+        const doc = state.docsById.get(result.id) || {};
+        const pageKey = doc.pageUrl || doc.url || result.pageUrl || result.url || result.id;
+        if (seen.has(pageKey)) continue;
+        seen.add(pageKey);
+        grouped.push(result);
+    }
+
+    return grouped;
+}
+
 function showSuggestion(query, index) {
     let suggestion = "";
     try {
@@ -185,9 +205,12 @@ function renderResults(query, results, approximate = false) {
 
     results.forEach((result, i) => {
         const doc = state.docsById.get(result.id) || {};
-        const title = result.title || doc.title || "Untitled";
-        const section = result.section || doc.section || "";
+        const pageTitle = doc.title || result.title || "Untitled";
+        const heading = doc.heading || result.heading || "";
+        const title = heading && heading.toLowerCase() !== pageTitle.toLowerCase() ? heading : pageTitle;
+        const section = doc.section || result.section || "";
         const text = doc.text || "";
+        const href = doc.url || result.url || "/";
 
         const item = document.createElement("li");
         item.className = "search-result-item";
@@ -196,7 +219,7 @@ function renderResults(query, results, approximate = false) {
         const link = document.createElement("a");
         link.className = "search-result";
         link.id = `search-result-${i}`;
-        link.href = result.url;
+        link.href = href;
         link.setAttribute("role", "option");
         link.setAttribute("aria-selected", i === state.activeIndex ? "true" : "false");
         if (i === state.activeIndex) link.classList.add("is-active");
@@ -256,6 +279,7 @@ function runSearch() {
             results = state.index.search(query, SEARCH_OPTIONS.searchOptions);
             approximate = results.length > 0;
         }
+        results = groupResults(results);
     } catch {
         results = [];
     }
@@ -311,6 +335,39 @@ async function warmIndex() {
             });
     }
     return state.loading;
+}
+
+// When a search result links to a section, make sure the target is visible
+// after page-level scripts (events.js reorders and hides events) have run.
+// If the target itself was hidden, fall back to its notice card or the page.
+function alignHashTarget() {
+    if (!location.hash || location.hash.length < 2) return;
+
+    let id;
+    try {
+        id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+        return;
+    }
+
+    window.requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (!target) return;
+
+        const rect = target.getBoundingClientRect();
+        let element = target;
+        if (rect.width === 0 && rect.height === 0) {
+            element = target.closest(".notice-section, .notice-block");
+            if (!element || element.getClientRects().length === 0) {
+                element = target.closest("main");
+            }
+        }
+        if (!element) return;
+
+        const header = document.querySelector(".site-head");
+        const offset = (header?.getBoundingClientRect().height || 0) + 16;
+        window.scrollTo({ top: Math.max(0, window.scrollY + element.getBoundingClientRect().top - offset) });
+    });
 }
 
 function openSearch() {
@@ -407,6 +464,9 @@ function initializeSearch() {
         event.preventDefault();
         openSearch();
     });
+
+    alignHashTarget();
+    window.addEventListener("hashchange", alignHashTarget);
 }
 
 if (document.readyState === "loading") {
