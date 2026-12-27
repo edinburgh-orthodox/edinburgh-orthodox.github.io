@@ -41,8 +41,8 @@
 .page-content > h2 {
   margin-top: 40px;
   font-size: 26px;
-  // Small default offset; .faith-page below uses the live header height.
-  scroll-margin-top: 24px;
+  // Clear the sticky header when a search result or in-page link targets a heading.
+  scroll-margin-top: calc(var(--header-height, 68px) + 16px);
 }
 .page-content > h3 {
   margin: 28px 0 6px;

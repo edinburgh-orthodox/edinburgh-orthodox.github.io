@@ -1,20 +1,3 @@
-// Pagefind resets its own components, so CSS variables are the only way to
-// theme them. Pagefind's defaults live on :root and its stylesheet loads first,
-// which lets these win.
-:root {
-  --pf-font: #{$font-sans};
-  --pf-text: #{$ink};
-  --pf-text-secondary: #{$muted};
-  --pf-background: #{$cream};
-  --pf-border: #{$line};
-  --pf-border-focus: #{$crimson};
-  --pf-outline-focus: #{$crimson};
-  --pf-hover: #{$hover};
-  --pf-mark: #{$crimson};
-  --pf-border-radius: 10px;
-  --pf-modal-backdrop: #{rgba($ink, 0.4)};
-}
-
 // Header: one slim gold bar, Apple-style. Brand, all menu links and search
 // share a single row on desktop; links wrap underneath on small screens.
 // The header stays sticky so the nav and search are always reachable. z-index
@@ -303,34 +286,40 @@
 }
 
 // Borderless icon button: the magnifier alone, with a soft tint on hover.
-// Pagefind styles its own custom element. Width and height are fixed here so
-// the search button occupies its final 44x36 box before Pagefind upgrades the
-// element; otherwise the centred nav jumps sideways when the script loads.
+// The fixed 44x36 box reserves the button's space before scripts run, keeping
+// the centred navigation stable on load.
 .search-trigger {
-  --pf-border: transparent;
-  --pf-border-focus: transparent;
-  --pf-background: transparent;
-  --pf-hover: #{$hover};
-  --pf-border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 36px;
+  padding: 0;
+  border: 0;
   border-radius: 999px;
+  background: transparent;
+  color: $ink;
+  cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.16s ease;
 }
 .search-trigger:hover {
   background: $hover;
 }
-// Pagefind returns focus here when the dialog closes; the ring is hidden for
-// that returned focus, but tabbing to the button still shows it.
+.search-trigger svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+// The search dialog returns focus here when it closes; hide the ring for that
+// returned focus, while tabbing to the button still shows it.
 .search-trigger.is-focus-returned {
-  --pf-outline-focus: transparent;
+  outline: none;
 }
 
 .nav-row a:focus-visible,
 .more-menu a:focus-visible,
+.search-trigger:focus-visible,
 .nav-toggle:focus-visible,
 .drawer-close:focus-visible,
 .btn:focus-visible {
