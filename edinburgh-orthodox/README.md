@@ -151,28 +151,33 @@ newest first. The old weeks stay in the archive; do not delete them.
 ## Weekly services
 
 The homepage **Weekly Services** grid and the **Next Sunday Divine Liturgy** card both read
-`data/services.yaml`. Each day has an ISO date, an optional note, and a `services` list. Keep
-name, time and location as separate fields:
+`data/services.yaml`. Each entry is one week beginning on a Monday, with its days inside `days`:
 
 ```yaml
-- date: 2026-12-27
-  note: Sunday after Christmas.
-  services:
-    - name: Matins
-      time: 8:30am
-      location: Chapel Street
-    - name: Hierarchical Divine Liturgy
-      time: 10:00am
-      location: Chapel Street
+- week: 2026-12-28
+  days:
+    - date: 2026-12-28
+      note: Optional note shown under the day.
+      services:
+        - name: Matins
+          time: 7:30am
+          location: Meadow Lane
+        - name: Vespers
+          time: 6:30pm
+          location: Meadow Lane
 ```
 
-- Include all seven days of the week, oldest to newest.
+- `week` is the Monday date of that week; `days` lists its dates oldest to newest, inside that
+  Monday-Sunday range.
 - `location` must match a church `name` in `data/churches.yaml`.
 - `note` is optional and appears under that day.
 - Clicking a service on the homepage opens its detail card; the card uses the same name, time,
   location and note.
-- The Next Sunday card picks the first Sunday on or after today containing a service with
-  `Divine Liturgy` in its name. Update the file before Sunday so the card stays populated.
+- Add following week blocks below the current one. The homepage shows the week containing today
+  automatically, and the Next Sunday card advances to the next queued Sunday.
+- `layouts/_partials/home/validate-service-weeks.html` checks the file at build time and errors
+  on missing week starts, non-Monday weeks, out-of-range or out-of-order dates, missing service
+  fields, and unknown church locations.
 
 ## Edit site pages
 
@@ -187,8 +192,8 @@ Structured information is kept in `data/` when a layout needs it:
 - `data/churches.yaml` supplies the homepage and Our Churches page.
 - `data/communities.yaml` supplies the Other Orthodox Communities page (facts, links and
   photo captions; the photos stay in `content/other-communities/`).
-- `data/services.yaml` supplies the weekly services and Next Sunday card. Edit it for the coming
-  week before Sunday.
+- `data/services.yaml` supplies the weekly services and Next Sunday card. You can add future
+  weeks ahead of time; the homepage displays the current week and upcoming Sunday automatically.
 - `content/announcements/` holds the weekly announcements, one Markdown file per week. The
   newest is shown on the homepage and past weeks are listed at `/announcements/`.
 - `data/magazines.yaml` supplies the magazine issues and their PDF links.

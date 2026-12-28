@@ -190,10 +190,17 @@
   color: $ink;
 }
 
+// Queued weeks and Sunday cards are all rendered; timetable.js hides the
+// inactive ones with the hidden attribute.
+.next-service[hidden],
+.cal-week-panel[hidden] {
+  display: none;
+}
+
 // ---------------------------------------------------------------------------
 // Weekly services — one week of day cells
 // ---------------------------------------------------------------------------
-// One row of seven day cells for the single week in data/services.yaml. This
+// One row of seven day cells for the active week from data/services.yaml. This
 // replaced a full-month calendar: the week view is what visitors and regulars
 // scan, while a month grid was mostly empty cells. Below 1000px the same cells
 // turn into horizontal day rows (see _responsive.scss).

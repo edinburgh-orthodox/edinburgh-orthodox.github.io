@@ -1,88 +1,86 @@
 # Weekly services shown on the homepage and in the service calendar.
-# Each service needs a name, a time and a location matching data/churches.yaml.
-- date: 2026-12-21
-  services:
-    - name: Matins
-      time: 7:30am
-      location: Meadow Lane
-    - name: Vespers
-      time: 6:30pm
-      location: Meadow Lane
-    - name: Supplicatory Canon to the Mother of God
-      time: 7:00pm
-      location: Meadow Lane
-- date: 2026-12-22
-  note: >-
-    St Anastasia. Catechism with Bishop Raphael restarting 12/01/2027.
-  services:
-    - name: Matins
-      time: 6:00am
-      location: Meadow Lane
-    - name: Divine Liturgy
-      time: 7:00am
-      location: Meadow Lane
-    - name: Vespers
-      time: 6:30pm
-      location: Meadow Lane
-- date: 2026-12-23
-  services:
-    - name: Matins
-      time: 7:30am
-      location: Meadow Lane
-    - name: Vespers
-      time: 6:30pm
-      location: Meadow Lane
-- date: 2026-12-24
-  note: >-
-    Eve of the Nativity. No Vespers at 6:30pm.
-  services:
-    - name: Matins
-      time: 7:30am
-      location: Chapel Street
-    - name: Great Hours of the Nativity
-      time: 8:30am
-      location: Chapel Street
-    - name: Hierarchical Vespers with Divine Liturgy of St Basil the Great
-      time: 10:00am
-      location: Chapel Street
-- date: 2026-12-25
-  note: >-
-    The Nativity of our Lord and Saviour Jesus Christ. Christmas meal at
-    Craigmillar Park Church Hall on Christmas after Liturgy.
-  services:
-    - name: Matins
-      time: 8:30am
-      location: Chapel Street
-    - name: Hierarchical Divine Liturgy
-      time: 10:00am
-      location: Chapel Street
-    - name: Festal Vespers for the Synaxis of the Mother of God
-      time: 6:30pm
-      location: Meadow Lane
-- date: 2026-12-26
-  note: >-
-    Synaxis of the Mother of God. Matins and Liturgy will be held in Greek. The
-    readings (Epistle and Gospel) will also be read in English.
-  services:
-    - name: Matins
-      time: 8:30am
-      location: Meadow Lane
-    - name: Divine Liturgy
-      time: 10:00am
-      location: Meadow Lane
-    - name: Festal Vespers for St Stephen the First Martyr
-      time: 6:30pm
-      location: Meadow Lane
-- date: 2026-12-27
-  note: >-
-    Sunday after Christmas, St Stephen the First Martyr.
-  services:
-    - name: Matins
-      time: 8:30am
-      location: Chapel Street
-    - name: Hierarchical Divine Liturgy
-      time: 10:00am
-      location: Chapel Street
-    - name: Vespers
-      time: 6:30pm
-      location: Meadow Lane
+# Each entry is one queued week beginning on a Monday. `days` lists that week's
+# dates oldest to newest; each day has a date, optional note and services list.
+- week: 2026-12-28
+  days:
+    - date: 2026-12-28
+      services:
+        - name: Matins
+          time: 7:30am
+          location: Meadow Lane
+        - name: Vespers
+          time: 6:30pm
+          location: Meadow Lane
+        - name: Supplicatory Canon to the Mother of God
+          time: 7:00pm
+          location: Meadow Lane
+    - date: 2026-12-29
+      note: >-
+        Catechism with Bishop Raphael restarting 12/01/2027.
+      services:
+        - name: Matins
+          time: 7:30am
+          location: Meadow Lane
+        - name: Vespers
+          time: 6:30pm
+          location: Meadow Lane
+    - date: 2026-12-30
+      services:
+        - name: Matins
+          time: 7:30am
+          location: Meadow Lane
+        - name: Vespers
+          time: 6:30pm
+          location: Meadow Lane
+    - date: 2026-12-31
+      note: >-
+        No Vespers at 6:30pm. Expected to finish around 1:00am. Blessing of
+        St Basil cakes at the end of Vigil.
+      services:
+        - name: Matins
+          time: 7:30am
+          location: Meadow Lane
+        - name: Vigil for the Circumcision of the Lord and St Basil the Great (Vespers, Matins and Divine Liturgy)
+          time: 9:00pm
+          location: Meadow Lane
+    - date: 2027-01-01
+      note: >-
+        Vasilopitta blessing. At the end of the Liturgy (both at Vigil and morning
+        services) there will be a blessing of St Basil pies (Vasilopitta). Please
+        feel free to bring one!
+      services:
+        - name: Matins
+          time: 8:30am
+          location: Chapel Street
+        - name: Hierarchical Divine Liturgy of St Basil the Great
+          time: 10:00am
+          location: Chapel Street
+        - name: Festal Vespers for St Seraphim of Sarov
+          time: 6:30pm
+          location: Meadow Lane
+    - date: 2027-01-02
+      note: >-
+        St Seraphim of Sarov.
+      services:
+        - name: Matins
+          time: 8:30am
+          location: Meadow Lane
+        - name: Divine Liturgy
+          time: 10:00am
+          location: Meadow Lane
+        - name: Resurrectional Vespers
+          time: 6:30pm
+          location: Meadow Lane
+    - date: 2027-01-03
+      note: >-
+        Sunday before Theophany.
+      services:
+        - name: Matins
+          time: 8:30am
+          location: Chapel Street
+        - name: Divine Liturgy
+          time: 10:00am
+          location: Chapel Street
+        - name: Vespers
+          time: 6:30pm
+          location: Meadow Lane
