@@ -14,6 +14,16 @@ function syncFaithToc() {
 
     sync();
     media.addEventListener("change", sync);
+
+    // On phones the index is a disclosure. Close it once a section is chosen
+    // so the selected heading sits at the top of the screen.
+    toc.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#"]');
+
+        if (link && toc.contains(link) && media.matches) {
+            toc.open = false;
+        }
+    });
 }
 
 function trackActiveFaithTocSection() {

@@ -234,6 +234,13 @@
 .faith-page .back-to-top a {
   color: $crimson;
 }
+// Shared back-to-top control: keep the 44px touch target while looking like
+// an ordinary underlined link.
+.back-to-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 @media (max-width: 900px) {
   .faith-layout {
     grid-template-columns: minmax(0, 1fr);

@@ -13,8 +13,6 @@
       value: "[07776 355 492](tel:+447776355492)"
     - label: Email
       value: "[mbwmitchell@btinternet.com](mailto:mbwmitchell@btinternet.com)"
-    - label: Contact person
-      value: Mr Epameinondas Pittikas
     - label: Contact email
       value: "[info@greekcommunitystluke.scot](mailto:info@greekcommunitystluke.scot)"
   links:
@@ -104,10 +102,6 @@
   city: Dunblane
   address: Church of St Nicholas and St Blane, Laighill Loan, Dunblane FK15 0BJ
   facts:
-    - label: Priest in charge
-      value: Archpriest Alexander Williams
-    - label: Senior priest
-      value: Hegumen David Gill
     - label: Point of contact
       value: "[secretarydunblane@googlemail.com](mailto:secretarydunblane@googlemail.com)"
     - label: Served by

@@ -157,6 +157,11 @@
 .community-fact:last-child {
   border-bottom: 0;
 }
+// When the facts table closes a profile, the next profile's top rule is the
+// only divider needed; keeping the bottom rule creates a second line below it.
+.community-facts:last-child {
+  border-bottom: 0;
+}
 .community-fact dt {
   margin: 0;
   color: $muted;
@@ -204,6 +209,13 @@
   margin: 20px 0 0;
   padding-top: 14px;
   border-top: 1px solid $line;
+}
+// The facts list already closes with a rule, so a following details block
+// should not draw a second line just below it.
+.community-facts + .community-more {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
 }
 .community-more summary {
   display: flex;
@@ -406,8 +418,19 @@
 }
 
 @media (max-width: 560px) {
+  // Tighten the page head and index rows so all ten communities fit on screen
+  // and the first profile starts higher on a phone.
+  .community-page > header {
+    margin-bottom: 20px;
+  }
+  .community-page .page-intro {
+    margin-bottom: 0;
+  }
+  .community-layout {
+    gap: 20px;
+  }
   .community-index a {
-    padding: 11px 0;
+    padding: 7px 0;
   }
   .community + .community {
     margin-top: 44px;
@@ -422,16 +445,51 @@
     padding: 9px 0;
   }
   .community-fact dt {
-    font-size: 10.5px;
+    font-size: 11px;
+  }
+  // Expand inline text links into comfortable touch targets without changing
+  // the visual rhythm of the address block or fact rows.
+  .community-location {
+    margin-top: 10px;
+  }
+  .community-actions {
+    gap: 0 10px;
+  }
+  .community-actions a,
+  .community-actions .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .community-fact dd a {
+    display: inline-block;
+    padding: 10px 0;
+    margin: -10px 0;
+    line-height: 24px;
+  }
+  .community-links {
+    margin-top: 6px;
+  }
+  .community-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .community-photos,
   .community-photos--trio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  .community-photos--trio .community-photo:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
+  // Disclosure summary needs a full touch target; trim the surrounding margin
+  // so the taller hit area does not add empty space under the facts rule.
+  .community-more {
+    margin-top: 8px;
+  }
+  .community-facts + .community-more {
+    margin-top: 0;
+  }
+  .community-more summary {
+    min-height: 44px;
   }
   .photo-dialog {
     padding: 8px 8px 6px;
