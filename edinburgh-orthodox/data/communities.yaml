@@ -5,6 +5,7 @@
   name: Greek Orthodox Cathedral of St Luke, Glasgow
   shortName: St Luke
   city: Glasgow
+  address: 27 Dundonald Road, Dowanhill, Glasgow G12 9LL
   facts:
     - label: Priest in charge (primary contact)
       value: Fr Mark Mitchell
@@ -84,6 +85,7 @@
   name: The Highland Orthodox Community of St Columba
   shortName: St Columba
   city: Highland
+  address: Saint John the Evangelist Church, Southside Road, Inverness, IV2 3BG
   facts:
     - label: Priest
       value: Served by the clergy of St Andrew Orthodox Community in Edinburgh.
@@ -91,11 +93,16 @@
       value: Ms Christine Matheson
     - label: Email
       value: "[christine.m.matheson@gmail.com](mailto:christine.m.matheson@gmail.com)"
+  links:
+    - label: Website
+      text: stcolumbaorthodox.com
+      url: https://www.stcolumbaorthodox.com/
 
 - id: st-nicholas-dunblane
   name: Orthodox Community of St Nicholas, Dunblane
   shortName: St Nicholas
   city: Dunblane
+  address: Church of St Nicholas and St Blane, Laighill Loan, Dunblane FK15 0BJ
   facts:
     - label: Priest in charge
       value: Archpriest Alexander Williams
@@ -149,6 +156,8 @@
   name: The Orthodox Community of the Mother of God and St Oswald, Northumberland
   shortName: Mother of God & St Oswald
   city: Northumberland
+  address: Our Lady and St Cuthbert, 64 Ravensdowne, Berwick upon Tweed, TD15 1DQ
+  description: Occasional services are also held at Shepherd's Law Hermitage, NE66 2DZ.
   facts:
     - label: Priest
       value: Served by the clergy of St Andrew Orthodox Community in Edinburgh.
