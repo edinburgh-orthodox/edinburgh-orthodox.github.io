@@ -1,0 +1,203 @@
+# Other Orthodox communities linked from the Other Orthodox Communities page.
+# Each entry renders as a profile: city, name, address and actions, consistent
+# facts, links, optional long-form details, and a photo gallery.
+- id: st-luke-glasgow
+  name: Greek Orthodox Cathedral of St Luke, Glasgow
+  shortName: St Luke
+  city: Glasgow
+  address: 27 Dundonald Road, Dowanhill, Glasgow G12 9LL
+  facts:
+    - label: Priest in charge (primary contact)
+      value: Fr Mark Mitchell
+    - label: Phone
+      value: "[07776 355 492](tel:+447776355492)"
+    - label: Email
+      value: "[mbwmitchell@btinternet.com](mailto:mbwmitchell@btinternet.com)"
+    - label: Contact email
+      value: "[info@greekcommunitystluke.scot](mailto:info@greekcommunitystluke.scot)"
+  links:
+    - label: Website
+      text: greekcommunitystluke.scot
+      url: http://www.greekcommunitystluke.scot
+  photos:
+    - file: st-luke-glasgow-1.jpg
+      alt: Stone exterior of the Greek Orthodox Cathedral of St Luke in Glasgow
+      caption: St Luke's Cathedral, Glasgow
+    - file: st-luke-glasgow-2.jpg
+      alt: Interior of St Luke's Cathedral during the Divine Liturgy
+      caption: Inside the cathedral during the Liturgy
+    - file: st-luke-glasgow-3.jpg
+      alt: Clergy in vestments at St Luke's Cathedral, Glasgow
+      caption: Clergy in vestments
+
+- id: st-matthew-aberdeen
+  name: The Greek Orthodox Parish of St Matthew, Aberdeen
+  shortName: St Matthew
+  city: Aberdeen
+  address: St Ninian's Church, 696 King Street, AB24 1SJ
+  description: Opposite the entrance road to Seaton Park and the Hillhead Student Halls. First Bus services 1, 2, 13, 20 and 40, and Stagecoach services to and from Ellon, Newburgh and Fraserburgh.
+  facts:
+    - label: Priest in charge
+      value: Reverend Professor John Behr, D.Phil. (Oxon), D.D. (Melbourne), Regius Chair in Humanity at the University of Aberdeen.
+    - label: Contact person
+      value: Mr Athanasios Kitsios (St Matthew Aberdeen Secretariat)
+    - label: Email
+      value: "[stmatthewaberdeen@vivaldi.net](mailto:stmatthewaberdeen@vivaldi.net)"
+  links:
+    - label: Parish Facebook
+      text: facebook.com/GreekOrthodoxChurch
+      url: https://www.facebook.com/GreekOrthodoxChurch
+  photos:
+    - file: st-matthew-aberdeen-1.jpg
+      alt: Parishioners sharing a meal together at St Matthew's, Aberdeen
+      caption: Sharing a meal together
+    - file: st-matthew-aberdeen-2.jpg
+      alt: The altar and icons at St Matthew's, Aberdeen, decorated with flowers
+      caption: The altar and icons
+    - file: st-matthew-aberdeen-3.jpg
+      alt: Children and adults holding candles during a service
+      caption: Candles at the service
+
+- id: st-kessog-falkirk
+  name: The Orthodox Community of St Kessog, Falkirk
+  shortName: St Kessog
+  city: Falkirk
+  address: St James Church, Thornhill Road, Falkirk, FK2 7AZ
+  facts:
+    - label: Presiding Priest
+      value: Fr Janis Stumbris
+    - label: Bishop in charge
+      value: His Grace Bishop Raphael of Ilion
+    - label: Email
+      value: "[janis.stumbris@gmail.com](mailto:janis.stumbris@gmail.com)"
+    - label: Phone
+      value: "[07754 456887](tel:+447754456887)"
+    - label: Parish email
+      value: "[contact@stkessogorthodox.com](mailto:contact@stkessogorthodox.com)"
+  links:
+    - label: Website
+      text: stkessogorthodox.com
+      url: https://www.stkessogorthodox.com
+
+- id: st-columba-highland
+  name: The Highland Orthodox Community of St Columba
+  shortName: St Columba
+  city: Highland
+  address: Saint John the Evangelist Church, Southside Road, Inverness, IV2 3BG
+  facts:
+    - label: Priest
+      value: Served by the clergy of St Andrew Orthodox Community in Edinburgh.
+    - label: Contact person
+      value: Ms Christine Matheson
+    - label: Email
+      value: "[christine.m.matheson@gmail.com](mailto:christine.m.matheson@gmail.com)"
+  links:
+    - label: Website
+      text: stcolumbaorthodox.com
+      url: https://www.stcolumbaorthodox.com/
+
+- id: st-nicholas-dunblane
+  name: Orthodox Community of St Nicholas, Dunblane
+  shortName: St Nicholas
+  city: Dunblane
+  address: Church of St Nicholas and St Blane, Laighill Loan, Dunblane FK15 0BJ
+  facts:
+    - label: Point of contact
+      value: "[secretarydunblane@googlemail.com](mailto:secretarydunblane@googlemail.com)"
+    - label: Served by
+      value: "Archimandrite Dr Antonios Kakalis ([antoniosakalis@gmail.com](mailto:antoniosakalis@gmail.com))"
+  links:
+    - label: Website
+      text: orthodoxchurchdunblane.org.uk
+      url: http://www.orthodoxchurchdunblane.org.uk/index.htm
+
+- id: st-sunniva-shetland
+  name: St Sunniva Hermitage, Shetland
+  shortName: St Sunniva
+  city: Shetland
+  summary: Travel to the most northerly island of Scotland and on the outskirts of Haroldswick Bay you will find an Orthodox monastic hermitage and Mother Mary, who has lived in the Shetland Islands for fifteen years.
+  address: Saint Sunniva Hermitage, Feall, Haroldswick, Unst, Shetland ZE2 9ED
+  more:
+    label: About the hermitage
+    body: |
+      Although Mother Mary lives a solitary life of prayer and work, her relationship with the local community is important and supportive. Her life follows the long tradition of eremitic life in the Shetland Isles, dating back to Papil priests who arrived from Ireland in the 7th or 8th century.
+
+      The hermitage, which is within the Archdiocese of Thyateira and Great Britain, is dedicated to Saint Sunniva, who was born in Ireland in the 10th century but left to escape marriage to a heathen. Some say she visited the island of Unst before landing on Selje island, Norway. She is now patron saint of Bergen.
+
+      There is a small chapel in the hermitage where Mother Mary mainly practises the Jesus Prayer, with liturgical prayer at the weekends. Every couple of months she travels to Dunblane, Edinburgh and Glasgow to attend services, see her spiritual father, clergy and friends. Once a year she travels to stay at a monastery and attend a conference.
+
+      This monastic witness is also supported by the Saint Sunniva Trust, comprising four trustees living in Scotland.
+
+      Visitors are welcome to visit the chapel in the summer months, but please contact Mother Mary beforehand. There is no visitor accommodation.
+  facts:
+    - label: Email
+      value: "[saintsunniva@gmail.com](mailto:saintsunniva@gmail.com)"
+  photos:
+    - file: st-sunniva-1.jpg
+      alt: White hermitage buildings and gravel drive at St Sunniva Hermitage, Unst, Shetland
+      caption: The hermitage in Shetland
+    - file: st-sunniva-2.jpg
+      alt: Small chapel with icons and lit candles inside St Sunniva Hermitage
+      caption: The chapel
+    - file: st-sunniva-3.jpg
+      alt: St Sunniva Hermitage seen from the road across a hillside in Shetland
+      caption: Approaching the hermitage
+    - file: st-sunniva-4.jpg
+      alt: Icon of Saint Sunniva holding a cross
+      caption: Icon of Saint Sunniva
+
+- id: mother-of-god-st-oswald-northumberland
+  name: The Orthodox Community of the Mother of God and St Oswald, Northumberland
+  shortName: Mother of God & St Oswald
+  city: Northumberland
+  address: Our Lady and St Cuthbert, 64 Ravensdowne, Berwick upon Tweed, TD15 1DQ
+  description: Occasional services are also held at Shepherd's Law Hermitage, NE66 2DZ.
+  facts:
+    - label: Priest
+      value: Served by the clergy of St Andrew Orthodox Community in Edinburgh.
+    - label: Contact person
+      value: Mr John Michael Mountney
+    - label: Email
+      value: "[jm.mountney.47@hotmail.com](mailto:jm.mountney.47@hotmail.com)"
+  links:
+    - label: Website
+      text: northodoxy.org
+      url: https://northodoxy.org/
+
+- id: st-andrew-dundee
+  name: The Orthodox Community of St Andrew, Dundee
+  shortName: St Andrew
+  city: Dundee
+  address: St Margaret's Episcopalian Church, 19 Ancrum Road, Dundee DD2 2JL
+  facts:
+    - label: Priest
+      value: The Very Revd Archimandrite Hieromonk Avraamy Neyman
+    - label: Email
+      value: "[xaneyman@yahoo.co.uk](mailto:xaneyman@yahoo.co.uk)"
+
+- id: st-andrew-st-andrews
+  name: The Orthodox Community of St Andrew, St Andrews
+  shortName: St Andrew
+  city: St Andrews
+  address: St Leonard's Chapel (by St Leonard's School), off The Pends, St Andrews, Fife KY16 9RF
+  facts:
+    - label: Priest
+      value: The Very Revd Archimandrite Hieromonk Avraamy Neyman
+    - label: Email
+      value: "[xaneyman@yahoo.co.uk](mailto:xaneyman@yahoo.co.uk)"
+
+- id: perth
+  name: The Orthodox Community of Perth
+  shortName: Orthodox Community
+  city: Perth
+  address: St John's Kirk, St John's Place, Perth, PH1 5SZ
+  description: Entry is via the south side door.
+  facts:
+    - label: Priest
+      value: The Very Revd Protopresbyter Luke Jeffery
+    - label: Phone
+      value: "[0131 441 9466](tel:+441314419466)"
+    - label: Services
+      value: The third Saturday of every month, with very occasional exceptions.
+    - label: Divine Liturgy
+      value: Begins at 11:20am.

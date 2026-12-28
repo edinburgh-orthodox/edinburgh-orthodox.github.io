@@ -26,6 +26,62 @@ function markToday(day) {
     }
 }
 
+// data/services.yaml holds explicit Monday-Sunday week blocks. Reveal the panel
+// containing today (or the next queued week) and update the heading; other
+// queued panels stay hidden until their date.
+function initializeQueuedWeeks() {
+    const panels = [...document.querySelectorAll(".cal-week-panel[data-week-start]")];
+
+    if (!panels.length) {
+        return;
+    }
+
+    const today = formatDateKey(new Date());
+    let active = panels.find(
+        (panel) => panel.dataset.weekStart <= today && today <= panel.dataset.weekEnd
+    );
+
+    if (!active) {
+        active = panels.find((panel) => panel.dataset.weekEnd >= today);
+    }
+
+    if (!active) {
+        active = panels[panels.length - 1];
+    }
+
+    panels.forEach((panel) => {
+        panel.hidden = panel !== active;
+    });
+
+    const label = document.querySelector(".cal-week");
+
+    if (label && active.dataset.weekLabel) {
+        label.textContent = active.dataset.weekLabel;
+    }
+}
+
+// Each queued Sunday card carries data-next-date. Show the first on or after the
+// visitor's date so queued weeks do not go stale between rebuilds.
+function initializeNextServiceQueue() {
+    const cards = [...document.querySelectorAll(".next-service[data-next-date]")];
+
+    if (!cards.length) {
+        return;
+    }
+
+    const today = formatDateKey(new Date());
+
+    cards.forEach((card) => {
+        card.hidden = true;
+    });
+
+    const next = cards.find((card) => card.dataset.nextDate >= today);
+
+    if (next) {
+        next.hidden = false;
+    }
+}
+
 function initializeTimetable() {
     const days = [...document.querySelectorAll(".cal-day[data-date]")];
 
@@ -100,7 +156,8 @@ function initializeServiceDialog() {
 
 function initializePastDaysCollapse() {
     const toggle = document.querySelector(".cal-past-toggle");
-    const grid = document.querySelector(".cal-week-grid");
+    const panel = document.querySelector(".cal-week-panel:not([hidden])");
+    const grid = panel ? panel.querySelector(".cal-week-grid") : null;
 
     if (!toggle || !grid) {
         return;
@@ -140,6 +197,8 @@ function initializePastDaysCollapse() {
     });
 }
 
+initializeQueuedWeeks();
+initializeNextServiceQueue();
 initializeTimetable();
 initializePastDaysCollapse();
 initializeServiceDialog();

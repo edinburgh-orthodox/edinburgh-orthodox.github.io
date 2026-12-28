@@ -61,7 +61,7 @@ in `lefthook.yml` runs the Hugo build.
 | `edinburgh-orthodox/content/` | The pages, one Markdown file each |
 | `edinburgh-orthodox/content/news/` | News posts, newest first on the News page |
 | `edinburgh-orthodox/content/announcements/` | Weekly announcements, archived at `/announcements/` |
-| `edinburgh-orthodox/data/` | The weekly services, churches, magazines, wishlist, and FAQ |
+| `edinburgh-orthodox/data/` | The weekly services, churches, other communities, magazines, wishlist, and FAQ |
 | `edinburgh-orthodox/layouts/` | The templates and partials |
 | `edinburgh-orthodox/assets/css/` | The SCSS partials, built from the mockups |
 | `edinburgh-orthodox/static/_redirects` | 301 redirects for old WordPress URLs on Cloudflare Pages |
@@ -103,25 +103,31 @@ The newest week appears on the homepage, and every week is kept at `/announcemen
 
 ## Editing weekly services
 
-Weekly services live in `edinburgh-orthodox/data/services.yaml`. Each day has a date and a list
-of services. Keep the service name and time separate:
+Weekly services live in `edinburgh-orthodox/data/services.yaml`. Each entry is one week
+beginning on a Monday, with its days inside `days`:
 
 ```yaml
-- date: 2026-12-27
-  note: Optional note shown under the day.
-  services:
-    - name: Matins
-      time: 8:30am
-      location: Chapel Street
-    - name: Hierarchical Divine Liturgy
-      time: 10:00am
-      location: Chapel Street
+- week: 2026-12-28
+  days:
+    - date: 2026-12-28
+      note: Optional note shown under the day.
+      services:
+        - name: Matins
+          time: 7:30am
+          location: Meadow Lane
+        - name: Vespers
+          time: 6:30pm
+          location: Meadow Lane
 ```
 
-- Use ISO dates (`YYYY-MM-DD`) and include all seven days of the week.
-- `location` must match a church `name` in `edinburgh-orthodox/data/churches.yaml`.
-- The homepage highlights today automatically and uses the first upcoming Sunday service
-  containing `Divine Liturgy` for the Next Sunday card.
+- `week` is the Monday date (`YYYY-MM-DD`) of that week and `days` lists its dates, oldest to
+  newest, within that Monday-Sunday range.
+- Each service needs `name`, `time` and `location`; `location` must match a church `name` in
+  `edinburgh-orthodox/data/churches.yaml`.
+- Add following week blocks below the current one. The homepage shows the week containing today
+  and the Next Sunday card advances automatically through the queued Sundays.
+- The build checks the file and fails with a clear message if a week is malformed, a date is out
+  of order, or a location is unknown.
 
 ## Start here
 

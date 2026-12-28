@@ -1,0 +1,62 @@
+{{- /* Validates data/services.yaml before the homepage renders it. Each entry
+       must be a Monday-start week with one or more dated days inside that week,
+       in order, and every service needs a name, time and a church location
+       from data/churches.yaml. Build errors point at the broken week/day so a
+       portal or editor can fix the YAML before publishing. */ -}}
+{{- $weeks := .weeks -}}
+{{- $churches := .churches -}}
+{{- if not $weeks -}}
+    {{- errorf "data/services.yaml: add at least one week block with a Monday start date and days." -}}
+{{- end -}}
+{{- $seenWeeks := slice -}}
+{{- range $week := $weeks -}}
+    {{- if not $week.week -}}
+        {{- errorf "data/services.yaml: every week needs a Monday start date in `week`." -}}
+    {{- end -}}
+    {{- $start := time.AsTime $week.week -}}
+    {{- if ne $start.Weekday.String "Monday" -}}
+        {{- errorf "data/services.yaml: week %s must start on a Monday." $week.week -}}
+    {{- end -}}
+    {{- if in $seenWeeks $week.week -}}
+        {{- errorf "data/services.yaml: week %s is listed more than once." $week.week -}}
+    {{- end -}}
+    {{- $seenWeeks = $seenWeeks | append $week.week -}}
+    {{- if not $week.days -}}
+        {{- errorf "data/services.yaml: week %s has no days." $week.week -}}
+    {{- end -}}
+    {{- $end := $start.AddDate 0 0 6 -}}
+    {{- $previousDate := "" -}}
+    {{- range $day := $week.days -}}
+        {{- if not $day.date -}}
+            {{- errorf "data/services.yaml: a day in week %s is missing `date`." $week.week -}}
+        {{- end -}}
+        {{- $dayTime := time.AsTime $day.date -}}
+        {{- if lt $dayTime.Unix $start.Unix -}}
+            {{- errorf "data/services.yaml: %s is before the week start %s." $day.date $week.week -}}
+        {{- end -}}
+        {{- if gt $dayTime.Unix $end.Unix -}}
+            {{- errorf "data/services.yaml: %s is after the week end %s." $day.date ($end.Format "2006-01-02") -}}
+        {{- end -}}
+        {{- if and $previousDate (lt $dayTime.Unix (time.AsTime $previousDate).Unix) -}}
+            {{- errorf "data/services.yaml: %s is out of order after %s in week %s." $day.date $previousDate $week.week -}}
+        {{- end -}}
+        {{- $previousDate = $day.date -}}
+        {{- if not $day.services -}}
+            {{- errorf "data/services.yaml: %s needs at least one service." $day.date -}}
+        {{- end -}}
+        {{- range $service := $day.services -}}
+            {{- if not $service.name -}}
+                {{- errorf "data/services.yaml: %s has a service without `name`." $day.date -}}
+            {{- end -}}
+            {{- if not $service.time -}}
+                {{- errorf "data/services.yaml: %s — %s needs `time`." $day.date $service.name -}}
+            {{- end -}}
+            {{- if not $service.location -}}
+                {{- errorf "data/services.yaml: %s — %s needs `location`." $day.date $service.name -}}
+            {{- end -}}
+            {{- if not (where $churches "name" $service.location) -}}
+                {{- errorf "data/services.yaml: %s — %s uses unknown location %q. Use a church name from data/churches.yaml." $day.date $service.name $service.location -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}

@@ -1,0 +1,106 @@
+{{/* Other Orthodox Communities directory. Entries live in data/communities.yaml so
+     every profile uses the same heading, address, facts, links and gallery
+     structure. The page bundle supplies the photos, and community-gallery.js
+     opens them in the dialog below with alt text and captions. */}}
+{{ define "main" }}
+    {{ $page := . }}
+    {{ $communities := hugo.Data.communities }}
+    <article class="wrap content-page community-page">
+        <header>
+            <h1>{{ .Title }}</h1>
+            {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
+        </header>
+        <div class="community-layout">
+            <aside class="page-toc community-index" aria-label="Communities">
+                <details class="page-toc-details" open>
+                    <summary class="page-toc-summary">Communities</summary>
+                    <div class="page-toc-body">
+                        <p class="page-toc-title">Communities</p>
+                        <nav aria-label="Community list">
+                            <ul>
+                                {{ range $communities }}
+                                    <li>
+                                        <a href="#{{ .id }}">
+                                            <span class="community-index-name">{{ .shortName }}</span>
+                                            <span class="community-index-city">{{ .city }}</span>
+                                        </a>
+                                    </li>
+                                {{ end }}
+                            </ul>
+                        </nav>
+                    </div>
+                </details>
+            </aside>
+            <div class="community-list">
+                {{ range $communities }}
+                    <section class="community" id="{{ .id }}">
+                        <header class="community-head">
+                            <p class="community-city">{{ .city }}</p>
+                            <h2>{{ .name }}</h2>
+                        </header>
+                        {{ with .summary }}<p class="community-summary">{{ . | markdownify }}</p>{{ end }}
+                        {{ with .address }}
+                            <div class="community-location">
+                                <p class="community-address-text">{{ . }}</p>
+                                <p class="community-actions">
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ . | urlquery }}" target="_blank" rel="noopener">Open in Google Maps<span class="external-indicator" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <button class="copy-address link-button" type="button" data-address="{{ . }}">Copy address</button>
+                                </p>
+                            </div>
+                        {{ end }}
+                        {{ with .description }}<p class="community-description">{{ . | markdownify }}</p>{{ end }}
+                        {{ with .facts }}
+                            <dl class="community-facts">
+                                {{ range . }}
+                                    <div class="community-fact">
+                                        <dt>{{ .label }}</dt>
+                                        <dd>{{ .value | markdownify }}</dd>
+                                    </div>
+                                {{ end }}
+                            </dl>
+                        {{ end }}
+                        {{ with .links }}
+                            <p class="community-links">
+                                {{ range $index, $link := . }}
+                                    {{ if $index }}<span class="dot" aria-hidden="true">·</span>{{ end }}
+                                    <a href="{{ $link.url }}" target="_blank" rel="noopener">{{ $link.label }}: {{ $link.text }}<span class="external-indicator" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                                {{ end }}
+                            </p>
+                        {{ end }}
+                        {{ with .more }}
+                            <details class="community-more">
+                                <summary>{{ .label }}</summary>
+                                <div class="community-more-body">{{ .body | markdownify }}</div>
+                            </details>
+                        {{ end }}
+                        {{ with .photos }}
+                            <div class="community-photos{{ if eq (len .) 3 }} community-photos--trio{{ end }}">
+                                {{ range . }}
+                                    {{ $photo := . }}
+                                    {{ with $page.Resources.Get $photo.file }}
+                                        {{ $image := . }}
+                                        {{ $thumb := $image }}
+                                        {{ if gt $image.Width 640 }}{{ $thumb = $image.Resize "640x" }}{{ end }}
+                                        <button class="community-photo" type="button" data-photo-src="{{ $image.RelPermalink }}" data-photo-alt="{{ $photo.alt }}" data-photo-caption="{{ $photo.caption }}" aria-label="View larger image: {{ $photo.caption }}">
+                                            <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $photo.alt }}" loading="lazy" decoding="async">
+                                        </button>
+                                    {{ end }}
+                                {{ end }}
+                            </div>
+                        {{ end }}
+                    </section>
+                {{ end }}
+            </div>
+        </div>
+        <p class="back-to-top"><a href="#">Back to top</a></p>
+    </article>
+    {{ partial "community-photo-dialog.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+    {{ $toc := resources.Get "js/faith-toc.js" | js.Build (dict "minify" true "targetPath" "js/faith-toc.js") | fingerprint }}
+    <script type="module" src="{{ $toc.RelPermalink }}" integrity="{{ $toc.Data.Integrity }}"></script>
+    {{ $gallery := resources.Get "js/community-gallery.js" | js.Build (dict "minify" true "targetPath" "js/community-gallery.js") | fingerprint }}
+    <script type="module" src="{{ $gallery.RelPermalink }}" integrity="{{ $gallery.Data.Integrity }}"></script>
+{{ end }}

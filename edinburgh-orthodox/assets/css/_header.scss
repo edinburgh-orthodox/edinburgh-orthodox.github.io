@@ -11,7 +11,9 @@
   transition: box-shadow 0.2s ease;
 }
 .site-head.is-scrolled {
-  box-shadow: 0 1px 0 rgba($ink, 0.08), 0 12px 28px -12px rgba($ink, 0.22);
+  // The header already has a bottom hairline; a second 0-offset shadow line
+  // directly beneath it reads as a double rule. Keep only the soft shadow.
+  box-shadow: 0 12px 28px -12px rgba($ink, 0.22);
 }
 .head-top {
   // When scrolled, backdrop-filter makes .head-top a stacking context. Raising
@@ -93,7 +95,7 @@
   position: relative;
   display: inline-block;
   padding: 12px 8px;
-  color: rgba($ink, 0.82);
+  color: $ink;
   text-decoration: none;
   font-size: 14px;
   font-weight: 400;
@@ -298,13 +300,15 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
+  // Same colour as the nav tabs so the magnifier reads as part of the bar.
   color: $ink;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 .search-trigger:hover {
   background: $hover;
+  color: $crimson;
 }
 .search-trigger svg {
   display: block;

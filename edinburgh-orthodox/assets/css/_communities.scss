@@ -1,0 +1,503 @@
+// Other Orthodox Communities directory. A sticky community index sits beside
+// the profiles on desktop and collapses into the shared page-toc disclosure
+// below 900px. Each profile uses the same city, heading, address, facts,
+// links, optional details and photo gallery hierarchy.
+
+.community-page {
+  max-width: 1080px;
+}
+
+.community-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 760px);
+  gap: 48px;
+  align-items: start;
+  justify-content: center;
+}
+
+.community-index {
+  top: 100px;
+}
+.community-index li {
+  margin: 0;
+}
+.community-index li + li {
+  border-top: 1px solid rgba($line, 0.7);
+}
+.community-index a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 0;
+  text-decoration: none !important;
+  line-height: 1.3;
+}
+.community-index-name {
+  color: $ink-soft;
+  font-size: 14px;
+  font-weight: 600;
+}
+.community-index-city {
+  color: $muted;
+  font-family: $font-sans;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.community-index a.is-active .community-index-name,
+.community-index a.is-active .community-index-city,
+.community-index a:hover .community-index-city {
+  color: $crimson;
+}
+
+.community-list {
+  min-width: 0;
+}
+
+// Profiles sit as quiet sections separated by a line rather than nested cards.
+.community {
+  margin: 0;
+}
+.community + .community {
+  margin-top: 56px;
+  padding-top: 44px;
+  border-top: 1px solid $line;
+}
+.community-head {
+  margin-bottom: 16px;
+}
+.community-city {
+  margin: 0 0 4px;
+  color: $crimson;
+  font-family: $font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.community h2 {
+  margin: 0;
+  color: $crimson;
+  font-family: $font-display;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.community-summary {
+  margin: 0 0 16px;
+  color: $ink-soft;
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 65ch;
+}
+.community-address-text {
+  margin: 0 0 4px;
+  color: $ink-soft;
+  font-family: $font-sans;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.community-location {
+  margin: 16px 0 4px;
+}
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.community-actions .dot,
+.community-links .dot {
+  color: $line-strong;
+  font-size: 13px;
+  line-height: 1;
+}
+.community-actions a,
+.community-actions a:visited,
+.community-actions .link-button {
+  color: $crimson;
+  text-decoration: underline;
+  text-decoration-color: rgba($crimson, 0.4);
+  text-underline-offset: 3px;
+}
+.community-actions a:hover,
+.community-actions .link-button:hover {
+  text-decoration-color: $crimson;
+}
+.community-actions .copy-address {
+  font-size: inherit;
+}
+.community-description {
+  margin: 12px 0 0;
+  color: $ink-soft;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.community-facts {
+  margin: 20px 0 0;
+  padding: 2px 0;
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+}
+.community-fact {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba($line, 0.65);
+}
+.community-fact:last-child {
+  border-bottom: 0;
+}
+// When the facts table closes a profile, the next profile's top rule is the
+// only divider needed; keeping the bottom rule creates a second line below it.
+.community-facts:last-child {
+  border-bottom: 0;
+}
+.community-fact dt {
+  margin: 0;
+  color: $muted;
+  font-family: $font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.community-fact dd {
+  margin: 0;
+  color: $ink-soft;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.community-fact dd p {
+  margin: 0;
+}
+.community-fact dd a,
+.community-links a {
+  color: $crimson;
+}
+.community-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.community-links a {
+  text-decoration: underline;
+  text-decoration-color: rgba($crimson, 0.4);
+  text-underline-offset: 3px;
+}
+.community-links a:hover {
+  text-decoration-color: $crimson;
+}
+
+// Long-form history is secondary to the contact details and opens on demand.
+.community-more {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid $line;
+}
+// The facts list already closes with a rule, so a following details block
+// should not draw a second line just below it.
+.community-facts + .community-more {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
+}
+.community-more summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: $crimson;
+  font-family: $font-sans;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.community-more summary::-webkit-details-marker {
+  display: none;
+}
+.community-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.15s ease;
+}
+.community-more[open] summary::after {
+  transform: rotate(225deg) translateY(-1px);
+}
+.community-more-body {
+  margin-top: 12px;
+  color: $ink-soft;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.community-more-body p {
+  margin: 0 0 12px;
+}
+.community-more-body p:last-child {
+  margin-bottom: 0;
+}
+
+// Photo strips: three photos run as a triptych, larger sets use a 2x2 grid.
+.community-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0 0;
+}
+.community-photos--trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.community-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: $radius-sm;
+  background: $paper-deep;
+  cursor: zoom-in;
+}
+.community-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: $radius-sm;
+  transition: transform 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .community-photo:hover img {
+    transform: scale(1.03);
+  }
+}
+.community-photo:focus-visible {
+  outline: 2px solid $crimson;
+  outline-offset: 2px;
+}
+
+// Photo viewer dialog, sharing the service dialog's restraint and focus rules.
+.photo-dialog {
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 14px 14px 10px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $cream;
+  color: $ink;
+  box-shadow: $shadow-lg;
+}
+.photo-dialog:focus,
+.photo-dialog:focus-visible {
+  outline: none;
+}
+.photo-dialog::backdrop {
+  background: rgba($ink, 0.72);
+  backdrop-filter: blur(4px);
+}
+.photo-dialog form {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  margin: 0;
+}
+.photo-dialog-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba($cream, 0.92);
+  color: $muted;
+  cursor: pointer;
+}
+.photo-dialog-close svg {
+  display: block;
+}
+.photo-dialog-close:hover {
+  background: $hover;
+  color: $ink;
+}
+.photo-dialog-close:focus-visible {
+  outline-offset: -2px;
+}
+.photo-dialog-figure {
+  margin: 0;
+}
+// Keep the dialog fitted to the photo's aspect ratio so portrait images do
+// not sit inside wide empty mattes.
+.photo-dialog-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 170px);
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: $radius-sm;
+  background: $paper-deep;
+}
+.photo-dialog-caption {
+  min-height: 20px;
+  margin: 10px 4px 0;
+  padding-right: 52px;
+  color: $ink-soft;
+  font-family: $font-sans;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.photo-dialog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.photo-dialog-controls[hidden] {
+  display: none;
+}
+.photo-dialog-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: $paper;
+  color: $ink;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.photo-dialog-nav:hover {
+  background: $hover;
+  border-color: rgba($crimson, 0.35);
+}
+.photo-dialog-counter {
+  min-width: 52px;
+  text-align: center;
+  color: $muted;
+  font-family: $font-sans;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .community-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  // Tighten the page head and index rows so all ten communities fit on screen
+  // and the first profile starts higher on a phone.
+  .community-page > header {
+    margin-bottom: 20px;
+  }
+  .community-page .page-intro {
+    margin-bottom: 0;
+  }
+  .community-layout {
+    gap: 20px;
+  }
+  .community-index a {
+    padding: 7px 0;
+  }
+  .community + .community {
+    margin-top: 44px;
+    padding-top: 32px;
+  }
+  .community h2 {
+    font-size: 23px;
+  }
+  .community-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 9px 0;
+  }
+  .community-fact dt {
+    font-size: 11px;
+  }
+  // Expand inline text links into comfortable touch targets without changing
+  // the visual rhythm of the address block or fact rows.
+  .community-location {
+    margin-top: 10px;
+  }
+  .community-actions {
+    gap: 0 10px;
+  }
+  .community-actions a,
+  .community-actions .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .community-fact dd a {
+    display: inline-block;
+    padding: 10px 0;
+    margin: -10px 0;
+    line-height: 24px;
+  }
+  .community-links {
+    margin-top: 6px;
+  }
+  .community-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .community-photos,
+  .community-photos--trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  // Disclosure summary needs a full touch target; trim the surrounding margin
+  // so the taller hit area does not add empty space under the facts rule.
+  .community-more {
+    margin-top: 8px;
+  }
+  .community-facts + .community-more {
+    margin-top: 0;
+  }
+  .community-more summary {
+    min-height: 44px;
+  }
+  .photo-dialog {
+    padding: 8px 8px 6px;
+  }
+  .photo-dialog-image {
+    max-height: calc(100dvh - 190px);
+  }
+  .photo-dialog-caption {
+    font-size: 13.5px;
+  }
+}

@@ -1,43 +1,47 @@
-{{- /* Shows the first upcoming Sunday Divine Liturgy found in services.yaml.
-       "Upcoming" is measured against build time, so the card only needs correct
-       ISO dates in the data. A church record supplies the full name, address
-       and map link; if no data or no future Sunday exists the card is omitted. */ -}}
-{{- $services := .services -}}
+{{- /* Shows upcoming Sunday Divine Liturgies from queued weeks in services.yaml.
+       All Sunday cards are rendered so future weeks can be queued ahead of time;
+       timetable.js reveals the first one on or after the visitor's date and
+       hides the rest. Initial HTML shows the first future Sunday at build time.
+       A church record supplies the full name, address and map link; if no data
+       or no future Sunday exists the card is omitted. */ -}}
+{{- $weeks := .weeks -}}
 {{- $churches := .churches -}}
 {{- $todayKey := now.Format "2006-01-02" -}}
-{{- $nextSunday := false -}}
-{{- range $services -}}
-    {{- $day := time.AsTime .date -}}
-    {{- if eq $day.Weekday.String "Sunday" -}}
-        {{- if ge ($day.Format "2006-01-02") $todayKey -}}
-            {{- range .services -}}
-                {{- if and (strings.Contains .name "Divine Liturgy") (not $nextSunday) -}}
-                    {{- $nextSunday = dict "date" $day "time" .time "location" .location -}}
+{{- $shown := false -}}
+{{- range $week := $weeks -}}
+    {{- range $day := $week.days -}}
+        {{- $date := time.AsTime $day.date -}}
+        {{- $dateKey := $date.Format "2006-01-02" -}}
+        {{- if and (eq $date.Weekday.String "Sunday") (ge $dateKey $todayKey) -}}
+            {{- $dayLiturgyShown := false -}}
+            {{- range $day.services -}}
+                {{- if and (strings.Contains .name "Divine Liturgy") (not $dayLiturgyShown) -}}
+                    {{- $dayLiturgyShown = true -}}
+                    {{- $loc := .location -}}
+                    {{- $fullName := $loc -}}
+                    {{- $address := "" -}}
+                    {{- $mapURL := "" -}}
+                    {{- $churchMatches := where $churches "name" $loc -}}
+                    {{- if $churchMatches -}}
+                        {{- $church := index $churchMatches 0 -}}
+                        {{- $fullName = $church.fullName | default $loc -}}
+                        {{- $address = $church.address -}}
+                        {{- $mapURL = $church.mapURL -}}
+                    {{- end -}}
+                    {{- $isFirst := not $shown -}}
+                    <section class="next-service" data-next-date="{{ $dateKey }}" aria-labelledby="next-service-title-{{ $dateKey }}"{{ if not $isFirst }} hidden{{ end }}>
+                        <p class="next-service-kicker">Next Sunday Divine Liturgy</p>
+                        <h2 id="next-service-title-{{ $dateKey }}">{{ $date.Format "Sunday 2 January 2006" }} at {{ .time }}</h2>
+                        <p class="next-service-place"><strong>{{ $fullName }}</strong>{{ with $address }}, {{ . }}{{ end }}</p>
+                        <p class="next-service-actions">
+                            {{ with $mapURL }}<a href="{{ . }}" target="_blank" rel="noopener">Directions to {{ $loc }}</a>{{ end }}
+                            {{ with $address }}<button class="copy-address link-button" type="button" data-address="{{ . }}">Copy address</button>{{ end }}
+                            <a href="{{ "churches/" | relURL }}">All churches and addresses</a>
+                        </p>
+                    </section>
+                    {{- $shown = true -}}
                 {{- end -}}
             {{- end -}}
         {{- end -}}
     {{- end -}}
-{{- end -}}
-{{- with $nextSunday -}}
-    {{- $loc := .location -}}
-    {{- $fullName := $loc -}}
-    {{- $address := "" -}}
-    {{- $mapURL := "" -}}
-    {{- $churchMatches := where $churches "name" $loc -}}
-    {{- if $churchMatches -}}
-        {{- $church := index $churchMatches 0 -}}
-        {{- $fullName = $church.fullName | default $loc -}}
-        {{- $address = $church.address -}}
-        {{- $mapURL = $church.mapURL -}}
-    {{- end -}}
-    <section class="next-service" aria-labelledby="next-service-title">
-        <p class="next-service-kicker">Next Sunday Divine Liturgy</p>
-        <h2 id="next-service-title">{{ .date.Format "Sunday 2 January 2006" }} at {{ .time }}</h2>
-        <p class="next-service-place"><strong>{{ $fullName }}</strong>{{ with $address }}, {{ . }}{{ end }}</p>
-        <p class="next-service-actions">
-            {{ with $mapURL }}<a href="{{ . }}" target="_blank" rel="noopener">Directions to {{ $loc }}</a>{{ end }}
-            {{ with $address }}<button class="copy-address link-button" type="button" data-address="{{ . }}">Copy address</button>{{ end }}
-            <a href="{{ "churches/" | relURL }}">All churches and addresses</a>
-        </p>
-    </section>
 {{- end -}}

@@ -40,7 +40,7 @@ Pages now, and the WordPress subscription should stop once the domain points her
   (for example `2026-10-25.md`). The homepage shows the latest week; `/announcements/` lists
   all past weeks.
 - `edinburgh-orthodox/data/` - the structured content: `services.yaml`,
-  `churches.yaml`, `magazines.yaml`, `wishlist.yaml`, `faq.yaml`.
+  `churches.yaml`, `communities.yaml`, `magazines.yaml`, `wishlist.yaml`, `faq.yaml`.
 - `edinburgh-orthodox/layouts/` - templates, including the header, footer, and news list
   partials.
 - `edinburgh-orthodox/assets/css/` - SCSS partials, imported by `main.scss`. The design
@@ -58,9 +58,9 @@ Pages now, and the WordPress subscription should stop once the domain points her
   every commit.
 - The site is public. Never commit personal data, and treat contact details and the charity
   number as high risk.
-- Two places are knowingly unfinished: `data/services.yaml` holds the weekly services and is
-  updated each week, and `data/faq.yaml` waits on the bishop's approval. Issues #1 and #32 cover
-  finishing them.
+- Two places are knowingly unfinished: `data/services.yaml` holds queued weekly services (future
+  weeks can be added ahead of time), and `data/faq.yaml` waits on the bishop's approval. Issues #1
+  and #32 cover finishing them.
 
 ## Priorities
 
